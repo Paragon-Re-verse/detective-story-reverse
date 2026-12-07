@@ -160,14 +160,24 @@ async function askAboutTransfer(transfer) {
     no: { label: localize("Common.No"), icon: "fa-solid fa-xmark" },
     rejectClose: false
   });
+  await respondToTransfer(transfer, accepted === true);
+}
+
+/**
+ * Ответ получателя на передачу (окно подтверждения или вкладка «Передачи» списка улик) и записка ГМ.
+ * Если на передачу уже ответили в другом месте, ничего не происходит.
+ * @param {object} transfer
+ * @param {boolean} accepted
+ */
+export async function respondToTransfer(transfer, accepted) {
   const stillPending = listIncomingTransfers().some((pendingTransfer) => pendingTransfer.id === transfer.id);
   if (!stillPending) return;
-  await answerTransfer(transfer, accepted === true);
+  await answerTransfer(transfer, accepted);
 
-  const clueNames = clues.map((clue) => escapeText(clue.name)).join(", ");
+  const clueNames = Object.values(transfer.clues ?? {}).map((transferredClue) => escapeText(transferredClue.content?.name ?? "")).join(", ");
   let resultKey = "Chat.TransferDeclined";
   let noteStyle = GM_NOTE_TONES.declined;
-  if (accepted === true) {
+  if (accepted) {
     resultKey = "Chat.TransferAccepted";
     noteStyle = GM_NOTE_TONES.accepted;
   }

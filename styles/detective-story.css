@@ -39,29 +39,18 @@
   box-shadow: 0 0 6px var(--color-shadow-highlight, rgba(255, 100, 0, 0.5));
 }
 
-.detective-story .tags,
-.detective-story .case-tags {
+.detective-story .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
 
-.detective-story .tag,
-.detective-story .case-tag {
+.detective-story .tag {
   border: 1px solid var(--color-border);
   border-radius: 3px;
   padding: 0 4px;
   font-size: var(--font-size-11, 11px);
   color: var(--color-text-secondary);
-}
-
-.detective-story .case-tag {
-  border-color: var(--color-text-accent);
-}
-
-.detective-story .case-tag.closed {
-  opacity: 0.7;
-  text-decoration: line-through;
 }
 
 /* ---------- Образцы цветов ---------- */
@@ -114,158 +103,6 @@
   height: 32px;
 }
 
-/* ---------- Список улик ---------- */
-
-.detective-story.clue-list .window-content {
-  padding: 0;
-}
-
-.detective-story .clue-list-body {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-
-.detective-story .clue-list-toolbar {
-  display: flex;
-  gap: 4px;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .clue-list-toolbar input[type="search"] {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .clue-list-toolbar select {
-  flex: 0 0 auto;
-  width: auto;
-  max-width: 160px;
-}
-
-.detective-story .clue-list-toolbar button {
-  flex: 0 0 32px;
-}
-
-.detective-story .selection-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0.5rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .selection-bar button {
-  flex: 0 0 auto;
-}
-
-.detective-story .clue-grid {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 8px;
-  align-content: start;
-}
-
-.detective-story .clue-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 5px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-}
-
-.detective-story .clue-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-}
-
-.detective-story .clue-item.is-new {
-  border-color: var(--color-text-accent);
-}
-
-.detective-story .clue-item.highlighted,
-.detective-story .clue-item:has(.clue-select input:checked) {
-  border-color: var(--color-text-accent);
-  box-shadow: 0 0 0 1px var(--color-text-accent), 0 0 10px var(--color-shadow-highlight, rgba(238, 155, 58, 0.5));
-}
-
-.detective-story .clue-thumb {
-  position: relative;
-  aspect-ratio: 1;
-  cursor: pointer;
-  border-radius: 6px;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.25);
-}
-
-.detective-story .clue-thumb .clue-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: none;
-  transition: transform 0.2s ease;
-}
-
-.detective-story .clue-item:hover .clue-image {
-  transform: scale(1.04);
-}
-
-.detective-story .clue-thumb .type-badge {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 26px;
-  height: 26px;
-  border: none;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
-}
-
-.detective-story .clue-thumb .new-badge {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 6px;
-  border-radius: 10px;
-  background: var(--color-text-accent);
-  color: #1b1209;
-  font-size: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-}
-
-.detective-story .clue-thumb .new-badge i {
-  font-size: 8px;
-}
-
-.detective-story .thumb-footer {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px;
-  transition: opacity 0.15s ease;
-}
-
 .detective-story .case-chip {
   display: inline-flex;
   align-items: center;
@@ -289,157 +126,16 @@
   text-decoration: line-through;
 }
 
-.detective-story .thumb-footer .lock-badge {
-  margin-left: auto;
-  color: #f7f3e8;
-  text-shadow: 0 0 3px #000;
-}
-
-.detective-story .clue-actions {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  gap: 2px;
-  padding: 18px 4px 5px;
-  background: linear-gradient(to bottom, transparent, rgba(10, 8, 14, 0.92) 55%);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  pointer-events: none;
-}
-
-.detective-story .clue-item:hover .clue-actions,
-.detective-story .clue-item:focus-within .clue-actions {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.detective-story .clue-item:hover .thumb-footer {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.detective-story .clue-actions button {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  min-height: 26px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: #f7f3e8;
-  font-size: 12px;
-  box-shadow: none;
-}
-
-.detective-story .clue-actions button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--color-text-accent);
-}
-
-.detective-story .clue-actions button:disabled {
-  opacity: 0.4;
-}
-
-.detective-story .clue-grid.selection-mode .clue-actions {
-  display: none;
-}
-
-.detective-story .clue-select {
-  display: none;
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 1;
-}
-
-.detective-story .clue-grid.selection-mode .clue-select {
-  display: block;
-}
-
-.detective-story .clue-grid.selection-mode .new-badge {
-  display: none;
-}
-
-.detective-story .clue-name {
-  font-size: var(--font-size-12, 12px);
-  text-align: center;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ---------- Просмотр улики ---------- */
-
-.detective-story .clue-view-header {
-  display: flex;
-  gap: 12px;
-}
-
-.detective-story .clue-view-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.detective-story .clue-view-info h2 {
-  margin: 0;
-  border: none;
-}
-
-.detective-story .clue-type img {
-  width: 18px;
-  height: 18px;
-  border: none;
-  vertical-align: middle;
-}
-
-.detective-story .clue-view-info .clue-type {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.detective-story .clue-view-info .clue-type img {
-  width: 22px;
-  height: 22px;
-}
-
-.detective-story .received-from {
-  color: var(--color-text-accent, var(--color-text-secondary));
-}
-
-.detective-story .received-at {
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .clue-description,
 .detective-story .dossier-text,
 .detective-story .case-text {
   padding: 0.25rem 0;
 }
 
-.detective-story .clue-notes textarea,
 .detective-story .personal-notes textarea {
   width: 100%;
   resize: vertical;
 }
 
-.detective-story .notes-readonly {
-  white-space: pre-wrap;
-}
-
-.detective-story .clue-view-actions,
 .detective-story .dossier-actions,
 .detective-story .permissions-buttons {
   display: flex;
@@ -1545,112 +1241,6 @@
   padding-left: 40px;
 }
 
-/* Значок личной заметки на карточке улики (только в своём списке) */
-.detective-story .thumb-footer .note-badge {
-  margin-left: auto;
-  color: #ffe9a6;
-  text-shadow: 0 0 3px #000;
-}
-
-.detective-story .thumb-footer .note-badge + .lock-badge {
-  margin-left: 4px;
-}
-
-/* Список улик строками: картинка, название и тип, значки дел, кнопки — в одну строку */
-.detective-story .clue-row-meta {
-  display: none;
-}
-
-.detective-story .clue-grid.view-rows {
-  grid-template-columns: 1fr;
-  gap: 4px;
-}
-
-.detective-story .clue-grid.view-rows .clue-item {
-  display: grid;
-  grid-template-columns: auto 44px minmax(0, 1fr) auto auto;
-  grid-template-areas: "select image name chips actions" "select image meta chips actions";
-  column-gap: 8px;
-  align-items: center;
-  padding: 4px 6px;
-}
-
-.detective-story .clue-grid.view-rows .clue-item:hover {
-  transform: none;
-}
-
-.detective-story .clue-grid.view-rows .clue-thumb {
-  display: contents;
-}
-
-.detective-story .clue-grid.view-rows .clue-image {
-  grid-area: image;
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.detective-story .clue-grid.view-rows .clue-item:hover .clue-image {
-  transform: none;
-}
-
-.detective-story .clue-grid.view-rows .clue-name {
-  grid-area: name;
-  text-align: left;
-  font-weight: bold;
-  -webkit-line-clamp: 1;
-}
-
-.detective-story .clue-grid.view-rows .clue-row-meta {
-  grid-area: meta;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .clue-grid.view-rows .clue-row-meta img {
-  width: 16px;
-  height: 16px;
-  border: none;
-}
-
-.detective-story .clue-grid.view-rows .type-badge,
-.detective-story .clue-grid.view-rows .new-badge {
-  display: none;
-}
-
-.detective-story .clue-grid.view-rows .thumb-footer {
-  grid-area: chips;
-  position: static;
-  opacity: 1;
-  flex-wrap: nowrap;
-}
-
-.detective-story .clue-grid.view-rows .thumb-footer .note-badge,
-.detective-story .clue-grid.view-rows .thumb-footer .lock-badge {
-  color: var(--color-text-subtle);
-  text-shadow: none;
-}
-
-.detective-story .clue-grid.view-rows .clue-actions,
-.detective-story .clue-grid.view-rows .clue-item:hover .clue-actions {
-  grid-area: actions;
-  position: static;
-  opacity: 1;
-  transform: none;
-  background: none;
-  padding: 0;
-  pointer-events: auto;
-}
-
-.detective-story .clue-grid.view-rows .clue-select {
-  grid-area: select;
-  position: static;
-}
-
 /* Подсказка у курсора над зоной в режиме сосредоточения */
 #detective-story-zone-hint {
   position: fixed;
@@ -1701,12 +1291,6 @@
 .detective-story .folder-content {
   flex: 1;
   min-width: 0;
-}
-
-.detective-story .clue-list-body .folder-content {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
 }
 
 .detective-story .case-clues .folder-layout {
@@ -1824,28 +1408,9 @@
 }
 
 /* Путь папки на карточке — только в «Все» и при поиске */
-.detective-story .clue-grid:not(.show-folder) .folder-chip,
-.detective-story .clue-grid:not(.show-folder) .folder-path,
+
 .detective-story .pinned-clues:not(.show-folder) .folder-path {
   display: none;
-}
-
-.detective-story .folder-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 5px;
-  border-radius: 8px;
-  background: rgba(15, 12, 20, 0.85);
-  color: #f7f3e8;
-  font-size: 9px;
-  line-height: 16px;
-}
-
-.detective-story .clue-row-meta .folder-path {
-  margin-left: 8px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .detective-story .pinned-clue {
@@ -1873,11 +1438,6 @@
   min-height: 22px;
   border-radius: 50%;
   font-size: 10px;
-}
-
-.detective-story .selection-buttons {
-  display: flex;
-  gap: 4px;
 }
 
 .detective-story .transfer-folder {
@@ -2198,60 +1758,8 @@
   gap: 8px;
 }
 
-.detective-story .clue-level {
-  padding: 6px 8px;
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-text-accent);
-  border-radius: 6px;
-}
-
-.detective-story .clue-level.locked {
-  border-left-color: var(--color-text-subtle);
-  opacity: 0.8;
-}
-
-.detective-story .level-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: bold;
-}
-
-.detective-story .level-check {
-  color: var(--color-text-subtle);
-  font-weight: normal;
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .level-header button {
-  margin-left: auto;
-}
-
-.detective-story .level-locked {
-  margin: 4px 0 0;
-  color: var(--color-text-subtle);
-  font-style: italic;
-}
-
-.detective-story .study-button {
-  align-self: flex-start;
-  width: auto;
-}
-
 .detective-story .level-slot {
   margin-bottom: 8px;
-}
-
-.detective-story .level-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 0 5px;
-  border-radius: 8px;
-  background: rgba(15, 12, 20, 0.85);
-  color: #f7f3e8;
-  font-size: 10px;
-  line-height: 16px;
 }
 
 .detective-story .level-progress {

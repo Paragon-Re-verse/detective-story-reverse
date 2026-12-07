@@ -618,8 +618,10 @@
 .dsr-ui .dsr-chip {
   flex: none;
   height: 20px;
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   padding: 0 8px;
   border-radius: 10px;
   background: var(--dsr-badge);
@@ -1778,7 +1780,7 @@
   background: var(--dsr-ok);
 }
 
-.dsr-ui .gm-player-head {
+.dsr-ui .dsr-player-head {
   flex: none;
   height: 52px;
   display: flex;
@@ -1787,7 +1789,7 @@
   padding: 0 12px 0 16px;
 }
 
-.dsr-ui .gm-player-head .who {
+.dsr-ui .dsr-player-head .who {
   flex: none;
   max-width: 210px;
   display: flex;
@@ -1795,7 +1797,7 @@
   line-height: 1.15;
 }
 
-.dsr-ui .gm-player-head .who-name {
+.dsr-ui .dsr-player-head .who-name {
   overflow: hidden;
   font-family: var(--dsr-title-font);
   font-size: 21px;
@@ -1804,13 +1806,13 @@
   text-overflow: ellipsis;
 }
 
-.dsr-ui .gm-player-head .who-sub {
+.dsr-ui .dsr-player-head .who-sub {
   color: var(--dsr-subtle);
   font-size: 12px;
   white-space: nowrap;
 }
 
-.dsr-ui .gm-player-head .case-chips {
+.dsr-ui .dsr-player-head .case-chips {
   min-width: 0;
   display: flex;
   gap: 4px;
@@ -2207,4 +2209,368 @@
 
 .dsr-ui.clue-types-window .type-row {
   --dsr-row-columns: 30px minmax(0, 1fr) 60px;
+}
+
+/* ---------- Список улик игрока ---------- */
+
+.dsr-ui .dsr-player-head .dsr-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.dsr-ui .board-state {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 200px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px dashed var(--dsr-border);
+  border-radius: 13px;
+  color: var(--dsr-subtle);
+  font-size: 12px;
+}
+
+.dsr-ui .board-state.on {
+  border-style: solid;
+  border-color: var(--dsr-ok);
+  background: var(--dsr-ok-soft);
+  color: var(--dsr-ok);
+}
+
+.dsr-ui .dsr-header-select {
+  height: 26px;
+  max-width: 220px;
+  border-color: var(--dsr-header-seg);
+  background: var(--dsr-header-seg);
+  color: var(--dsr-header-text);
+}
+
+/* Узкое окно: фильтры типа, сортировки и группы прячутся (поиск и дело остаются). */
+.dsr-ui.clue-list-window > .window-content {
+  container-type: inline-size;
+}
+
+@container (max-width: 620px) {
+  .dsr-ui .cl-toolbar .wide-only {
+    display: none;
+  }
+}
+
+.dsr-ui .cl-toolbar .dsr-search {
+  flex: 1 1 160px;
+}
+
+.dsr-ui .cl-clues .dsr-folder-tree {
+  border-right: 1px solid var(--dsr-border);
+}
+
+.dsr-ui .cl-transfers {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.dsr-ui .cl-transfers .cl-section {
+  margin: 6px 0 0;
+  border: 0;
+  color: var(--dsr-subtle);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dsr-ui .cl-transfers .dsr-note.small {
+  padding: 8px 0;
+  text-align: left;
+}
+
+.dsr-ui .cl-transfers .transfer-row {
+  --dsr-row-columns: 28px minmax(0, 1fr) auto;
+  border: 1px solid var(--dsr-row-line);
+  border-radius: 6px;
+}
+
+.dsr-ui .offer-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsr-border);
+  border-left: 3px solid var(--dsr-accent);
+  border-radius: 8px;
+  background: var(--dsr-panel);
+}
+
+.dsr-ui .offer-card .offer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dsr-ui .offer-card .offer-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.dsr-ui .offer-card .offer-who .muted {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.dsr-ui .offer-card .offer-clue {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  font-size: 13px;
+}
+
+.dsr-ui .offer-card .offer-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.dsr-ui .offer-card .offer-foot .dsr-pop-hint {
+  padding: 0;
+}
+
+/* Боковая панель улики */
+.dsr-ui .clue-panel {
+  width: 380px;
+}
+
+.dsr-ui .clue-panel-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dsr-ui .clue-panel-host > .dsr-ui.embedded-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ---------- Карточка улики (окно и панель) ---------- */
+
+.dsr-ui.clue-view .clue-view-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dsr-ui.clue-view:not(.embedded-panel) .clue-view-body {
+  max-height: 80vh;
+}
+
+.dsr-ui .clue-view-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  overflow-y: auto;
+}
+
+.dsr-ui .clue-view-image {
+  position: relative;
+  flex: none;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--dsr-badge);
+}
+
+.dsr-ui .clue-view-image > img.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.dsr-ui .clue-view-image > .dsr-type-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.dsr-ui .clue-view-image .closed-stamp {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 2px solid var(--dsr-stamp);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--dsr-stamp);
+  font-family: var(--dsr-title-font);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+.dsr-ui .clue-view-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dsr-ui .clue-view-chips .dsr-chip .dsr-type-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.dsr-ui .clue-view-source {
+  color: var(--dsr-subtle);
+  font-size: 12px;
+}
+
+.dsr-ui .clue-view-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dsr-ui .clue-view-tags .tag {
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: var(--dsr-badge);
+  color: var(--dsr-subtle);
+  font-size: 11px;
+}
+
+.dsr-ui .clue-description,
+.dsr-ui .clue-level .level-text {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.dsr-ui .clue-description > :first-child,
+.dsr-ui .clue-level .level-text > :first-child {
+  margin-top: 0;
+}
+
+.dsr-ui .clue-description > :last-child,
+.dsr-ui .clue-level .level-text > :last-child {
+  margin-bottom: 0;
+}
+
+.dsr-ui .clue-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsr-ui .clue-levels .levels-summary {
+  font-size: 13px;
+}
+
+.dsr-ui .clue-level {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--dsr-border);
+  border-radius: 6px;
+  background: var(--dsr-panel);
+}
+
+.dsr-ui .clue-level.locked {
+  border-style: dashed;
+  background: none;
+}
+
+.dsr-ui .clue-level .level-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.dsr-ui .clue-level .level-number {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--dsr-badge);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dsr-ui .clue-level.open .level-number {
+  background: var(--dsr-accent);
+  color: var(--dsr-on-accent);
+}
+
+.dsr-ui .clue-level .level-check,
+.dsr-ui .clue-level .level-state {
+  color: var(--dsr-subtle);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dsr-ui .clue-level .level-study {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.dsr-ui .clue-view-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.dsr-ui .clue-view-notes textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.dsr-ui .clue-view-notes .notes-readonly {
+  color: var(--dsr-subtle);
+  white-space: pre-wrap;
+}
+
+.dsr-ui .clue-view-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--dsr-border);
 }

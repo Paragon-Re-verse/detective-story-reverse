@@ -192,3 +192,9 @@ export async function pickItemsDialog({ title, icon = "fa-solid fa-list-check", 
   if (!Array.isArray(pickedIds)) return null;
   return pickedIds;
 }
+
+/** Две буквы для кружка без портрета: «Ада Блэк» → «АБ». @param {string} name */
+export function makeInitials(name) {
+  const words = String(name ?? "").trim().split(/\s+/).filter(Boolean);
+  return words.slice(0, 2).map((word) => word[0]).join("").toLocaleUpperCase(game.i18n.lang) || "?";
+}

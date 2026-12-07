@@ -49,7 +49,7 @@ import { openClueTypesWindow } from "./clue-type-dialog.js";
 import { pickRecipients } from "./transfer-dialogs.js";
 import { openCaseJournal } from "./case-journal.js";
 import { ProfilersConfig, PermissionsWarning } from "./settings-apps.js";
-import { formatDateTime } from "./view-helpers.js";
+import { formatDateTime, makeInitials } from "./view-helpers.js";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -145,12 +145,6 @@ export function registerTemplateDropOnPlayersList() {
   ui.players?.render();
 }
 
-/** «Эли Вейл» → «ЭВ». */
-function makeInitials(name) {
-  const words = String(name ?? "").trim().split(/\s+/).filter(Boolean);
-  return words.slice(0, 2).map((word) => word[0]).join("").toLocaleUpperCase(game.i18n.lang) || "?";
-}
-
 /** Направление передачи для строки вкладки «Передачи». @param {boolean} outgoing */
 function describeDirection(outgoing) {
   if (outgoing) {
@@ -193,7 +187,6 @@ export class GameMasterWindow extends DetectiveApplication {
     this.onlyTouchedZones = true;
     this.library = { search: "", folderId: ALL_FOLDERS, caseFilter: ACTIVE_CASES };
     this.zoneSearch = "";
-    this.pendingFocus = null;
   }
 
   static DEFAULT_OPTIONS = {
@@ -763,19 +756,9 @@ export class GameMasterWindow extends DetectiveApplication {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  async _preRender(context, options) {
-    await super._preRender(context, options);
-    // Поле ввода с фокусом (поиск) переживает перерисовку: фокус и курсор возвращаются после неё.
-    const activeElement = document.activeElement;
-    if (this.element?.contains(activeElement) && activeElement.dataset?.field) {
-      this.pendingFocus = { field: activeElement.dataset.field, start: activeElement.selectionStart, end: activeElement.selectionEnd };
-    }
-  }
-
-  /** @inheritDoc */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
-    this.#createHeaderSlot();
+    this.createHeaderSlot();
     this.#attachDelegatedListeners();
 
     this.subscribe("updateUser", (user, changes) => {
@@ -803,8 +786,7 @@ export class GameMasterWindow extends DetectiveApplication {
   /** @inheritDoc */
   async _onRender(context, options) {
     await super._onRender(context, options);
-    await this.#renderHeader(context.header);
-    this.#restoreFocus();
+    await this.renderHeaderSlot(HEADER_TEMPLATE, context.header);
     if (this.mode === "library") {
       attachFolderTree(this.element.querySelector(".gm-library-split"), {
         getScope: () => this.libraryScope,
@@ -829,31 +811,6 @@ export class GameMasterWindow extends DetectiveApplication {
       onDrop: (event, folderId) => this.#onDropOnPlayerFolder(event, folderId)
     });
     attachContextMenu(this.element.querySelector("[data-clue-collection]"), ".clue-row", (rowElement) => this.#buildClueMenu(rowElement));
-  }
-
-  /** Своё место в шапке окна, сразу после заголовка. Перетаскивание окна за эти кнопки не начинается. */
-  #createHeaderSlot() {
-    const slotElement = document.createElement("div");
-    slotElement.className = "dsr-header-slot";
-    slotElement.addEventListener("pointerdown", (event) => event.stopPropagation());
-    slotElement.addEventListener("dblclick", (event) => event.stopPropagation());
-    this.window.title.after(slotElement);
-    this.headerSlot = slotElement;
-  }
-
-  async #renderHeader(headerContext) {
-    if (!this.headerSlot) return;
-    this.headerSlot.innerHTML = await renderTemplate(HEADER_TEMPLATE, headerContext);
-  }
-
-  #restoreFocus() {
-    if (!this.pendingFocus) return;
-    const { field, start, end } = this.pendingFocus;
-    this.pendingFocus = null;
-    const fieldElement = this.element.querySelector(`[data-field="${field}"]`);
-    if (!fieldElement) return;
-    fieldElement.focus();
-    if (typeof start === "number" && typeof fieldElement.setSelectionRange === "function") fieldElement.setSelectionRange(start, end ?? start);
   }
 
   /** Поля, галочки и перетаскивание — делегированием на окно: вешаются один раз. */

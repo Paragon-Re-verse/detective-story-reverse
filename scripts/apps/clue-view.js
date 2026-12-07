@@ -1,10 +1,13 @@
 import { MODULE_ID, TEMPLATE_PATH } from "../constants.js";
 import { localize, format } from "../i18n.js";
-import { DetectiveApplication, openSingleton } from "./base-application.js";
+import { DetectiveApplication, EmbeddedMixin, openSingleton } from "./base-application.js";
 import { getPlayerClue, setPlayerClueNotes, markPlayerClueSeen, CLUE_SOURCES } from "../data/player-clues.js";
 import { getChangedSectionKeys } from "../data/user-flags.js";
 import { getClueType } from "../data/clue-types.js";
-import { listCasesWithClue, getCaseLabel } from "../data/cases.js";
+import { listCasesWithClue, CASE_STATUS } from "../data/cases.js";
+import { getFolderScope, FOLDER_SCOPES } from "../data/clue-folders.js";
+import { getFolderPath } from "../data/folder-tree.js";
+import { describeClueSource } from "./clue-collection.js";
 import { postClueToChat } from "../chat.js";
 import { isBoardScene } from "../board/board-scenes.js";
 import { placeClueOnBoard } from "../board/clue-cards.js";
@@ -25,7 +28,7 @@ export class ClueViewApplication extends DetectiveApplication {
    * @param {string} originId
    */
   constructor(ownerUser, originId, options = {}) {
-    super({ ...options, id: ClueViewApplication.buildId(ownerUser, originId) });
+    super({ ...options, id: options.id ?? ClueViewApplication.buildId(ownerUser, originId) });
     this.ownerUser = ownerUser;
     this.originId = originId;
   }
@@ -35,7 +38,7 @@ export class ClueViewApplication extends DetectiveApplication {
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["clue-view"],
+    classes: ["dsr-ui", "clue-view"],
     window: { icon: "fa-solid fa-file-magnifying-glass", resizable: true },
     position: { width: 480, height: "auto" },
     actions: {
@@ -48,7 +51,7 @@ export class ClueViewApplication extends DetectiveApplication {
   };
 
   static PARTS = {
-    view: { template: `${TEMPLATE_PATH}/apps/clue-view.hbs`, scrollable: [""] }
+    view: { template: `${TEMPLATE_PATH}/apps/clue-view.hbs`, scrollable: [".clue-view-scroll"] }
   };
 
   get playerClue() {
@@ -65,10 +68,6 @@ export class ClueViewApplication extends DetectiveApplication {
     const playerClue = this.playerClue;
     if (!playerClue) return Object.assign(context, { missing: true });
     const clueType = getClueType(playerClue.typeId);
-    let receivedFromLabel = "";
-    if (playerClue.receivedFrom?.source === CLUE_SOURCES.player) {
-      receivedFromLabel = format("ClueView.ReceivedFrom", { name: playerClue.receivedFrom.name });
-    }
     const isOwner = this.ownerUser.id === game.user.id;
     const isGameMaster = game.user.isGM;
     // Уровни: открытые — с текстом; закрытые игрок видит замком без текста (п. 6), ГМ — с текстом и проверкой.
@@ -85,21 +84,35 @@ export class ClueViewApplication extends DetectiveApplication {
         canToggle: isGameMaster && level.number > 1
       });
     }
-    let nextLevel = null;
+    // «Изучить» — у следующего закрытого уровня, только у владельца улики.
     const nextClosedLevel = getNextClosedLevel(playerClue);
-    if (isOwner && nextClosedLevel) nextLevel = { number: nextClosedLevel.number, checkLabel: describeCheck(nextClosedLevel.check) };
+    for (const level of levels) level.canStudy = isOwner && level.number === nextClosedLevel?.number;
+    const openCount = levels.filter((level) => level.open).length;
+    const cases = listCasesWithClue(playerClue.originId).map((caseData) => ({
+      code: caseData.code,
+      title: caseData.title,
+      closed: caseData.status === CASE_STATUS.closed
+    }));
+    const folders = getFolderScope(FOLDER_SCOPES.user, this.ownerUser.id)?.readFolders() ?? {};
+    const boardAvailable = isBoardScene(canvas?.scene);
+    let boardTitle = localize("ClueList.OpenBoardFirst");
+    if (boardAvailable) boardTitle = localize("ClueList.PlaceOnBoard");
     return Object.assign(context, {
       levels,
       hasLevels: levels.length > 1,
-      nextLevel,
+      levelsSummary: format("Levels.Summary", { levels: `${openCount}/${levels.length}` }),
       clue: playerClue,
       clueType,
       enrichedDescription: await enrichText(playerClue.description),
-      receivedFromLabel,
+      source: describeClueSource(playerClue),
       receivedAt: formatDateTime(playerClue.receivedAt),
-      caseLabels: listCasesWithClue(playerClue.originId).map((caseData) => getCaseLabel(caseData)),
+      cases,
+      locked: cases.some((caseData) => caseData.closed),
+      folderPath: getFolderPath(folders, playerClue.folderId) || localize("ClueFolders.None"),
       isOwner,
-      boardAvailable: isBoardScene(canvas?.scene)
+      isGameMaster,
+      boardAvailable,
+      boardTitle
     });
   }
 
@@ -124,6 +137,14 @@ export class ClueViewApplication extends DetectiveApplication {
       if (journalEntry.id === this.originId) this.render();
     });
     if (this.ownerUser.id === game.user.id) await markPlayerClueSeen(game.user, this.originId);
+  }
+
+  /** Показать в этом же окне (панели) другую улику того же игрока. @param {string} originId */
+  async showClue(originId) {
+    if (originId === this.originId) return;
+    this.originId = originId;
+    if (this.ownerUser.id === game.user.id) await markPlayerClueSeen(game.user, originId);
+    if (this.rendered) await this.render();
   }
 
   /** @inheritDoc */
@@ -192,6 +213,9 @@ export class ClueViewApplication extends DetectiveApplication {
     if (this.playerClue) await startTransfer([this.originId]);
   }
 }
+
+/** Карточка улики внутри другого окна (боковая панель списка улик). */
+export const EmbeddedClueView = EmbeddedMixin(ClueViewApplication);
 
 /**
  * @param {User} ownerUser

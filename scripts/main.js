@@ -28,7 +28,6 @@ import { migrateCaseCodes } from "./data/cases.js";
  */
 
 const PARTIAL_TEMPLATES = {
-  "dsr-clue-list-item": `${TEMPLATE_PATH}/partials/clue-list-item.hbs`,
   "dsr-detection-fields": `${TEMPLATE_PATH}/partials/detection-fields.hbs`,
   "dsr-swatches": `${TEMPLATE_PATH}/partials/swatches.hbs`,
   "dsr-vhs-screen": `${TEMPLATE_PATH}/partials/vhs-screen.hbs`,

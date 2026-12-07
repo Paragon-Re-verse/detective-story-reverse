@@ -313,7 +313,18 @@
             "ViewGrid": "Show as tiles",
             "More": "More",
             "OnlyCurrentCases": "Only current cases",
-            "Open": "Open"
+            "Open": "Open",
+            "OwnerSub": "{name} · clues: {count}",
+            "NoBoard": "No board open",
+            "EmptyTitle": "No clues yet",
+            "EmptyText": "Search zones on scenes — clues you find appear here. Other players can also pass you theirs.",
+            "OfferFolder": "folder “{name}”",
+            "SentWaiting": "waiting for an answer",
+            "Offered": "Offered to you",
+            "OfferFrom": "{name} wants to give you clues",
+            "NoOffers": "No new offers.",
+            "Sent": "You sent",
+            "NothingSent": "You have not sent anything yet."
         },
         "ClueView": {
             "Title": "Clue",
@@ -321,7 +332,9 @@
             "ReceivedFrom": "Received from: {name}",
             "ReceivedAt": "Received",
             "Notes": "Personal notes",
-            "NotesPlaceholder": "Only you can see your notes. When you hand over the clue, they go with it."
+            "NotesPlaceholder": "Only you can see your notes. When you hand over the clue, they go with it.",
+            "ToChat": "To chat",
+            "ToBoard": "To board"
         },
         "Editor": {
             "Title": "Clue: {name}",
@@ -889,7 +902,11 @@
             "StudyFailed": "It didn't work.",
             "Text": "Text",
             "CustomForCopy": "Own levels for this copy",
-            "CustomForCopyHint": "Unchecked, the player's copy takes its levels from the template, so template edits reach the player at once. The box is ticked automatically when you change the levels below."
+            "CustomForCopyHint": "Unchecked, the player's copy takes its levels from the template, so template edits reach the player at once. The box is ticked automatically when you change the levels below.",
+            "Summary": "Levels · {levels} open",
+            "StateOpen": "open",
+            "CheckLabel": "Check: {check}",
+            "StudyButton": "Study"
         }
     }
 }

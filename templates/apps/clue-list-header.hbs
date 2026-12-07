@@ -1,0 +1,6 @@
+{{!-- Свои элементы в шапке списка улик: выбор игрока (ГМ) и журнал дел. --}}
+{{#if playerOptions}}
+<select class="dsr-select dsr-header-select" data-field="owner" aria-label="{{localize 'DETECTIVE_STORY.ClueList.Player'}}">{{#each playerOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+{{/if}}
+<span class="dsr-spacer"></span>
+<button type="button" class="dsr-hbtn" data-action="openCases" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.CasesHint'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.Cases'}}"><i class="fa-solid fa-briefcase" inert></i><span class="label">{{localize "DETECTIVE_STORY.GameMasterWindow.Cases"}}</span></button>
