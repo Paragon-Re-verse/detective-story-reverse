@@ -1,35 +1,65 @@
+{{!-- Карточка улики: отдельное окно и боковая панель списка улик. Контекст — ClueViewApplication. --}}
 <div class="clue-view-body">
     {{#if missing}}
-    <p class="empty-message">{{localize "DETECTIVE_STORY.ClueView.Missing"}}</p>
+    <div class="dsr-note">{{localize "DETECTIVE_STORY.ClueView.Missing"}}</div>
     {{else}}
-    <div class="clue-view-header">
-        <figure class="dsr-polaroid clue-view-polaroid">
-            <img src="{{clue.img}}" alt="">
-            <figcaption>{{clue.name}}</figcaption>
-        </figure>
-        <div class="clue-view-info">
-            <h2>{{clue.name}}</h2>
-            <div class="clue-type"><img src="{{clueType.icon}}" alt=""> {{clueType.name}}</div>
-            {{#if receivedFromLabel}}<div class="received-from"><i class="fa-solid fa-hand-holding-hand"></i> {{receivedFromLabel}}</div>{{/if}}
-            <div class="received-at">{{localize "DETECTIVE_STORY.ClueView.ReceivedAt"}}: {{receivedAt}}</div>
-            {{#if clue.tags.length}}<div class="tags">{{#each clue.tags}}<span class="tag">{{this}}</span>{{/each}}</div>{{/if}}
-            {{#if caseLabels.length}}<div class="case-tags">{{#each caseLabels}}<span class="case-tag">{{this}}</span>{{/each}}</div>{{/if}}
+    <div class="scroll clue-view-scroll">
+        <div class="clue-view-image">
+            {{#if clue.img}}<img class="cover" src="{{clue.img}}" alt="">{{else}}<img class="dsr-type-icon" src="{{clueType.icon}}" alt="">{{/if}}
+            {{#if locked}}<span class="closed-stamp"><i class="fa-solid fa-lock" inert></i>{{localize "DETECTIVE_STORY.Case.ClosedStamp"}}</span>{{/if}}
         </div>
-    </div>
-    <section class="clue-description">{{{enrichedDescription}}}</section>
-    <section class="clue-notes">
-        <h3>{{localize "DETECTIVE_STORY.ClueView.Notes"}}</h3>
-        {{#if isOwner}}
-        <textarea name="notes" rows="5" placeholder="{{localize 'DETECTIVE_STORY.ClueView.NotesPlaceholder'}}">{{clue.notes}}</textarea>
+        <div class="clue-view-chips">
+            <span class="dsr-chip"><img class="dsr-type-icon" src="{{clueType.icon}}" alt="">{{clueType.name}}</span>
+            {{#each cases}}<span class="dsr-code{{#if closed}} closed{{/if}}" data-tooltip="{{title}}">{{code}}</span>{{/each}}
+            <span class="dsr-chip"><i class="fa-solid fa-folder" inert></i>{{folderPath}}</span>
+        </div>
+        <span class="clue-view-source">{{localize "DETECTIVE_STORY.ClueView.ReceivedAt"}}: {{source}} · {{receivedAt}}</span>
+        {{#if clue.tags.length}}<div class="clue-view-tags">{{#each clue.tags}}<span class="tag">{{this}}</span>{{/each}}</div>{{/if}}
+        {{#if hasLevels}}
+        <section class="clue-levels">
+            <strong class="levels-summary">{{levelsSummary}}</strong>
+            {{#each levels}}
+            <article class="clue-level{{#if open}} open{{else}} locked{{/if}}">
+                <div class="level-head">
+                    <span class="level-number">{{number}}</span>
+                    <strong class="ellipsis">{{label}}</strong>
+                    {{#if showLockedDetails}}<span class="level-check">{{checkLabel}} · {{localize "DETECTIVE_STORY.Levels.Dc" dc=dc}}</span>{{/if}}
+                    <span class="spacer"></span>
+                    {{#if canToggle}}
+                    <button type="button" class="dsr-act" data-action="toggleLevel" data-level="{{number}}" data-tooltip="{{#if open}}{{localize 'DETECTIVE_STORY.Levels.Close'}}{{else}}{{localize 'DETECTIVE_STORY.Levels.Open'}}{{/if}}" aria-label="{{#if open}}{{localize 'DETECTIVE_STORY.Levels.Close'}}{{else}}{{localize 'DETECTIVE_STORY.Levels.Open'}}{{/if}}"><i class="fa-solid {{#if open}}fa-lock-open{{else}}fa-lock{{/if}}" inert></i></button>
+                    {{else}}
+                    <span class="level-state">{{#if open}}{{localize "DETECTIVE_STORY.Levels.StateOpen"}}{{else}}<i class="fa-solid fa-lock" inert></i> {{localize "DETECTIVE_STORY.Levels.NotStudied"}}{{/if}}</span>
+                    {{/if}}
+                </div>
+                {{#if html}}<div class="level-text">{{{html}}}</div>{{/if}}
+                {{#if canStudy}}
+                <div class="level-study">
+                    <span class="muted">{{localize "DETECTIVE_STORY.Levels.CheckLabel" check=checkLabel}}</span>
+                    <span class="spacer"></span>
+                    <button type="button" class="dsr-btn accent" data-action="studyLevel"><i class="fa-solid fa-book-open-reader" inert></i>{{localize "DETECTIVE_STORY.Levels.StudyButton"}}</button>
+                </div>
+                {{/if}}
+            </article>
+            {{/each}}
+        </section>
         {{else}}
-        <p class="notes-readonly">{{clue.notes}}</p>
+        <div class="clue-description">{{{enrichedDescription}}}</div>
         {{/if}}
-    </section>
-    <footer class="clue-view-actions">
-        <button type="button" data-action="showInChat"><i class="fa-solid fa-comment"></i> {{localize "DETECTIVE_STORY.ClueList.ShowInChat"}}</button>
+        <label class="clue-view-notes">
+            <strong>{{localize "DETECTIVE_STORY.ClueView.Notes"}}</strong>
+            {{#if isOwner}}
+            <textarea class="dsr-field" name="notes" rows="4" placeholder="{{localize 'DETECTIVE_STORY.ClueView.NotesPlaceholder'}}">{{clue.notes}}</textarea>
+            {{else}}
+            <span class="notes-readonly">{{clue.notes}}</span>
+            {{/if}}
+        </label>
+    </div>
+    <footer class="clue-view-foot">
+        <button type="button" class="dsr-btn" data-action="showInChat"><i class="fa-solid fa-comment" inert></i>{{localize "DETECTIVE_STORY.ClueView.ToChat"}}</button>
         {{#if isOwner}}
-        <button type="button" data-action="placeOnBoard" {{disabled (not boardAvailable)}}><i class="fa-solid fa-thumbtack"></i> {{localize "DETECTIVE_STORY.ClueList.PlaceOnBoard"}}</button>
-        <button type="button" data-action="transferClue"><i class="fa-solid fa-share"></i> {{localize "DETECTIVE_STORY.ClueList.Transfer"}}</button>
+        <button type="button" class="dsr-btn" data-action="placeOnBoard" {{disabled (not boardAvailable)}} data-tooltip="{{boardTitle}}"><i class="fa-solid fa-thumbtack" inert></i>{{localize "DETECTIVE_STORY.ClueView.ToBoard"}}</button>
+        <span class="spacer"></span>
+        <button type="button" class="dsr-btn accent" data-action="transferClue"><i class="fa-solid fa-share" inert></i>{{localize "DETECTIVE_STORY.ClueList.Transfer"}}</button>
         {{/if}}
     </footer>
     {{/if}}

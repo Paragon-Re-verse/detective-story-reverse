@@ -6,7 +6,6 @@ export const SETTING_KEYS = {
   clueTypes: "clueTypes",
   profilers: "profilers",
   profilersCreateCases: "profilersCreateCases",
-  caseCounter: "caseCounter",
   showSetupWarning: "showSetupWarning",
   findAnimation: "findAnimation",
   windowPositions: "windowPositions",
@@ -57,13 +56,6 @@ export function registerSettings({ profilersConfig, permissionsWarning }, onProf
     config: true,
     type: Boolean,
     default: false
-  });
-
-  game.settings.register(MODULE_ID, SETTING_KEYS.caseCounter, {
-    scope: "world",
-    config: false,
-    type: Number,
-    default: 0
   });
 
   game.settings.register(MODULE_ID, SETTING_KEYS.showSetupWarning, {

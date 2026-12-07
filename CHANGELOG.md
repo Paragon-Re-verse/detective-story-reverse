@@ -2,9 +2,71 @@
 
 Русская версия: `CHANGELOG.ru.md`.
 
+## 1.3.0 — 2026-12-07
+
+Three main windows are rebuilt after the 1.3 prototypes. They share one palette, with light and dark styles that follow the Foundry theme.
+
+- **GM window**: a column of players on the left (clue count, profiler badge, online dot) and four tabs for the selected player — “Clues”, “Transfers”, “Theories”, “Zones”. “Give a clue” slides out a library panel with search and folder and case filters; tick clues and give them, or drag one onto a player. “Library” is the second mode of the same window.
+- GM window header: “Cases”, “Zone to scene” (pick a clue and drag it onto the scene), zone labels, the guide, the event log and the **“Settings” gear** — clue types, profilers, permissions, export, import, clearing the log and (in red) reset. A yellow button appears when players lack the rights the clue board needs.
+- Clue types moved from a GM window tab into a small window of their own.
+- The event log is a panel inside the GM window instead of a separate window: the selected player's events or everyone's.
+- **Clue list**: “Clues” and “Transfers” tabs (incoming handovers with “Accept / Decline” and the history of sent ones); a clue opens in a side panel instead of a separate window; a “Current cases” filter, grouping by case or folder, rows or tiles. The GM window uses the same clue list.
+- **Case journal**: “Cases”, “Suspects” and “Archive” modes in the header; case cards on the left; a case header with code, members, “Close case” and a “⋯” menu; the “Overview” tab with description, members, suspects, summary, progress and (in a closed case) the solution. Only the timeline still opens in a separate window.
+- **Case codes** replace case numbers: 4 Latin letters or digits, generated automatically or typed by hand, checked for format and duplicates. Existing cases get codes automatically. The code can be changed from the case's “⋯” menu.
+- New dialogs for creating a case (title, code, description, members) and closing it (close silently or reveal the solution; archive suspects that are in no other open case).
+- Theory verdict buttons are “Accept / Decline”.
+- Removed: the old GM window tabs, the “Data ▾” button, the separate event log window and the separate theories and progress pop-out windows.
+- GM Guide: text updated for the new windows. The screenshots still show the 1.2 windows and will be retaken.
+
+## 1.2.5 — 2026-11-21
+
+- Fixed: the “Levels” tab of the clue editor could not be scrolled, so levels below the window edge (usually level 2 and further) could not be edited. All editor tabs now scroll while the tab bar and the save button stay in place.
+- Long dialogs (timeline event, theory, solution, pickers) scroll inside instead of running off the screen; their buttons stay visible.
+
+## 1.2.4 — 2026-11-21
+
+- Updated and new GM Guide screenshots.
+- Fixed: the case badge of a closed case on clue cards was no longer dimmed after the badge lost its icon.
+- Fixed: the GM label of a deleted zone stayed on the canvas until something refreshed the zones.
+- Clue list: Shift+click no longer starts a range from a card that the previous Ctrl+click had just unselected; “Move selected” clears the selection afterwards, like “Hand over selected”.
+
+## 1.2.3 — 2026-11-21
+
+- Drag a clue from the GM library onto a scene to create a search zone: a transparent 2×2-cell tile with that clue and its detection settings, ready to resize. Board scenes are skipped.
+- The recipient picker has “Case members” buttons that tick all members of an open case at once (giving clues from the library or the editor, handing over between players).
+- Clue list: Ctrl+click adds a card to the selection, Shift+click selects a range, Esc clears it; the “Selected: N” bar appears by itself.
+- Right-click menus: groups separated by lines, unavailable items shown greyed out with the reason (for example “Place on the board” outside a board scene), “Delete” at the bottom in red; menus stay inside the screen.
+- The case number on clue cards is a “#3” badge instead of a folder icon (it was easy to confuse with folders).
+- GM window: Export, Import and Reset moved into one “Data ▾” button; Reset is separated and red and still asks for confirmation.
+- GM Guide: the quick way to make a zone, selection shortcuts, case members in the recipient picker and the “Data” menu.
+
+## 1.2.2 — 2026-11-21
+
+- Updated and new GM Guide screenshots in Russian and English: every page now has pictures.
+- Fixed: the level text editors on the “Levels” tab had no visible input area, and typed text came out reversed.
+- Fixed: on a clue list card, the hidden folder and level badges caught clicks meant for “Edit” and “…”.
+- Fixed: a console error (TypeError in the clue editor preview) after saving a player's copy.
+- A player's copy keeps taking its levels from the template until the GM ticks “Own levels for this copy” (ticked automatically when the levels are changed); saving the card alone no longer freezes them.
+- Menus opened by right-click or “…” close with Escape and when their window closes.
+- An open clue card updates “Place on the board” as soon as the board scene opens.
+- “Details” on a board card opens the player's clue card with all open levels instead of the clue list.
+- The folder panel keeps exactly the width it was dragged to (it used to shrink by a few pixels on reload).
+- “Study” rolls with the same character as a background zone search: the profile character, otherwise the selected token.
+- A write to a case the user doesn't run now reports failure instead of success.
+- GM Guide: the caption of the case journal screenshot describes the case tabs.
+
 ## 1.2.1 — 2026-11-21
 
-- Screenshots in the GM Guide (pages 3, 6, 10, 11, 12), in Russian and English.
+- Clue levels: a clue can have up to 6 levels of information, each with its own text, check and difficulty; level 1 is the description and is open on receipt. A player opens the next level with “Study” (a check against its difficulty, unlimited tries; the GM gets a whisper with the result). The GM opens and closes any level per player — in the clue card, in GM window → Players (the “2/4” button) and for all holders at once from the library. Level texts come from the template unless the GM edited that player's copy. Open levels travel with a handover and merge with a duplicate; chat and board cards show all open levels; case progress and clue cards show “2/4”; a notification, a “new” badge and an event log entry when a level opens.
+- Several cases at once: a case has members (set by the GM). A player sees only cases they are a member of, a profiler runs only such cases; a case without members is visible to everyone.
+- Case journal: tabs inside a case — Overview (description, members, suspects), Clues, Timeline, Theories, Progress; the timeline, theories and progress open right inside the journal and can be popped out into a window. Header buttons became icons. Suspects and members are compact chips; suspects are linked with a searchable grid.
+- Dossier archive: “Archive / Restore from archive” instead of deleting; the Suspects tab has a search and a filter (active, in case, archived, all); archived suspects are hidden in pickers unless “Search the archive” is checked; closing a case offers to archive suspects that are in no other open case. Snapshots of deleted dossiers are now called “deleted dossiers”.
+- GM window for long campaigns: on the Players tab a case filter (the player's cases by default, a specific case or all clues), clues outside any case in a collapsed “No case” group, only zones with attempts by default, collapsible sections, a clue search and the levels button. The library filters by open cases (clues outside cases stay visible); “New clue” goes into the open folder; “Move” and “Delete” moved to the right-click menu and the “…” button.
+- Clue list: “Only current cases” toggle; on the card only “Place on the board” (and “Edit” for the GM) plus “…”, everything else in the right-click menu; a levels badge. The GM can use selection mode for any player.
+- Folder tree: folder actions in the right-click menu, the panel can be hidden and resized by dragging its edge (remembered).
+- Forms: compact searchable chip grids for suspects and clues (event, theory, solution, case clues); the “Check” field is a list of skills and abilities with “Custom formula…”; event color is a palette with “No color” and “Another color”.
+- Case progress: no striped rows, a dash instead of “no zone”, open levels next to found clues; on case cards in the journal the move and unpin buttons and the folder path appear on hover.
+- Screenshots in the GM Guide (pages 3, 6, 10, 11, 12), in Russian and English; new guide pages “Clue levels” and “A long campaign: several cases”, updated pages on clues, suspects, cases and folders. Some screenshots still show the 1.2.0 layout.
 
 ## 1.2.0 — 2026-11-20
 

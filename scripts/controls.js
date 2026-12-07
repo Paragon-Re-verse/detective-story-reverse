@@ -16,7 +16,7 @@ const { renderTemplate } = foundry.applications.handlebars;
 
 /**
  * Группа «Детектив» в левой панели (в v13 хук getSceneControlButtons отдаёт объект).
- * Кнопки: «Список улик», «Журнал дела», «Режим сосредоточения» (переключатель), у ГМ — «Окно ГМ».
+ * Кнопки: «Список улик», «Журнал дел», «Режим сосредоточения» (переключатель), у ГМ — «Окно ГМ».
  * На сцене-доске — инструменты доски: режим доски, стикер, карточка подозреваемого, цвет нити.
  */
 export function registerSceneControls() {
@@ -99,6 +99,17 @@ export function registerKeybindings() {
     onDown: () => {
       toggleFocusMode();
       return true;
+    }
+  });
+  // Esc в активном списке улик снимает выделение (п. 11). В остальных случаях клавиша достаётся Foundry.
+  game.keybindings.register(MODULE_ID, "clearClueSelection", {
+    name: fullKey("Keybindings.ClearSelection"),
+    editable: [{ key: "Escape" }],
+    precedence: CONST.KEYBINDING_PRECEDENCE.PRIORITY,
+    onDown: () => {
+      const clueList = foundry.applications.instances.get("detective-story-clue-list");
+      if (!clueList?.rendered || ui.activeWindow !== clueList) return false;
+      return clueList.clearSelection();
     }
   });
   game.keybindings.register(MODULE_ID, "openGameMasterWindow", {

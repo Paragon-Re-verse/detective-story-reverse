@@ -1,43 +1,107 @@
-<div class="clue-list-body">
-    <header class="clue-list-toolbar">
-        {{#if userChoices}}
-        <select name="ownerUserId" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.Player'}}">{{selectOptions userChoices selected=ownerUserId}}</select>
-        {{/if}}
-        <input type="search" name="search" value="{{searchText}}" placeholder="{{localize 'DETECTIVE_STORY.ClueList.Search'}}">
-        <select name="typeFilter">{{selectOptions typeChoices selected=typeFilter}}</select>
-        <select name="sortMode" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.SortBy'}}">{{selectOptions sortChoices selected=sortMode}}</select>
-        <button type="button" data-action="toggleView" data-tooltip="{{#if isRowsView}}{{localize 'DETECTIVE_STORY.ClueList.ViewGrid'}}{{else}}{{localize 'DETECTIVE_STORY.ClueList.ViewRows'}}{{/if}}">
-            <i class="fa-solid {{#if isRowsView}}fa-table-cells-large{{else}}fa-list{{/if}}" inert></i>
-        </button>
-        {{#if canSelect}}
-        <button type="button" data-action="toggleSelection" class="{{#if selectionMode}}active{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.SelectionMode'}}">
-            <i class="fa-solid fa-list-check"></i>
-        </button>
-        {{/if}}
-    </header>
-    {{#if selectionMode}}
-    <div class="selection-bar">
-        <span>{{localize "DETECTIVE_STORY.ClueList.Selected"}}: <strong data-selected-count>{{selectedCount}}</strong></span>
-        <span class="selection-buttons">
-            <button type="button" data-action="moveSelected" {{disabled (not selectedCount)}}>
-                <i class="fa-solid fa-folder-tree"></i> {{localize "DETECTIVE_STORY.ClueFolders.MoveSelected"}}
-            </button>
-            {{#if canTransfer}}
-            <button type="button" data-action="transferSelected" {{disabled (not selectedCount)}}>
-                <i class="fa-solid fa-share"></i> {{localize "DETECTIVE_STORY.ClueList.TransferSelected"}}
-            </button>
-            {{/if}}
-        </span>
-    </div>
-    {{/if}}
-    <div class="folder-layout">
-        {{> dsr-folder-tree folderTree}}
-        <div class="folder-content">
-            <ul class="clue-grid{{#if selectionMode}} selection-mode{{/if}}{{#if isRowsView}} view-rows{{/if}}">
-                {{#each clues}}{{> dsr-clue-list-item}}{{/each}}
-            </ul>
-            <p class="no-clues empty-message" {{#if hasClues}}hidden{{/if}}>{{localize "DETECTIVE_STORY.ClueList.Empty"}}</p>
-            <p class="filter-empty empty-message" hidden>{{localize "DETECTIVE_STORY.ClueList.NothingFound"}}</p>
+{{!-- Список улик игрока: вкладки «Улики» и «Передачи», боковая панель улики. Контекст — ClueListApplication. --}}
+<div class="dsr-body clue-list-body">
+    <main class="dsr-main">
+        <div class="dsr-player-head">
+            <span class="dsr-avatar" style="background: {{owner.color}}">{{#if owner.portrait}}<img src="{{owner.portrait}}" alt="" draggable="false">{{else}}{{owner.initials}}{{/if}}</span>
+            <div class="who">
+                <span class="who-name">{{owner.characterName}}</span>
+                <span class="who-sub">{{owner.sub}}</span>
+            </div>
+            <div class="case-chips">
+                {{#each owner.cases}}
+                <button type="button" class="case-chip" data-action="openCase" data-case-id="{{id}}" data-tooltip="{{title}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.OpenCase'}}: {{title}}"><i class="fa-solid fa-briefcase" inert></i><strong>{{code}}</strong><span class="ellipsis">{{title}}</span></button>
+                {{/each}}
+            </div>
+            <span class="spacer"></span>
+            <span class="board-state{{#if board.available}} on{{/if}}" data-tooltip="{{board.title}}"><i class="fa-solid fa-thumbtack" inert></i><span class="ellipsis">{{board.label}}</span></span>
         </div>
-    </div>
+
+        <div class="dsr-tabs" role="tablist">
+            {{#each tabs}}
+            <button type="button" role="tab" class="{{#if on}}on{{/if}}" aria-selected="{{#if on}}true{{else}}false{{/if}}" data-action="setTab" data-tab="{{id}}">{{label}}{{#if count}}<span class="dsr-count{{#if urgent}} urgent{{/if}}">{{count}}</span>{{/if}}</button>
+            {{/each}}
+        </div>
+
+        {{#if isClues}}
+        <div class="dsr-toolbar cl-toolbar">
+            <label class="dsr-search"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="search" value="{{clueSearch}}" placeholder="{{localize 'DETECTIVE_STORY.ClueList.Search'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.Search'}}"></label>
+            <select class="dsr-select" data-field="caseFilter" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.CaseFilter'}}">{{#each caseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <select class="dsr-select wide-only" data-field="typeFilter" aria-label="{{localize 'DETECTIVE_STORY.Editor.Type'}}">{{#each typeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <select class="dsr-select wide-only" data-field="sort" aria-label="{{localize 'DETECTIVE_STORY.ClueList.SortBy'}}">{{#each sortOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <select class="dsr-select wide-only" data-field="group" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.GroupBy'}}">{{#each groupOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <button type="button" class="dsr-icon-btn{{#if showTree}} on{{/if}}" data-action="toggleTree" aria-pressed="{{#if showTree}}true{{else}}false{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}"><i class="fa-solid fa-folder-tree" inert></i></button>
+            <div class="dsr-toggle-group">
+                <button type="button" class="{{#unless collection.isGrid}}on{{/unless}}" data-action="setView" data-view="list" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.ViewRows'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.ViewRows'}}"><i class="fa-solid fa-list" inert></i></button>
+                <button type="button" class="{{#if collection.isGrid}}on{{/if}}" data-action="setView" data-view="grid" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.ViewGrid'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.ViewGrid'}}"><i class="fa-solid fa-table-cells-large" inert></i></button>
+            </div>
+        </div>
+        {{#if selectionCount}}
+        <div class="dsr-selection">
+            <strong>{{localize "DETECTIVE_STORY.ClueCollection.SelectedCount" count=selectionCount}}</strong>
+            <span class="spacer"></span>
+            <button type="button" class="dsr-btn" data-action="moveSelected"><i class="fa-solid fa-folder" inert></i>{{localize "DETECTIVE_STORY.ClueFolders.Move"}}</button>
+            {{#if isOwnList}}<button type="button" class="dsr-btn accent" data-action="transferSelected"><i class="fa-solid fa-share" inert></i>{{localize "DETECTIVE_STORY.ClueList.Transfer"}}</button>{{/if}}
+            <button type="button" class="dsr-icon-btn ghost" data-action="clearSelection" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.ClearSelection'}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.ClearSelection'}}"><i class="fa-solid fa-xmark" inert></i></button>
+        </div>
+        {{/if}}
+        <div class="dsr-split cl-clues">
+            {{#if showTree}}{{> dsr-folder-tree folderTree}}{{/if}}
+            {{> dsr-clue-collection collection}}
+        </div>
+        {{/if}}
+
+        {{#if isTransfers}}
+        <div class="scroll cl-transfers">
+            <h3 class="cl-section">{{localize "DETECTIVE_STORY.ClueList.Offered"}}</h3>
+            {{#each incoming}}
+            <article class="offer-card" data-transfer-id="{{id}}" data-sender-id="{{senderId}}">
+                <div class="offer-head">
+                    <span class="dsr-avatar small" style="background: {{color}}">{{initials}}</span>
+                    <span class="offer-who">{{localize "DETECTIVE_STORY.ClueList.OfferFrom" name=senderName}}<span class="muted">{{when}}{{#if folderLine}} · {{folderLine}}{{/if}}</span></span>
+                    <span class="dsr-chip pending">{{localize "DETECTIVE_STORY.Theories.Pending"}}</span>
+                </div>
+                {{#each clues}}
+                <div class="offer-clue">
+                    <span class="dsr-thumb small">{{#if img}}<img src="{{img}}" alt="" loading="lazy">{{else}}<img class="dsr-type-icon" src="{{typeIcon}}" alt="">{{/if}}</span>
+                    <span class="ellipsis">{{name}}</span>
+                    <span class="muted">{{note}}</span>
+                </div>
+                {{/each}}
+                {{#if canAnswer}}
+                <div class="offer-foot">
+                    {{#if hasDuplicates}}<span class="dsr-pop-hint">{{localize "DETECTIVE_STORY.Transfer.DuplicateHint"}}</span>{{/if}}
+                    <span class="spacer"></span>
+                    <button type="button" class="dsr-btn danger" data-action="answerTransfer" data-accept="false">{{localize "DETECTIVE_STORY.Theories.MarkWrong"}}</button>
+                    <button type="button" class="dsr-btn accent" data-action="answerTransfer" data-accept="true"><i class="fa-solid fa-check" inert></i>{{localize "DETECTIVE_STORY.Theories.MarkCorrect"}}</button>
+                </div>
+                {{/if}}
+            </article>
+            {{else}}
+            <div class="dsr-note small">{{localize "DETECTIVE_STORY.ClueList.NoOffers"}}</div>
+            {{/each}}
+            <h3 class="cl-section">{{localize "DETECTIVE_STORY.ClueList.Sent"}}</h3>
+            {{#each outgoing}}
+            <div class="dsr-row transfer-row">
+                <span class="dir-icon out"><i class="fa-solid fa-share" inert></i></span>
+                <span class="name-cell"><span class="name">{{title}}</span><span class="line2">{{line2}}</span></span>
+                <span class="dsr-chip {{statusClass}}">{{statusText}}</span>
+            </div>
+            {{else}}
+            <div class="dsr-note small">{{localize "DETECTIVE_STORY.ClueList.NothingSent"}}</div>
+            {{/each}}
+        </div>
+        {{/if}}
+    </main>
+
+    {{#if panel}}
+    <aside class="dsr-drawer clue-panel" aria-label="{{panel.name}}">
+        <div class="dsr-drawer-head">
+            <i class="fa-solid fa-file-magnifying-glass" inert></i>
+            <strong>{{panel.name}}</strong>
+            <button type="button" class="dsr-icon-btn ghost" data-action="popoutClue" data-tooltip="{{localize 'DETECTIVE_STORY.Case.Popout'}}" aria-label="{{localize 'DETECTIVE_STORY.Case.Popout'}}"><i class="fa-solid fa-up-right-from-square" inert></i></button>
+            <button type="button" class="dsr-icon-btn ghost" data-action="closePanel" aria-label="{{localize 'DETECTIVE_STORY.Common.Close'}}"><i class="fa-solid fa-xmark" inert></i></button>
+        </div>
+        <div class="clue-panel-host"></div>
+    </aside>
+    {{/if}}
 </div>

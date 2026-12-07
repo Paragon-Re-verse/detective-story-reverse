@@ -116,16 +116,13 @@ export async function applyImport(importData, conflictMode) {
     }
   }
 
-  let highestCaseNumber = Number(getSetting(SETTING_KEYS.caseCounter)) || 0;
   for (const caseData of importData.cases) {
     if (game.journal.has(caseData.id)) {
       if (conflictMode === CONFLICT_MODES.replace) await replaceCaseData(caseData);
     } else {
       await createCaseWithId(caseData);
     }
-    highestCaseNumber = Math.max(highestCaseNumber, Number(caseData.number) || 0);
   }
-  await setSetting(SETTING_KEYS.caseCounter, highestCaseNumber);
 }
 
 /**
@@ -141,7 +138,6 @@ export async function resetModuleData({ includePlayerData }) {
   if (journalIds.length) await JournalEntry.deleteDocuments(journalIds);
   await setSetting(SETTING_KEYS.clueTypes, {});
   await setSetting(SETTING_KEYS.libraryFolders, {});
-  await setSetting(SETTING_KEYS.caseCounter, 0);
   if (!includePlayerData) return;
   for (const user of game.users) {
     if (!user.flags?.[MODULE_ID]) continue;

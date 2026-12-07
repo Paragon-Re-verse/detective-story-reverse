@@ -10,7 +10,9 @@
             "Ok": "Got it",
             "Select": "Select",
             "Online": "Online",
-            "Quoted": "“{text}”"
+            "Quoted": "“{text}”",
+            "Search": "Search",
+            "Close": "Close"
         },
         "Roles": {
             "Profiler": "Profiler"
@@ -40,7 +42,8 @@
             "ClueList": "Open clue list",
             "CaseJournal": "Open case journal",
             "Focus": "Focus mode (on/off)",
-            "GameMasterWindow": "Open GM window"
+            "GameMasterWindow": "Open GM window",
+            "ClearSelection": "Clear the clue list selection"
         },
         "Settings": {
             "ProfilersCreateCases": {
@@ -158,7 +161,31 @@
             "Hint": "Built-in types cannot be deleted. Your own types can be added, edited and deleted: clues of a deleted type show as “No type”.",
             "BuiltIn": "built-in",
             "DeleteTitle": "Delete type",
-            "DeleteConfirm": "Delete the type “{name}”?"
+            "DeleteConfirm": "Delete the type “{name}”?",
+            "WindowTitle": "Clue types"
+        },
+        "ClueCollection": {
+            "CurrentCases": "Current cases",
+            "AllClues": "All clues",
+            "CaseOption": "{code} · {title}",
+            "NoCase": "No case",
+            "NoMatch": "Nothing matches the filter.",
+            "NewHint": "New clue: not opened yet",
+            "LevelsTitle": "Levels open: {levels}",
+            "GroupBy": "Group by",
+            "Group": {
+                "case": "By case",
+                "folder": "By folder",
+                "none": "No grouping"
+            },
+            "Folders": "Folders",
+            "SelectedCount": "Selected: {count}",
+            "ClearSelection": "Clear selection",
+            "Source": {
+                "player": "from {name}",
+                "gm": "from GM",
+                "zone": "found"
+            }
         },
         "Kind": {
             "photo": "Photo card",
@@ -209,7 +236,8 @@
             "LabelAttempts": "attempts: {count}",
             "Requires": "Requires clues",
             "RequiresHint": "The zone exists for a player only once they have all of these clues (a chain). Until then it isn't highlighted and clicking it does nothing.",
-            "LabelRequires": "Requires: {clues}"
+            "LabelRequires": "Requires: {clues}",
+            "CreatedFromDrop": "Search zone created: “{clue}”. Resize and configure it like any tile."
         },
         "Detection": {
             "Legend": "Detection",
@@ -224,7 +252,8 @@
             "DifficultyHint": "A number or a formula. Not shown to players.",
             "RollMode": "Roll mode",
             "MaxAttempts": "Attempts",
-            "MaxAttemptsHint": "Attempts per player; 0 means unlimited."
+            "MaxAttemptsHint": "Attempts per player; 0 means unlimited.",
+            "CustomFormula": "Custom formula…"
         },
         "Search": {
             "NoTemplate": "This zone has no clue.",
@@ -250,17 +279,15 @@
         "Chat": {
             "PlayerFoundClue": "<strong>{player}</strong>: clue found — <strong>{clue}</strong>.",
             "TransferAccepted": "<strong>{sender}</strong> → <strong>{recipient}</strong>, clues: {clues}. Accepted.",
-            "TransferDeclined": "<strong>{sender}</strong> → <strong>{recipient}</strong>, clues: {clues}. Declined."
+            "TransferDeclined": "<strong>{sender}</strong> → <strong>{recipient}</strong>, clues: {clues}. Declined.",
+            "LevelStudied": "{player} studies “{clue}”: level {level} opened ({total} vs DC {dc}).",
+            "LevelStudyFailed": "{player} studies “{clue}”: level {level} not opened ({total} vs DC {dc})."
         },
         "ClueList": {
             "Title": "Clue list",
-            "TitleFor": "Clue list: {name}",
             "Player": "Player",
             "Search": "Search by name and tags",
             "AllTypes": "All types",
-            "SelectionMode": "Select several to hand over",
-            "Selected": "Selected",
-            "TransferSelected": "Hand over selected",
             "Empty": "No clues yet.",
             "NothingFound": "Nothing found.",
             "New": "new",
@@ -279,15 +306,29 @@
                 "case": "By case"
             },
             "ViewRows": "Show as rows",
-            "ViewGrid": "Show as tiles"
+            "ViewGrid": "Show as tiles",
+            "More": "More",
+            "Open": "Open",
+            "OwnerSub": "{name} · clues: {count}",
+            "NoBoard": "No board open",
+            "EmptyTitle": "No clues yet",
+            "EmptyText": "Search zones on scenes — clues you find appear here. Other players can also pass you theirs.",
+            "OfferFolder": "folder “{name}”",
+            "SentWaiting": "waiting for an answer",
+            "Offered": "Offered to you",
+            "OfferFrom": "{name} wants to give you clues",
+            "NoOffers": "No new offers.",
+            "Sent": "You sent",
+            "NothingSent": "You have not sent anything yet."
         },
         "ClueView": {
             "Title": "Clue",
             "Missing": "This clue is no longer in the list.",
-            "ReceivedFrom": "Received from: {name}",
             "ReceivedAt": "Received",
             "Notes": "Personal notes",
-            "NotesPlaceholder": "Only you can see your notes. When you hand over the clue, they go with it."
+            "NotesPlaceholder": "Only you can see your notes. When you hand over the clue, they go with it.",
+            "ToChat": "To chat",
+            "ToBoard": "To board"
         },
         "Editor": {
             "Title": "Clue: {name}",
@@ -306,7 +347,8 @@
             "Tabs": {
                 "summary": "Summary",
                 "detection": "Detection",
-                "visual": "Visuals"
+                "visual": "Visuals",
+                "levels": "Levels"
             }
         },
         "Visual": {
@@ -326,13 +368,12 @@
             "Video": "Video file"
         },
         "Grant": {
-            "Button": "Give clue",
             "ToPlayers": "Give to players",
             "PickTitle": "Who gets the clue",
             "PickTemplatesTitle": "Which clues to give",
             "Confirm": "Give",
             "Done": "Clues given: {count}",
-            "DragHint": "Drag onto a player to give the clue",
+            "DragHint": "Drag onto a player to give the clue; onto the scene to create a search zone",
             "DroppedTo": "“{clue}” given to {name}.",
             "AlreadyHas": "{name} already has “{clue}”.",
             "OnlyPlayers": "Clues can only be given to players."
@@ -349,20 +390,17 @@
             "DuplicateHint": "Clues you already have will not be added again.",
             "Question": "Accept?",
             "AcceptedBy": "Your clues were accepted: {name}.",
-            "DeclinedBy": "Your clues were declined: {name}."
+            "DeclinedBy": "Your clues were declined: {name}.",
+            "CaseMembers": "Case members"
         },
         "GameMasterWindow": {
             "Title": "GM window",
             "Tabs": {
                 "players": "Players",
-                "library": "Library",
-                "types": "Types"
+                "library": "Library"
             },
             "NoPlayers": "No players.",
-            "SelectPlayer": "Pick a player on the left.",
-            "ClueCount": "Clues",
             "OpenList": "Open clue list",
-            "PlayerClues": "Player's clues",
             "NoClues": "The player has no clues.",
             "Attempts": "Attempts per zone",
             "AttemptsColumn": "Attempts",
@@ -374,7 +412,84 @@
             "NoZones": "No search zones yet.",
             "ResetAllZones": "Reset all",
             "ResetForPlayer": "Reset for this player",
-            "ResetForAll": "Reset for all players in this zone"
+            "ResetForAll": "Reset for all players in this zone",
+            "CaseFilter": "Case",
+            "FilterActiveCases": "Open cases",
+            "FilterAll": "All clues",
+            "OnlyTouched": "only with attempts",
+            "PlayerTabs": {
+                "clues": "Clues",
+                "transfers": "Transfers",
+                "theories": "Theories",
+                "zones": "Zones"
+            },
+            "Offline": "offline",
+            "Cases": "Cases",
+            "CasesHint": "Open the case journal",
+            "OpenCase": "Open the case in the journal",
+            "ZoneToScene": "Zone to scene",
+            "ZoneToSceneHint": "Drag a clue onto the scene to create a search zone",
+            "ZoneToSceneText": "Drag a clue onto the scene: a search zone with its settings appears where you drop it.",
+            "ZoneSearch": "Find a clue",
+            "DragToScene": "Drag to the scene",
+            "ZoneLabelsOn": "Zone labels on",
+            "ZoneLabelsOff": "Zone labels off",
+            "ZoneLabelsHint": "Only the GM sees labels above zones.",
+            "Guide": "GM guide",
+            "Settings": "Settings",
+            "SettingsHint": "Clue types, profilers, data",
+            "PlayerActions": "Player actions",
+            "MarkAllRead": "Mark all as read",
+            "MarkedRead": "{name}'s clues are marked as read.",
+            "CopyClues": "Copy clues to another player…",
+            "CopyCluesTitle": "Copy clues ({count}) to",
+            "OpenCharacter": "Open character sheet",
+            "NoCharacter": "The player has no assigned character.",
+            "TakeAllClues": "Take away all clues",
+            "TakeAllConfirm": "Take all clues ({count}) away from {name}? This cannot be undone.",
+            "LockedStay": "Clues of closed cases stay: {count}.",
+            "DeleteSelectedConfirm": "Delete the selected clues ({count}) from {name}?",
+            "Give": "Give a clue",
+            "GiveTo": "Give to: {name}",
+            "GivePicked": "Give {count} → {name}",
+            "DrawerDragHint": "Tick clues or drag one onto a player",
+            "AllFolders": "All folders ({count})",
+            "NoCluesTitle": "The player has no clues",
+            "NoCluesText": "Give a clue from the library or drag one onto the player.",
+            "NothingToOpen": "The selected clues have no closed levels.",
+            "LevelsOpened": "Levels opened: {count}.",
+            "LevelsTitle": "Levels of “{clue}”",
+            "LevelsHint": "Click a cell to open or close the level for that player.",
+            "LevelOpen": "Open",
+            "LevelClosed": "Closed",
+            "AllLevelsOpen": "All levels are open",
+            "OpenLevelForAll": "Open level {number} for everyone",
+            "MissingHolders": "Not held by: {names}",
+            "LevelCount": "Levels in the template",
+            "TransfersHint": "Transfers between players. If the recipient does not answer, the GM can confirm or cancel the transfer.",
+            "CompletedTransfers": "Show completed",
+            "Incoming": "Incoming",
+            "Outgoing": "Outgoing",
+            "TransferIn": "Receives {clues}",
+            "TransferOut": "Sends {clues}",
+            "TransferFolder": "folder “{name}”",
+            "WaitingFor": "waiting for: {name}",
+            "TransferAccepted": "accepted",
+            "TransferDeclined": "declined",
+            "ConfirmTransfer": "Confirm",
+            "ConfirmTransferHint": "Confirm for the recipient: the clues appear for them at once",
+            "CancelTransfer": "Cancel",
+            "TransferConfirmed": "Transfer confirmed: {name}.",
+            "TransferCancelled": "Transfer cancelled.",
+            "NoTransfers": "No transfers.",
+            "TheoriesHint": "Theories submitted by the profiler. The player sees your decision.",
+            "TheoryClues": "clues: {count}",
+            "MatchWithSolution": "Match with the solution",
+            "SolutionMissing": "The case solution is not set",
+            "Compare": "Compare with the solution",
+            "OnlyTouchedZones": "Only zones with attempts",
+            "JournalScope": "Only {name}",
+            "NoPlayerEvents": "The player has no events yet."
         },
         "Library": {
             "Search": "Search by name and tags",
@@ -409,16 +524,13 @@
         },
         "Case": {
             "NumberLabel": "Case #{number}",
-            "NumberBadge": "#{number}",
             "Create": "New case",
             "CreateTitle": "New case",
             "Title": "Title",
             "Description": "Description",
-            "Clues": "Clues",
             "Suspects": "Suspects",
             "Close": "Close case",
             "CloseTitle": "Close case",
-            "CloseConfirm": "Close the case? Pinned clues cannot be edited or deleted while the case is closed.",
             "Reopen": "Reopen",
             "DeleteTitle": "Delete case",
             "DeleteConfirm": "Delete {label} together with its timeline?",
@@ -432,13 +544,21 @@
             "Link": "Link",
             "Unlink": "Unlink",
             "ClueLocked": "The clue is locked by a closed case.",
-            "ArchiveHint": "Closed cases. Pick a case to open or reopen it.",
             "ArchiveEmpty": "The archive is empty.",
             "ClosedStamp": "Case closed",
-            "ArchivedSuspects": "Archived suspects",
-            "ArchivedSuspectsEmpty": "No archived suspects.",
+            "ArchivedSuspects": "Deleted dossiers",
             "ClosedReadOnly": "The case is closed: reopen it first to change it.",
-            "NoCluesAll": "The case has no clues."
+            "NoCluesAll": "The case has no clues.",
+            "EditMembers": "Case members",
+            "Members": "Members",
+            "NoMembers": "No members set — every player sees the case.",
+            "Popout": "Open in a separate window",
+            "Subtabs": {
+                "overview": "Overview",
+                "clues": "Clues"
+            },
+            "CodeLabel": "Case {code}",
+            "CloseTitleFor": "Close case {code}?"
         },
         "CaseJournal": {
             "Title": "Case journal",
@@ -446,7 +566,45 @@
                 "cases": "Cases",
                 "suspects": "Suspects",
                 "archive": "Archive"
-            }
+            },
+            "OpenCases": "Active cases",
+            "ClosedCases": "Closed cases",
+            "OpenedSub": "opened {when} · members: {count}",
+            "ClosedSub": "closed {when} · members: {count}",
+            "ReadOnly": "read only",
+            "MyTheories": "My theories",
+            "CluesInCase": "Clues in the case",
+            "MyCluesInCase": "Your clues in the case",
+            "TimelineEvents": "Timeline events",
+            "FoundByGroup": "Found by the group",
+            "FoundOf": "{found} of {total}",
+            "EditDetails": "Edit title and description",
+            "ChangeCode": "Change code",
+            "Code": "Case code",
+            "OtherCode": "Another code",
+            "CodeHint": "Generated automatically. You can enter your own: 4 Latin letters or digits, no duplicates.",
+            "CodeStatus": {
+                "ok": "Code is free",
+                "format": "Use 4 Latin letters or digits",
+                "taken": "Code is already taken"
+            },
+            "CreateButton": "Create case",
+            "DescriptionPlaceholder": "What happened — case members will see this",
+            "MembersAll": "No members chosen — every player will see the case.",
+            "MembersSome": "{count} of {total} players and the GM will see the case.",
+            "CloseText": "{title} will move to the archive. Players keep the case clues, but they cannot be edited or deleted until the case is reopened.",
+            "ShelveSuspects": "Move the case suspects to the archive ({count}): {names}",
+            "RevealQuestion": "A solution is written. Reveal it to players now? You can also do it later from the archive.",
+            "SuspectSearch": "Name or tag",
+            "SuspectFilter": "Which dossiers to show",
+            "PendingTheories": "Theories awaiting a verdict",
+            "NoDescription": "No description yet.",
+            "NotRevealed": "not revealed",
+            "Guilty": "Guilty:",
+            "ThisIsYou": "you",
+            "Summary": "Summary",
+            "ClueSearch": "Search case clues",
+            "PinnedCount": "Pinned to the case: {count}"
         },
         "Suspect": {
             "Unnamed": "Unknown",
@@ -461,10 +619,21 @@
             "MyNotesHint": "Only you can see these.",
             "DeleteTitle": "Delete dossier",
             "DeleteConfirm": "Delete the suspect's dossier?",
-            "Archived": "archived",
+            "Archived": "dossier deleted",
             "ArchivedNote": "The dossier was deleted. This is a snapshot taken at deletion, kept in the case.",
             "Deleted": "This suspect's dossier was deleted.",
-            "DeleteArchiveNote": "The suspect is linked to cases: {cases}. They will stay there as an archived suspect."
+            "DeleteArchiveNote": "The suspect is linked to cases: {cases}. A snapshot of the dossier stays in them.",
+            "Filter": {
+                "active": "Active",
+                "all": "All",
+                "inCase": "In case: {code} “{title}”",
+                "shelved": "Archived"
+            },
+            "SearchShelved": "Search the archive",
+            "Shelve": "Archive",
+            "Unshelve": "Restore from archive",
+            "ShelvedBadge": "archived",
+            "ShelvedNote": "This dossier is archived: hidden from lists, not deleted."
         },
         "Timeline": {
             "Title": "Timeline",
@@ -497,7 +666,6 @@
             "Approximate": "Approximate time",
             "Location": "Place",
             "Color": "Color",
-            "UseColor": "Custom color",
             "Visibility": "Visibility",
             "VisibilityHint": "“By clue”: players who have at least one of the checked clues see the event.",
             "VisibilityChoices": {
@@ -510,7 +678,9 @@
             "NoCaseClues": "No clues are pinned to the case.",
             "DayLabel": "Day {day}, {time}",
             "DayShort": "Day {day}",
-            "NoTime": "No time set"
+            "NoTime": "No time set",
+            "NoColor": "No color",
+            "OtherColor": "Another color"
         },
         "Permissions": {
             "Title": "Player permissions on the board",
@@ -569,28 +739,12 @@
             "NoVideo": "No video file is attached to the cassette."
         },
         "EventLog": {
-            "Open": "Event log",
             "Title": "Event log",
             "AllPlayers": "All participants",
-            "AllEvents": "All events",
             "Empty": "No events yet.",
-            "NothingFound": "Nothing matches the filter.",
             "Clear": "Clear log",
             "ClearTitle": "Clear event log",
             "ClearConfirm": "Delete all log entries of all participants? Clues and cases are not affected.",
-            "Types": {
-                "found": "Discoveries",
-                "failed": "Failed searches",
-                "transferSent": "Handovers",
-                "transferAccepted": "Accepted handovers",
-                "transferDeclined": "Declined handovers",
-                "placedOnBoard": "Placed on the board",
-                "shownInChat": "Shown in chat",
-                "granted": "Given by the GM",
-                "pinned": "Pinned to a case",
-                "caseClosed": "Cases closed",
-                "caseReopened": "Cases reopened"
-            },
             "Text": {
                 "found": "Found: “{clue}” (scene “{scene}”)",
                 "failed": "Failed search: “{clue}”, attempt {attempt} of {max} (scene “{scene}”)",
@@ -603,7 +757,8 @@
                 "granted": "Given → {recipient}: {clues}",
                 "pinned": "Pinned to {case}: “{clue}”",
                 "caseClosed": "Closed {case}",
-                "caseReopened": "Reopened {case}"
+                "caseReopened": "Reopened {case}",
+                "levelOpened": "Level {level} of “{clue}” → {player}"
             }
         },
         "Stamps": {
@@ -641,7 +796,6 @@
             "MoveTo": "Move to folder",
             "MoveTitle": "Move to folder",
             "Move": "Move",
-            "MoveSelected": "Move selected",
             "MoveDenied": {
                 "cycle": "A folder can't be put inside itself or its subfolder.",
                 "depth": "Folders can be at most {depth} levels deep."
@@ -658,7 +812,11 @@
             "DeleteWithTemplates": "Delete the folder with its templates",
             "LockedKept": "Clues of a closed case were not deleted and moved one level up: {count}.",
             "CopiedTo": "Folder “{folder}” given to {name}. New clues: {count}.",
-            "CaseOnlyFromList": "Only folders from the clue list can be moved into a case."
+            "CaseOnlyFromList": "Only folders from the clue list can be moved into a case.",
+            "HideTree": "Hide folders",
+            "ShowTree": "Show folders",
+            "RightClickHint": "Right-click a folder for subfolder, edit, delete. Drag the panel edge to resize.",
+            "Actions": "Folder actions"
         },
         "Theories": {
             "Title": "Theories",
@@ -675,11 +833,11 @@
             "Empty": "No theories yet.",
             "Pending": "awaiting decision",
             "Verdict": {
-                "correct": "correct",
-                "wrong": "wrong"
+                "correct": "accepted",
+                "wrong": "rejected"
             },
-            "MarkCorrect": "Correct",
-            "MarkWrong": "Wrong",
+            "MarkCorrect": "Accept",
+            "MarkWrong": "Reject",
             "ClearVerdict": "Clear decision",
             "Suspects": "Suspects",
             "NoSuspects": "No suspects.",
@@ -693,7 +851,6 @@
             "NoMatch": "Does not match the solution",
             "SuspectRequired": "Choose at least one suspect.",
             "Submitted": "The theory was sent to the GM.",
-            "CloseConfirm": "Close the case? Reveal the solution to players now? It can also be revealed later from the theories window of the closed case.",
             "CloseAndReveal": "Close and reveal the solution",
             "CloseSilently": "Close without the solution",
             "RevealConfirm": "Reveal the solution to all players? A window opens for everyone online, and a chat message stays for the rest.",
@@ -719,6 +876,37 @@
             "Folders": "Library folders",
             "NoFolders": "The library has no folders.",
             "Templates": "Individual templates"
+        },
+        "Levels": {
+            "Close": "Close level",
+            "Open": "Open level",
+            "Count": "Number of levels",
+            "Dc": "DC {dc}",
+            "EditorHint": "Level 1 is the clue description, open right away. Levels 2–6 are opened by the GM or by the player with “Study” (a check against the level's difficulty).",
+            "LevelOneHint": "The description from the “Summary” tab. A player gets it open as soon as they receive the clue.",
+            "ForHolders": "Levels for players…",
+            "HoldersDone": "Changed for players: {count}.",
+            "HoldersHint": "Tick the players who have this clue.",
+            "HoldersTitle": "Levels of “{clue}”",
+            "Level": "Level",
+            "LevelN": "Level {number}",
+            "Manage": "Levels…",
+            "NoExtraLevels": "The clue has a single level.",
+            "NoHolders": "Nobody has this clue yet.",
+            "NotStudied": "Not studied",
+            "Opened": "Clue “{clue}”: level {level} opened.",
+            "PlayerHint": "Checked levels are open for the player.",
+            "PlayerTitle": "Levels: {clue} — {player}",
+            "Progress": "Levels open",
+            "Study": "Study: level {number} ({check})",
+            "StudyFailed": "It didn't work.",
+            "Text": "Text",
+            "CustomForCopy": "Own levels for this copy",
+            "CustomForCopyHint": "Unchecked, the player's copy takes its levels from the template, so template edits reach the player at once. The box is ticked automatically when you change the levels below.",
+            "Summary": "Levels · {levels} open",
+            "StateOpen": "open",
+            "CheckLabel": "Check: {check}",
+            "StudyButton": "Study"
         }
     }
 }

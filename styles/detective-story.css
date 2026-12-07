@@ -39,29 +39,18 @@
   box-shadow: 0 0 6px var(--color-shadow-highlight, rgba(255, 100, 0, 0.5));
 }
 
-.detective-story .tags,
-.detective-story .case-tags {
+.detective-story .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
 
-.detective-story .tag,
-.detective-story .case-tag {
+.detective-story .tag {
   border: 1px solid var(--color-border);
   border-radius: 3px;
   padding: 0 4px;
   font-size: var(--font-size-11, 11px);
   color: var(--color-text-secondary);
-}
-
-.detective-story .case-tag {
-  border-color: var(--color-text-accent);
-}
-
-.detective-story .case-tag.closed {
-  opacity: 0.7;
-  text-decoration: line-through;
 }
 
 /* ---------- Образцы цветов ---------- */
@@ -114,158 +103,6 @@
   height: 32px;
 }
 
-/* ---------- Список улик ---------- */
-
-.detective-story.clue-list .window-content {
-  padding: 0;
-}
-
-.detective-story .clue-list-body {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-
-.detective-story .clue-list-toolbar {
-  display: flex;
-  gap: 4px;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .clue-list-toolbar input[type="search"] {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .clue-list-toolbar select {
-  flex: 0 0 auto;
-  width: auto;
-  max-width: 160px;
-}
-
-.detective-story .clue-list-toolbar button {
-  flex: 0 0 32px;
-}
-
-.detective-story .selection-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0.5rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .selection-bar button {
-  flex: 0 0 auto;
-}
-
-.detective-story .clue-grid {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 8px;
-  align-content: start;
-}
-
-.detective-story .clue-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 5px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-}
-
-.detective-story .clue-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-}
-
-.detective-story .clue-item.is-new {
-  border-color: var(--color-text-accent);
-}
-
-.detective-story .clue-item.highlighted,
-.detective-story .clue-item:has(.clue-select input:checked) {
-  border-color: var(--color-text-accent);
-  box-shadow: 0 0 0 1px var(--color-text-accent), 0 0 10px var(--color-shadow-highlight, rgba(238, 155, 58, 0.5));
-}
-
-.detective-story .clue-thumb {
-  position: relative;
-  aspect-ratio: 1;
-  cursor: pointer;
-  border-radius: 6px;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.25);
-}
-
-.detective-story .clue-thumb .clue-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: none;
-  transition: transform 0.2s ease;
-}
-
-.detective-story .clue-item:hover .clue-image {
-  transform: scale(1.04);
-}
-
-.detective-story .clue-thumb .type-badge {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 26px;
-  height: 26px;
-  border: none;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
-}
-
-.detective-story .clue-thumb .new-badge {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 6px;
-  border-radius: 10px;
-  background: var(--color-text-accent);
-  color: #1b1209;
-  font-size: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-}
-
-.detective-story .clue-thumb .new-badge i {
-  font-size: 8px;
-}
-
-.detective-story .thumb-footer {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px;
-  transition: opacity 0.15s ease;
-}
-
 .detective-story .case-chip {
   display: inline-flex;
   align-items: center;
@@ -283,187 +120,23 @@
   font-size: 9px;
 }
 
-.detective-story .case-chip.closed i {
-  color: #9f8475;
+.detective-story .case-chip.closed {
+  background: rgba(60, 55, 50, 0.75);
+  color: #b8ada0;
+  text-decoration: line-through;
 }
 
-.detective-story .thumb-footer .lock-badge {
-  margin-left: auto;
-  color: #f7f3e8;
-  text-shadow: 0 0 3px #000;
-}
-
-.detective-story .clue-actions {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  gap: 2px;
-  padding: 18px 4px 5px;
-  background: linear-gradient(to bottom, transparent, rgba(10, 8, 14, 0.92) 55%);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  pointer-events: none;
-}
-
-.detective-story .clue-item:hover .clue-actions,
-.detective-story .clue-item:focus-within .clue-actions {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.detective-story .clue-item:hover .thumb-footer {
-  opacity: 0;
-}
-
-.detective-story .clue-actions button {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  min-height: 26px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: #f7f3e8;
-  font-size: 12px;
-  box-shadow: none;
-}
-
-.detective-story .clue-actions button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--color-text-accent);
-}
-
-.detective-story .clue-actions button:disabled {
-  opacity: 0.4;
-}
-
-.detective-story .clue-grid.selection-mode .clue-actions {
-  display: none;
-}
-
-.detective-story .clue-select {
-  display: none;
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 1;
-}
-
-.detective-story .clue-grid.selection-mode .clue-select {
-  display: block;
-}
-
-.detective-story .clue-grid.selection-mode .new-badge {
-  display: none;
-}
-
-.detective-story .clue-name {
-  font-size: var(--font-size-12, 12px);
-  text-align: center;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ---------- Просмотр улики ---------- */
-
-.detective-story .clue-view-header {
-  display: flex;
-  gap: 12px;
-}
-
-.detective-story .clue-view-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.detective-story .clue-view-info h2 {
-  margin: 0;
-  border: none;
-}
-
-.detective-story .clue-type img,
-.detective-story .template-meta img,
-.detective-story .mini-clue-list .clue-type img {
-  width: 18px;
-  height: 18px;
-  border: none;
-  vertical-align: middle;
-}
-
-/* Значок типа и название — одна строка: в узкой строке списка они не должны переноситься друг под друга */
-.detective-story .mini-clue-list .clue-type,
-.detective-story .template-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.detective-story .mini-clue-list .clue-name {
-  overflow: hidden;
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.detective-story .mini-clue-list .lock-slot {
-  flex: 0 0 14px;
-  text-align: center;
-}
-
-.detective-story .clue-view-info .clue-type {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.detective-story .clue-view-info .clue-type img {
-  width: 22px;
-  height: 22px;
-}
-
-.detective-story .received-from {
-  color: var(--color-text-accent, var(--color-text-secondary));
-}
-
-.detective-story .received-at {
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .clue-description,
-.detective-story .dossier-text,
-.detective-story .case-text {
+.detective-story .dossier-text {
   padding: 0.25rem 0;
 }
 
-.detective-story .clue-notes textarea,
 .detective-story .personal-notes textarea {
   width: 100%;
   resize: vertical;
 }
 
-.detective-story .notes-readonly {
-  white-space: pre-wrap;
-}
-
-.detective-story .clue-view-actions,
 .detective-story .dossier-actions,
-.detective-story .permissions-buttons,
-.detective-story .gm-footer {
+.detective-story .permissions-buttons {
   display: flex;
   gap: 4px;
 }
@@ -499,28 +172,6 @@
   width: 64px;
 }
 
-/* ---------- Окно ГМ ---------- */
-
-.detective-story.gm-window .gm-players {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 8px;
-  min-height: 0;
-  height: 100%;
-}
-
-.detective-story.gm-window .gm-players:not(.active) {
-  display: none;
-}
-
-.detective-story .player-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  border-right: 1px solid var(--color-border);
-}
-
 .detective-story .player-row {
   display: flex;
   align-items: center;
@@ -536,43 +187,6 @@
 
 .detective-story .player-row.selected {
   outline: 1px solid var(--color-text-accent);
-}
-
-.detective-story .player-portrait {
-  position: relative;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-}
-
-.detective-story .player-portrait img {
-  width: 34px;
-  height: 34px;
-  object-fit: cover;
-  object-position: top;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-}
-
-.detective-story .player-portrait .status-dot {
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 11px;
-  height: 11px;
-  border: 2px solid var(--color-cool-5, #0b0a13);
-}
-
-.detective-story .player-names {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .character-name {
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-11, 11px);
 }
 
 .detective-story .status-dot {
@@ -594,63 +208,17 @@
   font-size: 8px;
 }
 
-.detective-story .clue-count {
-  min-width: 24px;
-  text-align: center;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  font-size: var(--font-size-11, 11px);
-}
-
-.detective-story .player-details {
-  overflow-y: auto;
-  min-height: 0;
-  padding-right: 4px;
-}
-
-.detective-story .player-details-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.detective-story .player-details-header h3 {
-  margin: 0;
-  border: none;
-}
-
-.detective-story .header-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.detective-story .header-buttons button {
-  flex: 0 0 auto;
-}
-
-.detective-story .mini-clue-list,
-.detective-story .template-list,
-.detective-story .type-list,
 .detective-story .picker-list,
 .detective-story .recipient-list,
 .detective-story .profiler-list,
 .detective-story .transfer-clues,
-.detective-story .pinned-clues,
-.detective-story .linked-suspects,
-.detective-story .case-list,
 .detective-story .import-summary {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.detective-story .mini-clue-list li,
-.detective-story .type-row,
-.detective-story .picker-list li label,
-.detective-story .linked-suspects li {
+.detective-story .picker-list li label {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -658,10 +226,7 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.detective-story .mini-clue-list img,
-.detective-story .picker-list img,
-.detective-story .linked-suspects img,
-.detective-story .type-row img {
+.detective-story .picker-list img {
   width: 32px;
   height: 32px;
   object-fit: cover;
@@ -670,44 +235,12 @@
   flex: 0 0 auto;
 }
 
-.detective-story .mini-clue-list .clue-name,
-.detective-story .type-name {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .zones-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.detective-story .zones-header button {
-  flex: 0 0 auto;
-  width: auto;
-}
-
-.detective-story .zone-table td,
-.detective-story .zone-table th,
 .detective-story .permissions-table td,
 .detective-story .permissions-table th {
   padding: 3px 4px;
   text-align: left;
 }
 
-.detective-story .zone-table tr.touched td {
-  color: var(--color-text-primary);
-}
-
-.detective-story .zone-buttons {
-  display: flex;
-  gap: 2px;
-  justify-content: flex-end;
-}
-
-.detective-story .library-toolbar,
-.detective-story .types-toolbar,
-.detective-story .suspects-toolbar,
 .detective-story .timeline-toolbar {
   display: flex;
   align-items: center;
@@ -715,244 +248,18 @@
   margin-bottom: 6px;
 }
 
-.detective-story .library-toolbar input {
-  flex: 1;
-}
-
-.detective-story .library-toolbar button,
-.detective-story .types-toolbar button,
-.detective-story .suspects-toolbar button,
 .detective-story .timeline-toolbar button {
   flex: 0 0 auto;
   width: auto;
 }
 
-.detective-story .template-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .template-image {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border: none;
-  border-radius: 4px;
-}
-
-.detective-story .template-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .template-name {
-  font-weight: bold;
-}
-
-.detective-story .template-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .template-buttons {
-  display: flex;
-  gap: 2px;
-}
-
-.detective-story .type-builtin {
-  color: var(--color-text-subtle);
-  font-style: italic;
-}
-
-.detective-story .gm-footer {
-  border-top: 1px solid var(--color-border);
-  padding-top: 6px;
-}
-
-.detective-story .gm-footer .danger,
 .detective-story .danger {
   color: var(--color-level-error);
-}
-
-/* ---------- Журнал дела ---------- */
-
-.detective-story .case-tab {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 10px;
-  height: 100%;
-  min-height: 0;
-}
-
-.detective-story .case-tab:not(.active) {
-  display: none;
-}
-
-.detective-story .case-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-right: 1px solid var(--color-border);
-  padding-right: 6px;
-  min-height: 0;
-}
-
-.detective-story .case-list {
-  overflow-y: auto;
-}
-
-.detective-story .case-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 6px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.detective-story .archive-tab .case-row {
-  flex-direction: row;
-  gap: 8px;
-  align-items: center;
-}
-
-.detective-story .case-row:hover {
-  background: var(--color-control-hover, rgba(255, 255, 255, 0.05));
-}
-
-.detective-story .case-row.selected {
-  outline: 1px solid var(--color-text-accent);
-}
-
-.detective-story .case-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  min-width: 32px;
-  padding: 1px 7px;
-  border-radius: 4px 4px 4px 0;
-  background: #d8c49a;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.35);
-  color: #2b2215;
-  font-family: "PT Mono", monospace;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.detective-story .case-badge.large {
-  padding: 2px 9px;
-  font-size: 0.7em;
-  vertical-align: middle;
-}
-
-.detective-story .case-details {
-  position: relative;
-}
-
-.detective-story .case-stamp {
-  position: absolute;
-  top: 96px;
-  right: 28px;
-  z-index: 2;
-  pointer-events: none;
-  padding: 3px 14px;
-  border: 4px double #b3261e;
-  border-radius: 6px;
-  background: rgba(179, 38, 30, 0.06);
-  color: #b3261e;
-  font-family: "PT Mono", monospace;
-  font-size: 1.35em;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transform: rotate(-11deg);
-  opacity: 0.85;
 }
 
 .detective-story .case-number {
   font-weight: bold;
   color: var(--color-text-accent, var(--color-text-primary));
-}
-
-.detective-story .case-title {
-  color: var(--color-text-secondary);
-}
-
-.detective-story .case-details {
-  overflow-y: auto;
-  min-height: 0;
-  padding-right: 4px;
-}
-
-.detective-story .case-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .case-header h2 {
-  flex: 1;
-  margin: 0;
-  border: none;
-}
-
-.detective-story .case-header input {
-  flex: 1;
-}
-
-.detective-story .case-buttons {
-  display: flex;
-  gap: 4px;
-}
-
-.detective-story .case-buttons button {
-  flex: 0 0 auto;
-  width: auto;
-}
-
-.detective-story .case-section h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.detective-story .inline-edit {
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .pinned-clues {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 14px 10px;
-  min-height: 60px;
-  padding: 10px 6px;
-  border-radius: 8px;
-}
-
-.detective-story .pinned-dropzone {
-  border: 2px dashed var(--color-border);
-}
-
-.detective-story .pinned-dropzone.drag-over {
-  border-color: var(--color-text-accent);
-  background: rgba(238, 155, 58, 0.06);
-}
-
-.detective-story .pinned-clue {
-  position: relative;
-  display: flex;
-  justify-content: center;
 }
 
 .detective-story .dsr-polaroid.small {
@@ -961,14 +268,6 @@
   padding: 5px 5px 0;
   cursor: pointer;
   transition: transform 0.12s ease;
-}
-
-.detective-story .pinned-clue:nth-child(even) .dsr-polaroid.small {
-  transform: rotate(1.8deg);
-}
-
-.detective-story .pinned-clue .dsr-polaroid.small:hover {
-  transform: rotate(0deg) scale(1.04);
 }
 
 .detective-story .dsr-polaroid.small figcaption {
@@ -980,31 +279,6 @@
   filter: grayscale(0.5);
 }
 
-.detective-story .unpin-button {
-  position: absolute;
-  top: 0;
-  right: 2px;
-  z-index: 1;
-  width: 22px;
-  min-width: 22px;
-  height: 22px;
-  min-height: 22px;
-  border-radius: 50%;
-  font-size: 11px;
-}
-
-.detective-story .pinned-clues .drop-hint,
-.detective-story .pinned-clues .empty-message {
-  grid-column: 1 / -1;
-}
-
-.detective-story .drop-hint {
-  color: var(--color-text-subtle);
-  font-style: italic;
-  text-align: center;
-  padding: 6px;
-}
-
 .detective-story .link-suspect {
   display: flex;
   gap: 4px;
@@ -1014,40 +288,6 @@
 .detective-story .link-suspect button {
   flex: 0 0 auto;
   width: auto;
-}
-
-.detective-story .suspect-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
-}
-
-.detective-story .suspect-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 6px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.detective-story .suspect-card img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top;
-  border: none;
-  border-radius: 4px;
-}
-
-.detective-story .suspect-name {
-  font-weight: bold;
-  text-align: center;
 }
 
 /* ---------- Досье ---------- */
@@ -1697,30 +937,6 @@
   }
 }
 
-/* ---------- Вкладки окон заполняют высоту ---------- */
-
-.detective-story.gm-window section.tab.active,
-.detective-story.case-journal section.tab.active {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.detective-story.gm-window .gm-players.active,
-.detective-story.case-journal .case-tab.active {
-  overflow: hidden;
-}
-
-/* Архивные подозреваемые: досье удалено, в деле хранится снимок */
-.detective-story .linked-suspects li.archived img {
-  filter: grayscale(1) sepia(0.35);
-  opacity: 0.75;
-}
-
-.detective-story .linked-suspects li.archived a {
-  color: var(--color-text-subtle);
-}
-
 .detective-story .archived-label {
   margin-left: auto;
   padding: 0 6px;
@@ -1735,135 +951,6 @@
   margin: 4px 0;
   color: var(--color-text-subtle);
   font-style: italic;
-}
-
-.detective-story .archive-heading {
-  margin: 14px 0 6px;
-  font-size: var(--font-size-16, 16px);
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .archived-suspect-group {
-  margin-bottom: 10px;
-}
-
-.detective-story .archived-suspect-group h4.case-row {
-  flex-direction: row;
-  gap: 8px;
-  align-items: center;
-  margin: 0;
-  font-size: var(--font-size-14, 14px);
-}
-
-.detective-story .archived-suspect-group .linked-suspects {
-  padding-left: 40px;
-}
-
-/* Значок личной заметки на карточке улики (только в своём списке) */
-.detective-story .thumb-footer .note-badge {
-  margin-left: auto;
-  color: #ffe9a6;
-  text-shadow: 0 0 3px #000;
-}
-
-.detective-story .thumb-footer .note-badge + .lock-badge {
-  margin-left: 4px;
-}
-
-/* Список улик строками: картинка, название и тип, значки дел, кнопки — в одну строку */
-.detective-story .clue-row-meta {
-  display: none;
-}
-
-.detective-story .clue-grid.view-rows {
-  grid-template-columns: 1fr;
-  gap: 4px;
-}
-
-.detective-story .clue-grid.view-rows .clue-item {
-  display: grid;
-  grid-template-columns: auto 44px minmax(0, 1fr) auto auto;
-  grid-template-areas: "select image name chips actions" "select image meta chips actions";
-  column-gap: 8px;
-  align-items: center;
-  padding: 4px 6px;
-}
-
-.detective-story .clue-grid.view-rows .clue-item:hover {
-  transform: none;
-}
-
-.detective-story .clue-grid.view-rows .clue-thumb {
-  display: contents;
-}
-
-.detective-story .clue-grid.view-rows .clue-image {
-  grid-area: image;
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.detective-story .clue-grid.view-rows .clue-item:hover .clue-image {
-  transform: none;
-}
-
-.detective-story .clue-grid.view-rows .clue-name {
-  grid-area: name;
-  text-align: left;
-  font-weight: bold;
-  -webkit-line-clamp: 1;
-}
-
-.detective-story .clue-grid.view-rows .clue-row-meta {
-  grid-area: meta;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .clue-grid.view-rows .clue-row-meta img {
-  width: 16px;
-  height: 16px;
-  border: none;
-}
-
-.detective-story .clue-grid.view-rows .type-badge,
-.detective-story .clue-grid.view-rows .new-badge {
-  display: none;
-}
-
-.detective-story .clue-grid.view-rows .thumb-footer {
-  grid-area: chips;
-  position: static;
-  opacity: 1;
-  flex-wrap: nowrap;
-}
-
-.detective-story .clue-grid.view-rows .thumb-footer .note-badge,
-.detective-story .clue-grid.view-rows .thumb-footer .lock-badge {
-  color: var(--color-text-subtle);
-  text-shadow: none;
-}
-
-.detective-story .clue-grid.view-rows .clue-actions,
-.detective-story .clue-grid.view-rows .clue-item:hover .clue-actions {
-  grid-area: actions;
-  position: static;
-  opacity: 1;
-  transform: none;
-  background: none;
-  padding: 0;
-  pointer-events: auto;
-}
-
-.detective-story .clue-grid.view-rows .clue-select {
-  grid-area: select;
-  position: static;
 }
 
 /* Подсказка у курсора над зоной в режиме сосредоточения */
@@ -1889,74 +976,10 @@
   border-color: #d9534f;
 }
 
-/* Выдача перетаскиванием: шаблон тянут из библиотеки на игрока */
-.detective-story .template-row[draggable="true"] {
-  cursor: grab;
-}
-
 .template-drop-target {
   outline: 2px dashed var(--color-text-accent, #ee9b3a);
   outline-offset: -2px;
   background: rgba(238, 155, 58, 0.15) !important;
-}
-
-/* Журнал событий */
-.detective-story.event-log .window-content {
-  padding: 0;
-}
-
-.detective-story .event-log-body {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.detective-story .event-log-toolbar {
-  display: flex;
-  gap: 4px;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .event-log-toolbar select {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .event-log-toolbar button {
-  flex: 0 0 auto;
-  width: auto;
-}
-
-.detective-story .event-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  list-style: none;
-  margin: 0;
-  padding: 0 0.5rem;
-}
-
-.detective-story .event-row {
-  display: grid;
-  grid-template-columns: auto 20px auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 6px;
-  padding: 5px 2px;
-  border-bottom: 1px solid var(--color-border);
-  font-size: var(--font-size-13, 13px);
-}
-
-.detective-story .event-time {
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-11, 11px);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.detective-story .event-icon {
-  text-align: center;
-  color: var(--color-text-subtle);
 }
 
 .detective-story .event-actor {
@@ -1968,69 +991,12 @@
   color: var(--color-text-accent);
 }
 
-.detective-story .event-text {
-  overflow-wrap: anywhere;
-}
-
-.detective-story .event-row.type-found .event-icon,
-.detective-story .event-row.type-transferAccepted .event-icon,
-.detective-story .event-row.type-granted .event-icon {
-  color: #5fbf6a;
-}
-
-.detective-story .event-row.type-failed .event-icon,
-.detective-story .event-row.type-transferDeclined .event-icon {
-  color: #d9534f;
-}
-
-.detective-story .event-row.type-placedOnBoard .event-icon,
-.detective-story .event-row.type-pinned .event-icon,
-.detective-story .event-row.type-caseClosed .event-icon {
-  color: #e8a33d;
-}
-
-.detective-story .gm-footer {
-  flex-wrap: wrap;
-}
-
-/* ---------- Папки улик: дерево слева, содержимое справа ---------- */
-
-.detective-story .folder-layout {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.detective-story .folder-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .clue-list-body .folder-content {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.detective-story.gm-window .gm-library.active {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.detective-story .gm-library .template-list {
-  overflow-y: auto;
-  min-height: 0;
-}
-
-.detective-story .case-clues .folder-layout {
-  align-items: flex-start;
-  gap: 6px;
-}
-
 .detective-story .dsr-folder-tree {
-  flex: 0 0 190px;
+  flex: 0 0 auto;
+  width: 190px;
+  min-width: 120px;
+  max-width: 50%;
+  resize: horizontal;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2038,12 +1004,6 @@
   overflow-y: auto;
   padding: 0.5rem 4px;
   border-right: 1px solid var(--color-border);
-}
-
-.detective-story .case-clues .dsr-folder-tree,
-.detective-story .gm-library .dsr-folder-tree {
-  flex-basis: 170px;
-  padding-top: 0;
 }
 
 .detective-story .dsr-folder-tree ul {
@@ -2133,64 +1093,6 @@
 
 .detective-story .folder-node:hover .folder-count {
   display: none;
-}
-
-/* Путь папки на карточке — только в «Все» и при поиске */
-.detective-story .clue-grid:not(.show-folder) .folder-chip,
-.detective-story .clue-grid:not(.show-folder) .folder-path,
-.detective-story .template-list:not(.show-folder) .folder-path,
-.detective-story .pinned-clues:not(.show-folder) .folder-path {
-  display: none;
-}
-
-.detective-story .folder-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 5px;
-  border-radius: 8px;
-  background: rgba(15, 12, 20, 0.85);
-  color: #f7f3e8;
-  font-size: 9px;
-  line-height: 16px;
-}
-
-.detective-story .clue-row-meta .folder-path {
-  margin-left: 8px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.detective-story .pinned-clue {
-  flex-direction: column;
-  align-items: center;
-}
-
-.detective-story .pinned-clue .folder-path {
-  max-width: 104px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-11, 11px);
-}
-
-.detective-story .move-pinned-button {
-  position: absolute;
-  top: 0;
-  left: 2px;
-  z-index: 1;
-  width: 22px;
-  min-width: 22px;
-  height: 22px;
-  min-height: 22px;
-  border-radius: 50%;
-  font-size: 10px;
-}
-
-.detective-story .selection-buttons {
-  display: flex;
-  gap: 4px;
 }
 
 .detective-story .transfer-folder {
@@ -2465,4 +1367,253 @@
 
 .detective-story .solution-reveal h3 {
   border: none;
+}
+
+/* ---------- 1.2.1: дерево папок — шапка, сворачивание ---------- */
+
+.detective-story .folder-tree-header {
+  display: flex;
+  gap: 4px;
+}
+
+.detective-story .folder-tree-header .folder-create-root {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.detective-story .folder-tree-toggle {
+  flex: 0 0 28px;
+}
+
+/* Свёрнутое дерево — узкая полоска с кнопкой; ширина из запомненного inline-стиля здесь не действует. */
+.detective-story .dsr-folder-tree.collapsed {
+  width: 36px !important;
+  min-width: 36px;
+  resize: none;
+  overflow: hidden;
+}
+
+.detective-story .dsr-folder-tree.collapsed > :not(.folder-tree-header),
+.detective-story .dsr-folder-tree.collapsed .folder-create-root {
+  display: none;
+}
+
+.detective-story .folder-tree-hint {
+  margin: auto 0 0;
+  font-size: var(--font-size-10, 10px);
+}
+
+/* ---------- Уровни улики ---------- */
+
+.detective-story .clue-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detective-story .level-slot {
+  margin-bottom: 8px;
+}
+
+.detective-story .level-progress {
+  font-size: var(--font-size-11, 11px);
+}
+
+.detective-story-chat .clue-chat-level {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed currentColor;
+}
+
+/* ---------- Поле «Проверка» ---------- */
+
+.detective-story .check-field {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.detective-story .check-field select,
+.detective-story .check-field input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Сетка выбора ---------- */
+
+.detective-story .dsr-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detective-story .picker-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detective-story .picker-toolbar .picker-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.detective-story .picker-toggle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.detective-story .picker-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.detective-story .picker-grid .empty-message {
+  grid-column: 1 / -1;
+}
+
+.detective-story .picker-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 2px 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: var(--font-size-12, 12px);
+}
+
+.detective-story .picker-chip:has(input:checked) {
+  border-color: var(--color-text-accent);
+  background: rgba(238, 155, 58, 0.12);
+}
+
+.detective-story .picker-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.detective-story .picker-chip img {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  border: none;
+  border-radius: 50%;
+}
+
+.detective-story .picker-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detective-story .picker-badge {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-10, 10px);
+}
+
+.detective-story .shelved-note {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-11, 11px);
+}
+
+/* ---------- Палитра цвета события ---------- */
+
+.detective-story .color-palette {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.detective-story .swatch-chip.no-color {
+  background: linear-gradient(135deg, transparent 45%, #b3261e 45%, #b3261e 55%, transparent 55%);
+}
+
+.detective-story .swatch.custom-color {
+  gap: 0;
+}
+
+.detective-story .swatch.custom-color input[type="color"] {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+}
+
+.detective-story .swatch.custom-color:has(input[type="radio"]:checked) input[type="color"] {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Прогресс: без полос ---------- */
+
+.detective-story .progress-table tbody tr,
+.detective-story .progress-table tbody tr:nth-child(odd),
+.detective-story .progress-table tbody tr:nth-child(even) {
+  background: none;
+}
+
+.detective-story .progress-table tbody tr:hover {
+  background: rgba(127, 127, 127, 0.08);
+}
+
+/* ---------- 1.2.3 ---------- */
+
+/* Номер дела на карточке — бейдж «№3», не иконка папки */
+.detective-story .case-chip {
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+.detective-story .case-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.detective-story .case-shortcut {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: var(--font-size-12, 12px);
+}
+
+/* ---------- 1.2.5: прокрутка длинных вкладок и форм ---------- */
+
+/* .window-content у окон Foundry обрезает содержимое, поэтому прокручивается сама вкладка редактора
+   (на «Уровнях» с 3–6 редакторами нижние уровни иначе были недоступны). Вкладки и кнопка сохранения не сжимаются. */
+.detective-story.clue-editor .window-content > section.tab {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.detective-story.clue-editor .window-content > nav.tabs,
+.detective-story.clue-editor .window-content > footer {
+  flex-shrink: 0;
+}
+
+/* Длинные диалоги (событие таймлайна, версия, разгадка, сетки выбора) не уходят за край экрана:
+   прокручивается содержимое, кнопки внизу остаются видны. */
+.detective-story.dialog .dialog-content {
+  max-height: calc(85vh - 120px);
+  overflow-y: auto;
 }

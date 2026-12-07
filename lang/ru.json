@@ -10,7 +10,9 @@
             "Ok": "Понятно",
             "Select": "Выбрать",
             "Online": "В сети",
-            "Quoted": "«{text}»"
+            "Quoted": "«{text}»",
+            "Search": "Поиск",
+            "Close": "Закрыть"
         },
         "Roles": {
             "Profiler": "Профайлер"
@@ -24,7 +26,7 @@
             "Group": "Детектив",
             "Inspect": "Обычный режим",
             "ClueList": "Список улик",
-            "CaseJournal": "Журнал дела",
+            "CaseJournal": "Журнал дел",
             "Focus": "Режим сосредоточения",
             "GameMasterWindow": "Окно ГМ",
             "Sticky": "Стикер",
@@ -34,9 +36,10 @@
         },
         "Keybindings": {
             "ClueList": "Открыть список улик",
-            "CaseJournal": "Открыть журнал дела",
+            "CaseJournal": "Открыть журнал дел",
             "Focus": "Режим сосредоточения (вкл/выкл)",
-            "GameMasterWindow": "Открыть окно ГМ"
+            "GameMasterWindow": "Открыть окно ГМ",
+            "ClearSelection": "Снять выделение в списке улик"
         },
         "Settings": {
             "ProfilersCreateCases": {
@@ -154,7 +157,31 @@
             "Hint": "Встроенные типы удалить нельзя. Свои типы можно добавлять, менять и удалять: улики удалённого типа покажутся как «Без типа».",
             "BuiltIn": "встроенный",
             "DeleteTitle": "Удалить тип",
-            "DeleteConfirm": "Удалить тип «{name}»?"
+            "DeleteConfirm": "Удалить тип «{name}»?",
+            "WindowTitle": "Типы улик"
+        },
+        "ClueCollection": {
+            "CurrentCases": "Текущие дела",
+            "AllClues": "Все улики",
+            "CaseOption": "{code} · {title}",
+            "NoCase": "Без дела",
+            "NoMatch": "Под фильтр ничего не подходит.",
+            "NewHint": "Новая улика: ещё не открывалась",
+            "LevelsTitle": "Открыто уровней: {levels}",
+            "GroupBy": "Группировка",
+            "Group": {
+                "case": "По делам",
+                "folder": "По папкам",
+                "none": "Без группировки"
+            },
+            "Folders": "Папки",
+            "SelectedCount": "Выбрано: {count}",
+            "ClearSelection": "Снять выделение",
+            "Source": {
+                "player": "от {name}",
+                "gm": "от ГМ",
+                "zone": "найдена"
+            }
         },
         "Kind": {
             "photo": "Фотокарточка",
@@ -205,7 +232,8 @@
             "LabelAttempts": "попыток: {count}",
             "Requires": "Требует улики",
             "RequiresHint": "Зона существует для игрока только после того, как у него есть все эти улики (цепочка). Пока их нет, зона не подсвечивается и клик по ней ничего не делает.",
-            "LabelRequires": "Требует: {clues}"
+            "LabelRequires": "Требует: {clues}",
+            "CreatedFromDrop": "Зона поиска создана: «{clue}». Её можно растянуть и настроить, как обычный тайл."
         },
         "Detection": {
             "Legend": "Обнаружение",
@@ -220,7 +248,8 @@
             "DifficultyHint": "Число или формула. Игроку не показывается.",
             "RollMode": "Режим броска",
             "MaxAttempts": "Попытки",
-            "MaxAttemptsHint": "Сколько попыток у каждого игрока; 0 — без ограничения."
+            "MaxAttemptsHint": "Сколько попыток у каждого игрока; 0 — без ограничения.",
+            "CustomFormula": "Своя формула…"
         },
         "Search": {
             "NoTemplate": "У этой зоны нет улики.",
@@ -246,17 +275,15 @@
         "Chat": {
             "PlayerFoundClue": "<strong>{player}</strong>: найдена улика <strong>{clue}</strong>.",
             "TransferAccepted": "<strong>{sender}</strong> → <strong>{recipient}</strong>, улики: {clues}. Принято.",
-            "TransferDeclined": "<strong>{sender}</strong> → <strong>{recipient}</strong>, улики: {clues}. Отклонено."
+            "TransferDeclined": "<strong>{sender}</strong> → <strong>{recipient}</strong>, улики: {clues}. Отклонено.",
+            "LevelStudied": "{player} изучает «{clue}»: уровень {level} открыт ({total} против СЛ {dc}).",
+            "LevelStudyFailed": "{player} изучает «{clue}»: уровень {level} не открыт ({total} против СЛ {dc})."
         },
         "ClueList": {
             "Title": "Список улик",
-            "TitleFor": "Список улик: {name}",
             "Player": "Игрок",
             "Search": "Поиск по названию и тегам",
             "AllTypes": "Все типы",
-            "SelectionMode": "Выбрать несколько для передачи",
-            "Selected": "Выбрано",
-            "TransferSelected": "Передать выбранные",
             "Empty": "Улик пока нет.",
             "NothingFound": "Ничего не найдено.",
             "New": "новая",
@@ -275,15 +302,29 @@
                 "case": "По делу"
             },
             "ViewRows": "Показать строками",
-            "ViewGrid": "Показать плиткой"
+            "ViewGrid": "Показать плиткой",
+            "More": "Ещё",
+            "Open": "Открыть",
+            "OwnerSub": "{name} · улик: {count}",
+            "NoBoard": "Доска не открыта",
+            "EmptyTitle": "Улик пока нет",
+            "EmptyText": "Ищите зоны на сценах — найденные улики появятся здесь. Другие игроки тоже могут передать вам свои.",
+            "OfferFolder": "папка «{name}»",
+            "SentWaiting": "ждёт ответа",
+            "Offered": "Вам предлагают",
+            "OfferFrom": "{name} хочет передать вам улики",
+            "NoOffers": "Новых предложений нет.",
+            "Sent": "Вы отправили",
+            "NothingSent": "Вы пока ничего не передавали."
         },
         "ClueView": {
             "Title": "Улика",
             "Missing": "Этой улики больше нет в списке.",
-            "ReceivedFrom": "Получено от: {name}",
             "ReceivedAt": "Получена",
             "Notes": "Личные заметки",
-            "NotesPlaceholder": "Ваши заметки видны только вам. При передаче улики они уходят вместе с ней."
+            "NotesPlaceholder": "Ваши заметки видны только вам. При передаче улики они уходят вместе с ней.",
+            "ToChat": "В чат",
+            "ToBoard": "На доску"
         },
         "Editor": {
             "Title": "Улика {name}",
@@ -302,7 +343,8 @@
             "Tabs": {
                 "summary": "Сводка",
                 "detection": "Обнаружение",
-                "visual": "Визуализация"
+                "visual": "Визуализация",
+                "levels": "Уровни"
             }
         },
         "Visual": {
@@ -322,13 +364,12 @@
             "Video": "Видеофайл"
         },
         "Grant": {
-            "Button": "Выдать улику",
             "ToPlayers": "Выдать игрокам",
             "PickTitle": "Кому выдать улику",
             "PickTemplatesTitle": "Какие улики выдать",
             "Confirm": "Выдать",
             "Done": "Выдано улик: {count}",
-            "DragHint": "Перетащите на игрока, чтобы выдать улику",
+            "DragHint": "Перетащите на игрока — выдать улику; на сцену — создать зону поиска",
             "DroppedTo": "«{clue}» выдана: {name}.",
             "AlreadyHas": "У {name} уже есть «{clue}».",
             "OnlyPlayers": "Улики выдаются только игрокам."
@@ -345,20 +386,17 @@
             "DuplicateHint": "Улики, которые у вас уже есть, повторно не добавятся.",
             "Question": "Принять?",
             "AcceptedBy": "Ваши улики приняты: {name}.",
-            "DeclinedBy": "От ваших улик отказались: {name}."
+            "DeclinedBy": "От ваших улик отказались: {name}.",
+            "CaseMembers": "Участники дела"
         },
         "GameMasterWindow": {
             "Title": "Окно ГМ",
             "Tabs": {
                 "players": "Игроки",
-                "library": "Библиотека",
-                "types": "Типы"
+                "library": "Библиотека"
             },
             "NoPlayers": "Игроков нет.",
-            "SelectPlayer": "Выберите игрока слева.",
-            "ClueCount": "Улик",
             "OpenList": "Открыть список улик",
-            "PlayerClues": "Улики игрока",
             "NoClues": "У игрока нет улик.",
             "Attempts": "Попытки по зонам",
             "AttemptsColumn": "Попытки",
@@ -370,7 +408,84 @@
             "NoZones": "Зон поиска пока нет.",
             "ResetAllZones": "Сбросить все",
             "ResetForPlayer": "Сбросить этому игроку",
-            "ResetForAll": "Сбросить всем игрокам на этой зоне"
+            "ResetForAll": "Сбросить всем игрокам на этой зоне",
+            "CaseFilter": "Дело",
+            "FilterActiveCases": "Открытые дела",
+            "FilterAll": "Все улики",
+            "OnlyTouched": "только с попытками",
+            "PlayerTabs": {
+                "clues": "Улики",
+                "transfers": "Передачи",
+                "theories": "Версии",
+                "zones": "Зоны"
+            },
+            "Offline": "не в сети",
+            "Cases": "Дела",
+            "CasesHint": "Открыть журнал дел",
+            "OpenCase": "Открыть дело в журнале",
+            "ZoneToScene": "Зона на сцену",
+            "ZoneToSceneHint": "Перетащите улику на сцену — появится зона поиска",
+            "ZoneToSceneText": "Перетащите улику на сцену: на месте броска появится зона поиска с её настройками.",
+            "ZoneSearch": "Найти улику",
+            "DragToScene": "Тащите на сцену",
+            "ZoneLabelsOn": "Подписи зон включены",
+            "ZoneLabelsOff": "Подписи зон выключены",
+            "ZoneLabelsHint": "Подписи над зонами видит только ГМ.",
+            "Guide": "Руководство ГМ",
+            "Settings": "Настройки",
+            "SettingsHint": "Типы улик, профайлеры, данные",
+            "PlayerActions": "Действия с игроком",
+            "MarkAllRead": "Отметить всё прочитанным",
+            "MarkedRead": "Улики {name} отмечены прочитанными.",
+            "CopyClues": "Скопировать улики другому игроку…",
+            "CopyCluesTitle": "Кому скопировать улики ({count})",
+            "OpenCharacter": "Открыть лист персонажа",
+            "NoCharacter": "Игроку не назначен персонаж.",
+            "TakeAllClues": "Забрать все улики",
+            "TakeAllConfirm": "Забрать у {name} все улики ({count})? Действие необратимо.",
+            "LockedStay": "Улики закрытых дел останутся: {count}.",
+            "DeleteSelectedConfirm": "Удалить у {name} выбранные улики ({count})?",
+            "Give": "Выдать улику",
+            "GiveTo": "Выдать: {name}",
+            "GivePicked": "Выдать {count} → {name}",
+            "DrawerDragHint": "Отметьте улики или перетащите одну на игрока",
+            "AllFolders": "Все папки ({count})",
+            "NoCluesTitle": "У игрока нет улик",
+            "NoCluesText": "Выдайте улику из библиотеки или перетащите её на игрока.",
+            "NothingToOpen": "Закрытых уровней у выбранных улик нет.",
+            "LevelsOpened": "Открыто уровней: {count}.",
+            "LevelsTitle": "Уровни улики «{clue}»",
+            "LevelsHint": "Клик по клетке открывает или закрывает уровень у игрока.",
+            "LevelOpen": "Открыт",
+            "LevelClosed": "Закрыт",
+            "AllLevelsOpen": "Все уровни открыты",
+            "OpenLevelForAll": "Открыть уровень {number} всем",
+            "MissingHolders": "Улики нет у: {names}",
+            "LevelCount": "Уровней в шаблоне",
+            "TransfersHint": "Передачи между игроками. Если получатель не отвечает, ГМ может подтвердить или отменить передачу.",
+            "CompletedTransfers": "Показывать завершённые",
+            "Incoming": "Входящая",
+            "Outgoing": "Исходящая",
+            "TransferIn": "Получает {clues}",
+            "TransferOut": "Передаёт {clues}",
+            "TransferFolder": "папку «{name}»",
+            "WaitingFor": "ждёт ответа: {name}",
+            "TransferAccepted": "принята",
+            "TransferDeclined": "отклонена",
+            "ConfirmTransfer": "Подтвердить",
+            "ConfirmTransferHint": "Подтвердить за получателя: улики сразу появятся у него",
+            "CancelTransfer": "Отменить",
+            "TransferConfirmed": "Передача подтверждена: {name}.",
+            "TransferCancelled": "Передача отменена.",
+            "NoTransfers": "Передач нет.",
+            "TheoriesHint": "Версии, которые выдвинул профайлер. Решение увидит игрок.",
+            "TheoryClues": "улик: {count}",
+            "MatchWithSolution": "Совпадение с разгадкой",
+            "SolutionMissing": "Разгадка дела не задана",
+            "Compare": "Сравнить с разгадкой",
+            "OnlyTouchedZones": "Только зоны с попытками",
+            "JournalScope": "Только {name}",
+            "NoPlayerEvents": "У игрока событий пока нет."
         },
         "Library": {
             "Search": "Поиск по названию и тегам",
@@ -409,11 +524,9 @@
             "CreateTitle": "Новое дело",
             "Title": "Название",
             "Description": "Описание",
-            "Clues": "Улики",
             "Suspects": "Подозреваемые",
             "Close": "Закрыть дело",
             "CloseTitle": "Закрыть дело",
-            "CloseConfirm": "Закрыть дело? Прикреплённые улики нельзя будет править и удалять, пока дело закрыто.",
             "Reopen": "Переоткрыть",
             "DeleteTitle": "Удалить дело",
             "DeleteConfirm": "Удалить {label} вместе с таймлайном?",
@@ -427,22 +540,67 @@
             "Link": "Привязать",
             "Unlink": "Отвязать",
             "ClueLocked": "Улика закреплена закрытым делом.",
-            "ArchiveHint": "Закрытые дела. Выберите дело, чтобы открыть его или переоткрыть.",
             "ArchiveEmpty": "Архив пуст.",
             "ClosedStamp": "Дело закрыто",
-            "ArchivedSuspects": "Архивные подозреваемые",
-            "ArchivedSuspectsEmpty": "Архивных подозреваемых нет.",
+            "ArchivedSuspects": "Удалённые досье",
             "ClosedReadOnly": "Дело закрыто: чтобы изменить его, сначала переоткройте.",
             "NoCluesAll": "В деле нет улик.",
-            "NumberBadge": "№{number}"
+            "EditMembers": "Участники дела",
+            "Members": "Участники",
+            "NoMembers": "Участники не заданы — дело видят все игроки.",
+            "Popout": "Открыть в отдельном окне",
+            "Subtabs": {
+                "overview": "Обзор",
+                "clues": "Улики"
+            },
+            "CodeLabel": "Дело {code}",
+            "CloseTitleFor": "Закрыть дело {code}?"
         },
         "CaseJournal": {
-            "Title": "Журнал дела",
+            "Title": "Журнал дел",
             "Tabs": {
                 "cases": "Дела",
                 "suspects": "Подозреваемые",
                 "archive": "Архив"
-            }
+            },
+            "OpenCases": "Активные дела",
+            "ClosedCases": "Закрытые дела",
+            "OpenedSub": "открыто {when} · участников: {count}",
+            "ClosedSub": "закрыто {when} · участников: {count}",
+            "ReadOnly": "только просмотр",
+            "MyTheories": "Мои версии",
+            "CluesInCase": "Улик в деле",
+            "MyCluesInCase": "Ваших улик в деле",
+            "TimelineEvents": "События таймлайна",
+            "FoundByGroup": "Найдено группой",
+            "FoundOf": "{found} из {total}",
+            "EditDetails": "Изменить название и описание",
+            "ChangeCode": "Сменить код",
+            "Code": "Код дела",
+            "OtherCode": "Другой код",
+            "CodeHint": "Создаётся автоматически. Можно ввести свой: 4 латинские буквы или цифры, без повторов.",
+            "CodeStatus": {
+                "ok": "Код свободен",
+                "format": "Нужно 4 латинские буквы или цифры",
+                "taken": "Код уже занят"
+            },
+            "CreateButton": "Создать дело",
+            "DescriptionPlaceholder": "Что случилось — это увидят участники дела",
+            "MembersAll": "Участники не выбраны — дело увидят все игроки.",
+            "MembersSome": "Дело увидят {count} из {total} игроков и ГМ.",
+            "CloseText": "{title} уйдёт в архив. Улики дела останутся у игроков, но править и удалять их будет нельзя, пока дело не переоткроют.",
+            "ShelveSuspects": "Отправить подозреваемых дела в архив ({count}): {names}",
+            "RevealQuestion": "Разгадка записана. Показать её игрокам сейчас? Это можно сделать и позже, из архива.",
+            "SuspectSearch": "Имя или тег",
+            "SuspectFilter": "Какие досье показать",
+            "PendingTheories": "Версии ждут решения",
+            "NoDescription": "Описания пока нет.",
+            "NotRevealed": "не показана",
+            "Guilty": "Виновен:",
+            "ThisIsYou": "это вы",
+            "Summary": "Сводка",
+            "ClueSearch": "Поиск по уликам дела",
+            "PinnedCount": "Прикреплено к делу: {count}"
         },
         "Suspect": {
             "Unnamed": "Неизвестный",
@@ -457,10 +615,21 @@
             "MyNotesHint": "Видны только вам.",
             "DeleteTitle": "Удалить досье",
             "DeleteConfirm": "Удалить досье подозреваемого?",
-            "Archived": "в архиве",
+            "Archived": "досье удалено",
             "ArchivedNote": "Досье удалено. Это снимок на момент удаления, он хранится в деле.",
             "Deleted": "Досье этого подозреваемого удалено.",
-            "DeleteArchiveNote": "Подозреваемый привязан к делам: {cases}. В них он останется архивным подозреваемым."
+            "DeleteArchiveNote": "Подозреваемый привязан к делам: {cases}. В них останется снимок досье.",
+            "Filter": {
+                "active": "Активные",
+                "all": "Все",
+                "inCase": "В деле: {code} «{title}»",
+                "shelved": "В архиве"
+            },
+            "SearchShelved": "Искать в архиве",
+            "Shelve": "В архив",
+            "Unshelve": "Вернуть из архива",
+            "ShelvedBadge": "в архиве",
+            "ShelvedNote": "Досье в архиве: оно скрыто из списков, но не удалено."
         },
         "Timeline": {
             "Title": "Таймлайн",
@@ -493,7 +662,6 @@
             "Approximate": "Время примерное",
             "Location": "Место",
             "Color": "Цвет",
-            "UseColor": "Свой цвет",
             "Visibility": "Видимость",
             "VisibilityHint": "«По улике» — событие видят игроки, у которых есть хотя бы одна из отмеченных улик.",
             "VisibilityChoices": {
@@ -506,7 +674,9 @@
             "NoCaseClues": "К делу не прикреплено улик.",
             "DayLabel": "День {day}, {time}",
             "DayShort": "День {day}",
-            "NoTime": "Время не указано"
+            "NoTime": "Время не указано",
+            "NoColor": "Без цвета",
+            "OtherColor": "Другой цвет"
         },
         "Permissions": {
             "Title": "Права игроков на доске",
@@ -565,28 +735,12 @@
             "NoVideo": "К видеокассете не привязан видеофайл."
         },
         "EventLog": {
-            "Open": "Журнал событий",
             "Title": "Журнал событий",
             "AllPlayers": "Все участники",
-            "AllEvents": "Все события",
             "Empty": "Событий пока нет.",
-            "NothingFound": "Под фильтр ничего не подходит.",
             "Clear": "Очистить журнал",
             "ClearTitle": "Очистить журнал событий",
             "ClearConfirm": "Удалить все записи журнала у всех участников? Улики и дела не пострадают.",
-            "Types": {
-                "found": "Находки",
-                "failed": "Неудачные поиски",
-                "transferSent": "Передачи",
-                "transferAccepted": "Принятые передачи",
-                "transferDeclined": "Отклонённые передачи",
-                "placedOnBoard": "Выставлено на доску",
-                "shownInChat": "Показано в чате",
-                "granted": "Выдано ведущим",
-                "pinned": "Прикреплено к делу",
-                "caseClosed": "Закрытие дел",
-                "caseReopened": "Переоткрытие дел"
-            },
             "Text": {
                 "found": "Находка: «{clue}» (сцена «{scene}»)",
                 "failed": "Неудачный поиск: «{clue}», попытка {attempt} из {max} (сцена «{scene}»)",
@@ -599,7 +753,8 @@
                 "granted": "Выдача → {recipient}: {clues}",
                 "pinned": "К делу {case}: «{clue}»",
                 "caseClosed": "Закрыто {case}",
-                "caseReopened": "Переоткрыто {case}"
+                "caseReopened": "Переоткрыто {case}",
+                "levelOpened": "Уровень {level} улики «{clue}» → {player}"
             }
         },
         "Packs": {
@@ -641,7 +796,6 @@
             "MoveTo": "Переместить в папку",
             "MoveTitle": "Переместить в папку",
             "Move": "Переместить",
-            "MoveSelected": "Переместить выбранные",
             "MoveDenied": {
                 "cycle": "Нельзя вложить папку в саму себя или в её подпапку.",
                 "depth": "Папок может быть не больше {depth} уровней."
@@ -658,7 +812,11 @@
             "DeleteWithTemplates": "Удалить папку вместе с шаблонами",
             "LockedKept": "Улики закрытого дела не удалены и подняты на уровень выше: {count}.",
             "CopiedTo": "Папка «{folder}» передана: {name}. Новых улик: {count}.",
-            "CaseOnlyFromList": "В дело переносятся только папки из списка улик."
+            "CaseOnlyFromList": "В дело переносятся только папки из списка улик.",
+            "HideTree": "Скрыть папки",
+            "ShowTree": "Показать папки",
+            "RightClickHint": "Правый клик по папке — подпапка, правка, удаление. Край панели можно тянуть.",
+            "Actions": "Действия с папкой"
         },
         "Theories": {
             "Title": "Версии",
@@ -675,11 +833,11 @@
             "Empty": "Версий пока нет.",
             "Pending": "ждёт решения",
             "Verdict": {
-                "correct": "верно",
-                "wrong": "неверно"
+                "correct": "принята",
+                "wrong": "отклонена"
             },
-            "MarkCorrect": "Верно",
-            "MarkWrong": "Неверно",
+            "MarkCorrect": "Принять",
+            "MarkWrong": "Отклонить",
             "ClearVerdict": "Снять решение",
             "Suspects": "Подозреваемые",
             "NoSuspects": "Подозреваемых нет.",
@@ -693,7 +851,6 @@
             "NoMatch": "Не совпадает с разгадкой",
             "SuspectRequired": "Выберите хотя бы одного подозреваемого.",
             "Submitted": "Версия отправлена ГМ.",
-            "CloseConfirm": "Закрыть дело? Показать игрокам разгадку сейчас? Её можно показать и позже, из окна версий закрытого дела.",
             "CloseAndReveal": "Закрыть и показать разгадку",
             "CloseSilently": "Закрыть без разгадки",
             "RevealConfirm": "Показать разгадку всем игрокам? Окно откроется у всех, кто в сети, а в чате останется сообщение.",
@@ -719,6 +876,37 @@
             "Folders": "Папки библиотеки",
             "NoFolders": "В библиотеке нет папок.",
             "Templates": "Отдельные шаблоны"
+        },
+        "Levels": {
+            "Close": "Закрыть уровень",
+            "Open": "Открыть уровень",
+            "Count": "Число уровней",
+            "Dc": "СЛ {dc}",
+            "EditorHint": "Уровень 1 — описание улики, он открыт сразу. Уровни 2–6 открывает ГМ или сам игрок кнопкой «Изучить» (проверка против сложности уровня).",
+            "LevelOneHint": "Описание с вкладки «Сводка». Открыт у игрока сразу при получении улики.",
+            "ForHolders": "Уровни у игроков…",
+            "HoldersDone": "Изменено у игроков: {count}.",
+            "HoldersHint": "Отметьте игроков, у которых есть эта улика.",
+            "HoldersTitle": "Уровни улики «{clue}»",
+            "Level": "Уровень",
+            "LevelN": "Уровень {number}",
+            "Manage": "Уровни…",
+            "NoExtraLevels": "У улики один уровень.",
+            "NoHolders": "Этой улики пока нет ни у кого.",
+            "NotStudied": "Не изучено",
+            "Opened": "Улика «{clue}»: открыт уровень {level}.",
+            "PlayerHint": "Отмеченные уровни открыты у игрока.",
+            "PlayerTitle": "Уровни: {clue} — {player}",
+            "Progress": "Открыто уровней",
+            "Study": "Изучить: уровень {number} ({check})",
+            "StudyFailed": "Не получилось.",
+            "Text": "Текст",
+            "CustomForCopy": "Свои уровни у этой копии",
+            "CustomForCopyHint": "Без галочки копия игрока берёт уровни из шаблона: правки шаблона сразу видны игроку. Галочка ставится сама, если поменять уровни ниже.",
+            "Summary": "Уровни · открыто {levels}",
+            "StateOpen": "открыт",
+            "CheckLabel": "Проверка: {check}",
+            "StudyButton": "Изучить"
         }
     }
 }
