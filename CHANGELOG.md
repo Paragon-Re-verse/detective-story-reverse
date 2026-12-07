@@ -2,6 +2,22 @@
 
 Русская версия: `CHANGELOG.ru.md`.
 
+## 1.3.0 — 2026-12-07
+
+Three main windows are rebuilt after the 1.3 prototypes. They share one palette, with light and dark styles that follow the Foundry theme.
+
+- **GM window**: a column of players on the left (clue count, profiler badge, online dot) and four tabs for the selected player — “Clues”, “Transfers”, “Theories”, “Zones”. “Give a clue” slides out a library panel with search and folder and case filters; tick clues and give them, or drag one onto a player. “Library” is the second mode of the same window.
+- GM window header: “Cases”, “Zone to scene” (pick a clue and drag it onto the scene), zone labels, the guide, the event log and the **“Settings” gear** — clue types, profilers, permissions, export, import, clearing the log and (in red) reset. A yellow button appears when players lack the rights the clue board needs.
+- Clue types moved from a GM window tab into a small window of their own.
+- The event log is a panel inside the GM window instead of a separate window: the selected player's events or everyone's.
+- **Clue list**: “Clues” and “Transfers” tabs (incoming handovers with “Accept / Decline” and the history of sent ones); a clue opens in a side panel instead of a separate window; a “Current cases” filter, grouping by case or folder, rows or tiles. The GM window uses the same clue list.
+- **Case journal**: “Cases”, “Suspects” and “Archive” modes in the header; case cards on the left; a case header with code, members, “Close case” and a “⋯” menu; the “Overview” tab with description, members, suspects, summary, progress and (in a closed case) the solution. Only the timeline still opens in a separate window.
+- **Case codes** replace case numbers: 4 Latin letters or digits, generated automatically or typed by hand, checked for format and duplicates. Existing cases get codes automatically. The code can be changed from the case's “⋯” menu.
+- New dialogs for creating a case (title, code, description, members) and closing it (close silently or reveal the solution; archive suspects that are in no other open case).
+- Theory verdict buttons are “Accept / Decline”.
+- Removed: the old GM window tabs, the “Data ▾” button, the separate event log window and the separate theories and progress pop-out windows.
+- GM Guide: text updated for the new windows. The screenshots still show the 1.2 windows and will be retaken.
+
 ## 1.2.5 — 2026-11-21
 
 - Fixed: the “Levels” tab of the clue editor could not be scrolled, so levels below the window edge (usually level 2 and further) could not be edited. All editor tabs now scroll while the tab bar and the save button stay in place.

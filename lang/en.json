@@ -285,13 +285,9 @@
         },
         "ClueList": {
             "Title": "Clue list",
-            "TitleFor": "Clue list: {name}",
             "Player": "Player",
             "Search": "Search by name and tags",
             "AllTypes": "All types",
-            "SelectionMode": "Select several to hand over",
-            "Selected": "Selected",
-            "TransferSelected": "Hand over selected",
             "Empty": "No clues yet.",
             "NothingFound": "Nothing found.",
             "New": "new",
@@ -312,7 +308,6 @@
             "ViewRows": "Show as rows",
             "ViewGrid": "Show as tiles",
             "More": "More",
-            "OnlyCurrentCases": "Only current cases",
             "Open": "Open",
             "OwnerSub": "{name} · clues: {count}",
             "NoBoard": "No board open",
@@ -329,7 +324,6 @@
         "ClueView": {
             "Title": "Clue",
             "Missing": "This clue is no longer in the list.",
-            "ReceivedFrom": "Received from: {name}",
             "ReceivedAt": "Received",
             "Notes": "Personal notes",
             "NotesPlaceholder": "Only you can see your notes. When you hand over the clue, they go with it.",
@@ -374,7 +368,6 @@
             "Video": "Video file"
         },
         "Grant": {
-            "Button": "Give clue",
             "ToPlayers": "Give to players",
             "PickTitle": "Who gets the clue",
             "PickTemplatesTitle": "Which clues to give",
@@ -404,14 +397,10 @@
             "Title": "GM window",
             "Tabs": {
                 "players": "Players",
-                "library": "Library",
-                "types": "Types"
+                "library": "Library"
             },
             "NoPlayers": "No players.",
-            "SelectPlayer": "Pick a player on the left.",
-            "ClueCount": "Clues",
             "OpenList": "Open clue list",
-            "PlayerClues": "Player's clues",
             "NoClues": "The player has no clues.",
             "Attempts": "Attempts per zone",
             "AttemptsColumn": "Attempts",
@@ -427,8 +416,6 @@
             "CaseFilter": "Case",
             "FilterActiveCases": "Open cases",
             "FilterAll": "All clues",
-            "FilterPlayerCases": "Player's cases",
-            "NoCase": "No case",
             "OnlyTouched": "only with attempts",
             "PlayerTabs": {
                 "clues": "Clues",
@@ -533,21 +520,17 @@
                 "InvalidJson": "The file cannot be read as JSON.",
                 "WrongFormat": "This is not a Detective Story Reverse export file.",
                 "NewerVersion": "The file was made by a newer version of the module."
-            },
-            "Menu": "Data"
+            }
         },
         "Case": {
             "NumberLabel": "Case #{number}",
-            "NumberBadge": "#{number}",
             "Create": "New case",
             "CreateTitle": "New case",
             "Title": "Title",
             "Description": "Description",
-            "Clues": "Clues",
             "Suspects": "Suspects",
             "Close": "Close case",
             "CloseTitle": "Close case",
-            "CloseConfirm": "Close the case? Pinned clues cannot be edited or deleted while the case is closed.",
             "Reopen": "Reopen",
             "DeleteTitle": "Delete case",
             "DeleteConfirm": "Delete {label} together with its timeline?",
@@ -561,11 +544,9 @@
             "Link": "Link",
             "Unlink": "Unlink",
             "ClueLocked": "The clue is locked by a closed case.",
-            "ArchiveHint": "Closed cases. Pick a case to open or reopen it.",
             "ArchiveEmpty": "The archive is empty.",
             "ClosedStamp": "Case closed",
             "ArchivedSuspects": "Deleted dossiers",
-            "ArchivedSuspectsEmpty": "No deleted dossiers.",
             "ClosedReadOnly": "The case is closed: reopen it first to change it.",
             "NoCluesAll": "The case has no clues.",
             "EditMembers": "Case members",
@@ -651,7 +632,6 @@
             "SearchShelved": "Search the archive",
             "Shelve": "Archive",
             "Unshelve": "Restore from archive",
-            "ShelveAfterClose": "Archive these suspects?",
             "ShelvedBadge": "archived",
             "ShelvedNote": "This dossier is archived: hidden from lists, not deleted."
         },
@@ -759,29 +739,12 @@
             "NoVideo": "No video file is attached to the cassette."
         },
         "EventLog": {
-            "Open": "Event log",
             "Title": "Event log",
             "AllPlayers": "All participants",
-            "AllEvents": "All events",
             "Empty": "No events yet.",
-            "NothingFound": "Nothing matches the filter.",
             "Clear": "Clear log",
             "ClearTitle": "Clear event log",
             "ClearConfirm": "Delete all log entries of all participants? Clues and cases are not affected.",
-            "Types": {
-                "found": "Discoveries",
-                "failed": "Failed searches",
-                "transferSent": "Handovers",
-                "transferAccepted": "Accepted handovers",
-                "transferDeclined": "Declined handovers",
-                "placedOnBoard": "Placed on the board",
-                "shownInChat": "Shown in chat",
-                "granted": "Given by the GM",
-                "pinned": "Pinned to a case",
-                "caseClosed": "Cases closed",
-                "caseReopened": "Cases reopened",
-                "levelOpened": "Opened levels"
-            },
             "Text": {
                 "found": "Found: “{clue}” (scene “{scene}”)",
                 "failed": "Failed search: “{clue}”, attempt {attempt} of {max} (scene “{scene}”)",
@@ -833,7 +796,6 @@
             "MoveTo": "Move to folder",
             "MoveTitle": "Move to folder",
             "Move": "Move",
-            "MoveSelected": "Move selected",
             "MoveDenied": {
                 "cycle": "A folder can't be put inside itself or its subfolder.",
                 "depth": "Folders can be at most {depth} levels deep."
@@ -889,7 +851,6 @@
             "NoMatch": "Does not match the solution",
             "SuspectRequired": "Choose at least one suspect.",
             "Submitted": "The theory was sent to the GM.",
-            "CloseConfirm": "Close the case? Reveal the solution to players now? It can also be revealed later from the theories window of the closed case.",
             "CloseAndReveal": "Close and reveal the solution",
             "CloseSilently": "Close without the solution",
             "RevealConfirm": "Reveal the solution to all players? A window opens for everyone online, and a chat message stays for the rest.",
