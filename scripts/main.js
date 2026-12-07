@@ -37,7 +37,7 @@ const PARTIAL_TEMPLATES = {
   "dsr-theory-summary": `${TEMPLATE_PATH}/partials/theory-summary.hbs`,
   "dsr-check-field": `${TEMPLATE_PATH}/partials/check-field.hbs`,
   "dsr-picker": `${TEMPLATE_PATH}/partials/picker.hbs`,
-  "dsr-mini-clue": `${TEMPLATE_PATH}/partials/mini-clue.hbs`
+  "dsr-clue-collection": `${TEMPLATE_PATH}/partials/clue-collection.hbs`
 };
 
 /** Изменился список профайлеров: ГМ переписывает права общих журналов. */

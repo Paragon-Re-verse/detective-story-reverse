@@ -1,0 +1,16 @@
+{{!-- Свои элементы в шапке окна ГМ: режим, предупреждение о правах, дела, зона на сцену, подписи зон, руководство, журнал, настройки. --}}
+<div class="dsr-seg" role="group">
+    <button type="button" class="{{#if isPlayers}}on{{/if}}" data-action="setMode" data-mode="players" aria-pressed="{{#if isPlayers}}true{{else}}false{{/if}}"><i class="fa-solid fa-users" inert></i>{{localize "DETECTIVE_STORY.GameMasterWindow.Tabs.players"}}</button>
+    <button type="button" class="{{#if isLibrary}}on{{/if}}" data-action="setMode" data-mode="library" aria-pressed="{{#if isLibrary}}true{{else}}false{{/if}}"><i class="fa-solid fa-book" inert></i>{{localize "DETECTIVE_STORY.GameMasterWindow.Tabs.library"}}</button>
+</div>
+<span class="dsr-spacer"></span>
+{{#if warnCount}}
+<button type="button" class="dsr-hbtn warn{{#if warnOpen}} open{{/if}}" data-action="togglePopover" data-popover="warn" aria-expanded="{{#if warnOpen}}true{{else}}false{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.Permissions.Title'}}" aria-label="{{localize 'DETECTIVE_STORY.Permissions.Title'}}: {{warnCount}}"><i class="fa-solid fa-triangle-exclamation" inert></i>{{warnCount}}</button>
+{{/if}}
+<button type="button" class="dsr-hbtn" data-action="openCases" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.CasesHint'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.Cases'}}"><i class="fa-solid fa-briefcase" inert></i><span class="label">{{localize "DETECTIVE_STORY.GameMasterWindow.Cases"}}</span></button>
+<button type="button" class="dsr-hbtn{{#if zonesOpen}} open{{/if}}" data-action="togglePopover" data-popover="zones" aria-expanded="{{#if zonesOpen}}true{{else}}false{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.ZoneToSceneHint'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.ZoneToScene'}}"><i class="fa-solid fa-crosshairs" inert></i><span class="label">{{localize "DETECTIVE_STORY.GameMasterWindow.ZoneToScene"}}</span><i class="fa-solid fa-chevron-down fa-xs" inert></i></button>
+<button type="button" class="dsr-hbtn{{#if zoneLabels}} on{{/if}}" data-action="toggleZoneLabels" aria-pressed="{{#if zoneLabels}}true{{else}}false{{/if}}" data-tooltip="{{zoneLabelsTitle}}" aria-label="{{localize 'DETECTIVE_STORY.Controls.ZoneLabels'}}"><i class="fa-solid fa-tag" inert></i></button>
+<button type="button" class="dsr-hbtn" data-action="openGuide" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.Guide'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.Guide'}}"><i class="fa-solid fa-circle-question" inert></i></button>
+<span class="dsr-hsep"></span>
+<button type="button" class="dsr-hbtn{{#if journalOpen}} on{{/if}}" data-action="toggleJournal" aria-pressed="{{#if journalOpen}}true{{else}}false{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.EventLog.Title'}}" aria-label="{{localize 'DETECTIVE_STORY.EventLog.Title'}}"><i class="fa-solid fa-scroll" inert></i></button>
+<button type="button" class="dsr-hbtn" data-action="openSettingsMenu" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.SettingsHint'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.Settings'}}"><i class="fa-solid fa-gear" inert></i></button>

@@ -106,13 +106,13 @@ export function findDuplicateClues(transfer, recipient = game.user) {
 }
 
 /**
- * Ответ получателя.
+ * Ответ получателя. ГМ может ответить за получателя (окно ГМ, «Подтвердить»).
  * @param {object} transfer
  * @param {boolean} accepted
+ * @param {User} [recipient]
  * @returns {Promise<string[]>} originId добавленных улик
  */
-export async function answerTransfer(transfer, accepted) {
-  const recipient = game.user;
+export async function answerTransfer(transfer, accepted, recipient = game.user) {
   let addedIds = [];
   if (accepted) {
     const clueRecords = Object.entries(transfer.clues ?? {}).map(([originId, transferredClue]) => {
@@ -169,6 +169,33 @@ export function listAnsweredOutgoingTransfers() {
     answeredTransfers.push({ transfer, receipt, recipient });
   }
   return answeredTransfers;
+}
+
+/**
+ * Передачи, на которые получатель ещё не ответил, — у всех игроков (окно ГМ).
+ * @returns {object[]}
+ */
+export function listPendingTransfers() {
+  const pendingTransfers = [];
+  for (const sender of game.users) {
+    for (const transfer of Object.values(readUserSection(sender, OUTBOX_SECTION))) {
+      const recipient = game.users.get(transfer?.to);
+      if (!recipient) continue;
+      if (readUserSection(recipient, RECEIPTS_SECTION)[transfer.id]) continue;
+      pendingTransfers.push(transfer);
+    }
+  }
+  return pendingTransfers.sort((first, second) => first.createdAt - second.createdAt);
+}
+
+/**
+ * ГМ отменяет передачу, пока получатель не ответил: запись исчезает из outbox отправителя.
+ * @param {object} transfer
+ */
+export async function cancelTransfer(transfer) {
+  const sender = game.users.get(transfer.from);
+  if (!sender || !game.user.isGM) return;
+  await deleteUserEntries(sender, OUTBOX_SECTION, [transfer.id]);
 }
 
 /** Удалить обработанные записи outbox. @param {string[]} transferIds */

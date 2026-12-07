@@ -1,0 +1,344 @@
+<div class="dsr-body gm-body">
+{{#if isPlayers}}
+    <nav class="gm-rail scroll" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.Tabs.players'}}">
+        {{#each players}}
+        <button type="button" class="rail-btn{{#if selected}} on{{/if}}" data-action="selectPlayer" data-user-id="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" aria-label="{{tooltip}}" data-tooltip="{{tooltip}}" data-tooltip-direction="RIGHT">
+            <span class="dsr-avatar" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>
+            <span class="rail-name">{{name}}</span>
+            <span class="dsr-count rail-count{{#if newCount}} urgent{{/if}}">{{clueCount}}</span>
+            {{#if profiler}}<span class="rail-profiler"><i class="fa-solid fa-user-secret" inert></i></span>{{/if}}
+            <span class="rail-status{{#if active}} online{{/if}}"></span>
+        </button>
+        {{else}}
+        <span class="dsr-note">{{localize "DETECTIVE_STORY.GameMasterWindow.NoPlayers"}}</span>
+        {{/each}}
+    </nav>
+    {{#if player}}
+    <main class="dsr-main gm-player" data-user-id="{{player.id}}" data-player-drop>
+        <div class="gm-player-head">
+            <div class="who">
+                <span class="who-name">{{player.characterName}}</span>
+                <span class="who-sub">{{player.sub}}</span>
+            </div>
+            <div class="case-chips">
+                {{#each player.cases}}
+                <button type="button" class="case-chip" data-action="openCase" data-case-id="{{id}}" data-tooltip="{{title}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.OpenCase'}}: {{title}}"><i class="fa-solid fa-briefcase" inert></i><strong>{{code}}</strong><span class="ellipsis">{{title}}</span></button>
+                {{/each}}
+            </div>
+            <button type="button" class="dsr-icon-btn" data-action="openPlayerMenu" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.PlayerActions'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.PlayerActions'}}"><i class="fa-solid fa-ellipsis" inert></i></button>
+            <span class="spacer"></span>
+            <button type="button" class="dsr-btn tall outline-accent{{#if drawer}} on{{/if}}" data-action="toggleDrawer"><i class="fa-solid fa-gift" inert></i>{{giveLabel}}</button>
+            <button type="button" class="dsr-icon-btn tall" data-action="openPlayerList" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.OpenList'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.OpenList'}}"><i class="fa-solid fa-up-right-from-square" inert></i></button>
+        </div>
+
+        <div class="dsr-tabs" role="tablist">
+            {{#each tabs}}
+            <button type="button" role="tab" class="{{#if on}}on{{/if}}" aria-selected="{{#if on}}true{{else}}false{{/if}}" data-action="setTab" data-tab="{{id}}">{{label}}{{#if count}}<span class="dsr-count{{#if urgent}} urgent{{/if}}">{{count}}</span>{{/if}}</button>
+            {{/each}}
+        </div>
+
+        {{#if isClues}}
+        <div class="dsr-toolbar">
+            <label class="dsr-search"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="clueSearch" value="{{clueSearch}}" placeholder="{{localize 'DETECTIVE_STORY.ClueList.Search'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.Search'}}"></label>
+            <select class="dsr-select" data-field="caseFilter" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.CaseFilter'}}">{{#each caseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <select class="dsr-select" data-field="group" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.GroupBy'}}">{{#each groupOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <button type="button" class="dsr-icon-btn{{#if showTree}} on{{/if}}" data-action="toggleTree" aria-pressed="{{#if showTree}}true{{else}}false{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}"><i class="fa-solid fa-folder-tree" inert></i></button>
+            <div class="dsr-toggle-group">
+                <button type="button" class="{{#unless collection.isGrid}}on{{/unless}}" data-action="setView" data-view="list" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.ViewRows'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.ViewRows'}}"><i class="fa-solid fa-list" inert></i></button>
+                <button type="button" class="{{#if collection.isGrid}}on{{/if}}" data-action="setView" data-view="grid" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.ViewGrid'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.ViewGrid'}}"><i class="fa-solid fa-table-cells-large" inert></i></button>
+            </div>
+        </div>
+        {{#if selectionCount}}
+        <div class="dsr-selection">
+            <strong>{{localize "DETECTIVE_STORY.ClueCollection.SelectedCount" count=selectionCount}}</strong>
+            <span class="spacer"></span>
+            <button type="button" class="dsr-btn" data-action="openNextLevelSelected"><i class="fa-solid fa-layer-group" inert></i>{{localize "DETECTIVE_STORY.Levels.Open"}}</button>
+            <button type="button" class="dsr-btn" data-action="moveSelected"><i class="fa-solid fa-folder" inert></i>{{localize "DETECTIVE_STORY.ClueFolders.Move"}}</button>
+            <button type="button" class="dsr-btn danger" data-action="deleteSelected"><i class="fa-solid fa-trash" inert></i>{{localize "DETECTIVE_STORY.Common.Delete"}}</button>
+            <button type="button" class="dsr-icon-btn ghost" data-action="clearSelection" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.ClearSelection'}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.ClearSelection'}}"><i class="fa-solid fa-xmark" inert></i></button>
+        </div>
+        {{/if}}
+        <div class="dsr-split gm-clues">
+            {{#if showTree}}{{> dsr-folder-tree folderTree}}{{/if}}
+            {{> dsr-clue-collection collection}}
+        </div>
+        {{/if}}
+
+        {{#if isTransfers}}
+        <div class="dsr-toolbar">
+            <span class="hint-text">{{localize "DETECTIVE_STORY.GameMasterWindow.TransfersHint"}}</span>
+            <span class="spacer"></span>
+            <label class="dsr-check"><input type="checkbox" data-field="showDoneTransfers" {{checked showDoneTransfers}}>{{localize "DETECTIVE_STORY.GameMasterWindow.CompletedTransfers"}}</label>
+        </div>
+        <div class="dsr-list scroll gm-transfers">
+            {{#each transfers}}
+            <div class="dsr-row transfer-row" data-sender-id="{{senderId}}" data-transfer-id="{{id}}">
+                <span class="dir-icon {{direction}}" data-tooltip="{{directionLabel}}"><i class="fa-solid {{icon}}" inert></i></span>
+                <span class="name-cell"><span class="name">{{title}}</span><span class="line2">{{line2}}</span></span>
+                <span class="dsr-chip {{statusClass}}">{{statusText}}</span>
+                <span class="transfer-buttons">
+                    {{#if pending}}
+                    <button type="button" class="dsr-btn" data-action="confirmTransfer" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.ConfirmTransferHint'}}"><i class="fa-solid fa-check" inert></i>{{localize "DETECTIVE_STORY.GameMasterWindow.ConfirmTransfer"}}</button>
+                    <button type="button" class="dsr-btn danger" data-action="cancelTransfer">{{localize "DETECTIVE_STORY.GameMasterWindow.CancelTransfer"}}</button>
+                    {{/if}}
+                </span>
+            </div>
+            {{else}}
+            <div class="dsr-note">{{localize "DETECTIVE_STORY.GameMasterWindow.NoTransfers"}}</div>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        {{#if isTheories}}
+        <div class="dsr-toolbar">
+            <i class="fa-solid fa-user-secret accent-icon" inert></i>
+            <span class="hint-text">{{localize "DETECTIVE_STORY.GameMasterWindow.TheoriesHint"}}</span>
+        </div>
+        <div class="scroll gm-theories">
+            {{#each theories}}
+            <article class="theory-card{{#if pending}} pending{{/if}}" data-case-id="{{caseId}}" data-theory-id="{{id}}">
+                <div class="theory-top">
+                    <span class="dsr-code{{#if caseClosed}} closed{{/if}}" data-tooltip="{{caseTitle}}">{{caseCode}}</span>
+                    <span class="muted ellipsis">{{caseTitle}} · {{when}}</span>
+                    <span class="spacer"></span>
+                    <span class="dsr-chip {{statusClass}}">{{statusText}}</span>
+                </div>
+                <strong class="theory-title">{{title}}</strong>
+                {{#if motive}}<span class="theory-line"><span class="muted">{{localize "DETECTIVE_STORY.Theories.Motive"}}:</span> {{motive}}</span>{{/if}}
+                {{#if method}}<span class="theory-line"><span class="muted">{{localize "DETECTIVE_STORY.Theories.Method"}}:</span> {{method}}</span>{{/if}}
+                <span class="theory-line muted">{{cluesLine}}</span>
+                <div class="theory-foot">
+                    {{#if hasSolution}}
+                    <span class="nowrap">{{localize "DETECTIVE_STORY.GameMasterWindow.MatchWithSolution"}} <strong>{{match}}</strong></span>
+                    <span class="match-bar"><span style="width: {{matchPercent}}%"></span></span>
+                    {{else}}
+                    <span class="muted">{{localize "DETECTIVE_STORY.GameMasterWindow.SolutionMissing"}}</span>
+                    {{/if}}
+                    <span class="spacer"></span>
+                    <button type="button" class="dsr-btn" data-action="compareTheory"><i class="fa-solid fa-layer-group" inert></i>{{localize "DETECTIVE_STORY.GameMasterWindow.Compare"}}</button>
+                    {{#if pending}}
+                    <button type="button" class="dsr-btn danger" data-action="decideTheory" data-verdict="wrong">{{localize "DETECTIVE_STORY.Theories.MarkWrong"}}</button>
+                    <button type="button" class="dsr-btn accent" data-action="decideTheory" data-verdict="correct"><i class="fa-solid fa-check" inert></i>{{localize "DETECTIVE_STORY.Theories.MarkCorrect"}}</button>
+                    {{/if}}
+                </div>
+            </article>
+            {{else}}
+            <div class="dsr-note">{{localize "DETECTIVE_STORY.Theories.Empty"}}</div>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        {{#if isZones}}
+        <div class="dsr-toolbar">
+            <label class="dsr-check"><input type="checkbox" data-field="onlyTouchedZones" {{checked onlyTouchedZones}}>{{localize "DETECTIVE_STORY.GameMasterWindow.OnlyTouchedZones"}}</label>
+            <span class="spacer"></span>
+            <button type="button" class="dsr-btn" data-action="resetAllZones"><i class="fa-solid fa-rotate-left" inert></i>{{localize "DETECTIVE_STORY.GameMasterWindow.ResetAllZones"}}</button>
+        </div>
+        <div class="scroll gm-zones">
+            <table class="dsr-table">
+                <thead>
+                    <tr>
+                        <th>{{localize "DETECTIVE_STORY.GameMasterWindow.Scene"}}</th>
+                        <th>{{localize "DETECTIVE_STORY.GameMasterWindow.Clue"}}</th>
+                        <th>{{localize "DETECTIVE_STORY.GameMasterWindow.AttemptsColumn"}}</th>
+                        <th>{{localize "DETECTIVE_STORY.GameMasterWindow.Found"}}</th>
+                        <th class="buttons-column"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each zones}}
+                    <tr class="dsr-table-row" data-tile-id="{{tileId}}">
+                        <td>{{sceneName}}</td>
+                        <td class="strong">{{templateName}}</td>
+                        <td>{{attemptsLabel}}</td>
+                        <td class="{{#if found}}ok{{else}}muted{{/if}}">{{#if found}}{{localize "DETECTIVE_STORY.Common.Yes"}}{{else}}{{localize "DETECTIVE_STORY.Common.No"}}{{/if}}</td>
+                        <td>
+                            <span class="acts">
+                                <button type="button" class="dsr-act" data-action="resetZone" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.ResetForPlayer'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.ResetForPlayer'}}"><i class="fa-solid fa-rotate-left" inert></i></button>
+                                <button type="button" class="dsr-act" data-action="resetZoneAllPlayers" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.ResetForAll'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.ResetForAll'}}"><i class="fa-solid fa-users" inert></i></button>
+                            </span>
+                        </td>
+                    </tr>
+                    {{else}}
+                    <tr><td colspan="5" class="dsr-note">{{localize "DETECTIVE_STORY.GameMasterWindow.NoZones"}}</td></tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{/if}}
+
+        {{#if levels}}
+        <div class="dsr-pop gm-levels" role="dialog" aria-label="{{levels.title}}" style="width: {{levels.width}}px">
+            <div class="dsr-pop-head">
+                <i class="fa-solid fa-layer-group" inert></i>
+                <strong>{{levels.title}}</strong>
+                <button type="button" class="dsr-icon-btn ghost" data-action="closeLevels" aria-label="{{localize 'DETECTIVE_STORY.Common.Close'}}"><i class="fa-solid fa-xmark" inert></i></button>
+            </div>
+            <div class="dsr-pop-hint">{{localize "DETECTIVE_STORY.GameMasterWindow.LevelsHint"}}</div>
+            <div class="levels-grid">
+                <div class="levels-line head">
+                    <span class="who">{{localize "DETECTIVE_STORY.Permissions.Player"}}</span>
+                    {{#each levels.heads}}<span class="level-head" data-tooltip="{{title}}">{{label}}</span>{{/each}}
+                    <span class="status"></span>
+                </div>
+                {{#each levels.rows}}
+                <div class="levels-line" data-user-id="{{userId}}">
+                    <span class="who"><span class="name">{{characterName}}</span><span class="sub">{{userName}}</span></span>
+                    {{#each cells}}<button type="button" class="level-cell{{#if open}} open{{/if}}" data-action="toggleLevelCell" data-level="{{number}}" {{disabled disabled}} aria-pressed="{{#if open}}true{{else}}false{{/if}}" aria-label="{{title}}" data-tooltip="{{title}}"></button>{{/each}}
+                    <span class="status">{{status}}</span>
+                </div>
+                {{/each}}
+            </div>
+            <div class="levels-foot">
+                <button type="button" class="dsr-btn accent block" data-action="openNextLevelForAll" {{disabled levels.allOpen}}>{{levels.nextLabel}}</button>
+                {{#if levels.missing}}<span class="dsr-pop-hint">{{levels.missing}}</span>{{/if}}
+            </div>
+        </div>
+        {{/if}}
+
+        {{#if drawer}}
+        <aside class="dsr-drawer gm-drawer" aria-label="{{drawer.title}}">
+            <div class="dsr-drawer-head">
+                <i class="fa-solid fa-book" inert></i>
+                <strong>{{drawer.title}}</strong>
+                <button type="button" class="dsr-icon-btn ghost" data-action="toggleDrawer" aria-label="{{localize 'DETECTIVE_STORY.Common.Close'}}"><i class="fa-solid fa-xmark" inert></i></button>
+            </div>
+            <div class="drawer-filters">
+                <label class="dsr-search small"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="drawerSearch" value="{{drawer.search}}" placeholder="{{localize 'DETECTIVE_STORY.Library.Search'}}" aria-label="{{localize 'DETECTIVE_STORY.Library.Search'}}"></label>
+                <div class="drawer-selects">
+                    <select class="dsr-select" data-field="drawerFolder" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}">{{#each drawer.folderOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+                    <select class="dsr-select" data-field="drawerCase" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.CaseFilter'}}">{{#each drawer.caseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+                </div>
+            </div>
+            <div class="dsr-list scroll">
+                {{#each drawer.items}}
+                <label class="dsr-pick-row{{#if checked}} checked{{/if}}{{#if has}} disabled{{/if}}" data-template-id="{{id}}" draggable="true" data-drag-template>
+                    <input type="checkbox" data-pick value="{{id}}" {{checked checked}} {{disabled has}}>
+                    <span class="dsr-thumb small"><img src="{{img}}" alt="" loading="lazy" draggable="false"></span>
+                    <span class="name">{{name}}</span>
+                    <span class="note">{{note}}</span>
+                </label>
+                {{else}}
+                <div class="dsr-note">{{localize "DETECTIVE_STORY.ClueList.NothingFound"}}</div>
+                {{/each}}
+            </div>
+            <div class="dsr-drawer-foot">
+                <span class="dsr-pop-hint">{{localize "DETECTIVE_STORY.GameMasterWindow.DrawerDragHint"}}</span>
+                <button type="button" class="dsr-btn accent tall block" data-action="giveFromDrawer" {{disabled (not drawer.pickedCount)}}>{{drawer.giveLabel}}</button>
+            </div>
+        </aside>
+        {{/if}}
+    </main>
+    {{/if}}
+{{else}}
+    <main class="dsr-main gm-library">
+        <div class="dsr-toolbar">
+            <label class="dsr-search"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="librarySearch" value="{{library.search}}" placeholder="{{localize 'DETECTIVE_STORY.Library.Search'}}" aria-label="{{localize 'DETECTIVE_STORY.Library.Search'}}"></label>
+            <select class="dsr-select" data-field="libraryCase" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.CaseFilter'}}">{{#each library.caseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <button type="button" class="dsr-icon-btn{{#if library.showTree}} on{{/if}}" data-action="toggleTree" aria-pressed="{{#if library.showTree}}true{{else}}false{{/if}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueCollection.Folders'}}"><i class="fa-solid fa-folder-tree" inert></i></button>
+            <button type="button" class="dsr-btn accent" data-action="newTemplate"><i class="fa-solid fa-plus" inert></i>{{localize "DETECTIVE_STORY.Library.New"}}</button>
+        </div>
+        <div class="dsr-split gm-library-split">
+            {{#if library.showTree}}{{> dsr-folder-tree library.folderTree}}{{/if}}
+            <div class="dsr-list scroll template-list">
+                {{#each library.rows}}
+                <div class="dsr-row template-row" data-template-id="{{id}}" data-level-count="{{levelCount}}" draggable="true" data-drag-template>
+                    <span class="dsr-thumb" data-tooltip="{{localize 'DETECTIVE_STORY.Grant.DragHint'}}"><img src="{{img}}" alt="" loading="lazy" draggable="false"></span>
+                    <span class="name-cell" data-action="editTemplate"><span class="name">{{name}}</span><span class="line2" data-tooltip="{{path}}">{{line2}}</span></span>
+                    <span class="cell-center"><img class="dsr-type-icon" src="{{typeIcon}}" alt="" data-tooltip="{{typeName}}" draggable="false"></span>
+                    <span class="cell-center">{{#if caseCode}}<span class="dsr-code{{#if caseClosed}} closed{{/if}}" data-tooltip="{{caseTitle}}">{{caseCode}}</span>{{/if}}</span>
+                    <span class="cell-center levels-total" data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.LevelCount'}}">{{levelCount}}</span>
+                    <span class="acts">
+                        <button type="button" class="dsr-act" data-action="grantTemplate" data-tooltip="{{localize 'DETECTIVE_STORY.Grant.ToPlayers'}}" aria-label="{{localize 'DETECTIVE_STORY.Grant.ToPlayers'}}"><i class="fa-solid fa-gift" inert></i></button>
+                        <button type="button" class="dsr-act" data-action="editTemplate" data-tooltip="{{localize 'DETECTIVE_STORY.Common.Edit'}}" aria-label="{{localize 'DETECTIVE_STORY.Common.Edit'}}"><i class="fa-solid fa-pen" inert></i></button>
+                        <button type="button" class="dsr-act" data-action="templateMenu" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.More'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.More'}}"><i class="fa-solid fa-ellipsis" inert></i></button>
+                    </span>
+                </div>
+                {{else}}
+                {{#if library.isEmpty}}
+                <div class="dsr-empty"><i class="fa-solid fa-book" inert></i><strong>{{localize "DETECTIVE_STORY.Library.Empty"}}</strong><button type="button" class="dsr-btn accent" data-action="newTemplate"><i class="fa-solid fa-plus" inert></i>{{localize "DETECTIVE_STORY.Library.New"}}</button></div>
+                {{else}}
+                <div class="dsr-note">{{localize "DETECTIVE_STORY.ClueCollection.NoMatch"}}</div>
+                {{/if}}
+                {{/each}}
+            </div>
+        </div>
+    </main>
+{{/if}}
+
+{{#if journal}}
+    <aside class="dsr-drawer gm-journal" aria-label="{{localize 'DETECTIVE_STORY.EventLog.Title'}}">
+        <div class="dsr-drawer-head">
+            <i class="fa-solid fa-scroll" inert></i>
+            <strong>{{localize "DETECTIVE_STORY.EventLog.Title"}}</strong>
+            <button type="button" class="dsr-icon-btn ghost" data-action="toggleJournal" aria-label="{{localize 'DETECTIVE_STORY.Common.Close'}}"><i class="fa-solid fa-xmark" inert></i></button>
+        </div>
+        <div class="journal-scope">
+            <i class="fa-solid {{journal.scopeIcon}}" inert></i>
+            <span class="ellipsis">{{journal.scope}}</span>
+            <span class="muted">{{journal.count}}</span>
+        </div>
+        <div class="dsr-list scroll">
+            {{#each journal.events}}
+            <div class="event-row">
+                <span class="event-icon"><i class="{{icon}}" inert></i></span>
+                <span class="event-text"><span>{{text}}</span><span class="when">{{time}}{{#if actor}} · {{actor}}{{/if}}</span></span>
+            </div>
+            {{else}}
+            <div class="dsr-note">{{journal.emptyText}}</div>
+            {{/each}}
+        </div>
+    </aside>
+{{/if}}
+
+{{#if warnOpen}}
+    <div class="dsr-pop gm-warn" role="dialog" aria-label="{{localize 'DETECTIVE_STORY.Permissions.Title'}}">
+        <div class="dsr-pop-head">
+            <i class="fa-solid fa-triangle-exclamation warn-icon" inert></i>
+            <strong>{{localize "DETECTIVE_STORY.Permissions.Title"}}</strong>
+            <button type="button" class="dsr-icon-btn ghost" data-action="togglePopover" data-popover="warn" aria-label="{{localize 'DETECTIVE_STORY.Common.Close'}}"><i class="fa-solid fa-xmark" inert></i></button>
+        </div>
+        <p class="dsr-pop-text">{{localize "DETECTIVE_STORY.Permissions.Intro"}}</p>
+        <table class="dsr-table compact">
+            <thead><tr><th>{{localize "DETECTIVE_STORY.Permissions.Player"}}</th><th>{{localize "DETECTIVE_STORY.Permissions.Draw"}}</th><th>{{localize "DETECTIVE_STORY.Permissions.Browse"}}</th><th>{{localize "DETECTIVE_STORY.Permissions.Upload"}}</th></tr></thead>
+            <tbody>
+                {{#each warnRows}}
+                <tr>
+                    <td class="strong">{{characterName}} <span class="muted">{{name}}</span></td>
+                    <td class="{{#if canDraw}}ok{{else}}bad{{/if}}">{{#if canDraw}}{{localize "DETECTIVE_STORY.Common.Yes"}}{{else}}{{localize "DETECTIVE_STORY.Common.No"}}{{/if}}</td>
+                    <td class="{{#if canBrowse}}ok{{else}}bad{{/if}}">{{#if canBrowse}}{{localize "DETECTIVE_STORY.Common.Yes"}}{{else}}{{localize "DETECTIVE_STORY.Common.No"}}{{/if}}</td>
+                    <td class="{{#if canUpload}}ok{{else}}bad{{/if}}">{{#if canUpload}}{{localize "DETECTIVE_STORY.Common.Yes"}}{{else}}{{localize "DETECTIVE_STORY.Common.No"}}{{/if}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        <p class="dsr-pop-hint">{{localize "DETECTIVE_STORY.Permissions.HowToFix"}}</p>
+        <div class="dsr-pop-foot">
+            <button type="button" class="dsr-btn" data-action="disableWarning">{{localize "DETECTIVE_STORY.Permissions.DontShow"}}</button>
+            <button type="button" class="dsr-btn accent" data-action="togglePopover" data-popover="warn">{{localize "DETECTIVE_STORY.Common.Ok"}}</button>
+        </div>
+    </div>
+{{/if}}
+
+{{#if zonesOpen}}
+    <div class="dsr-pop gm-zone-pop" role="dialog" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.ZoneToScene'}}">
+        <div class="zone-pop-top">
+            <span class="dsr-pop-hint">{{localize "DETECTIVE_STORY.GameMasterWindow.ZoneToSceneText"}}</span>
+            <label class="dsr-search small"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="zoneSearch" value="{{zoneSearch}}" placeholder="{{localize 'DETECTIVE_STORY.GameMasterWindow.ZoneSearch'}}" aria-label="{{localize 'DETECTIVE_STORY.GameMasterWindow.ZoneSearch'}}"></label>
+        </div>
+        <div class="scroll zone-pop-list">
+            {{#each zoneItems}}
+            <div class="dsr-pick-row zone-item" draggable="true" data-template-id="{{id}}" data-drag-template data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.DragToScene'}}">
+                <i class="fa-solid fa-grip-vertical muted" inert></i>
+                <span class="dsr-thumb small"><img src="{{img}}" alt="" loading="lazy" draggable="false"></span>
+                <span class="name">{{name}}</span>
+                <span class="note">{{note}}</span>
+            </div>
+            {{else}}
+            <div class="dsr-note">{{localize "DETECTIVE_STORY.ClueList.NothingFound"}}</div>
+            {{/each}}
+        </div>
+        <div class="dsr-pop-hint zone-pop-foot">{{localize "DETECTIVE_STORY.GameMasterWindow.ZoneLabelsHint"}}</div>
+    </div>
+{{/if}}
+</div>

@@ -1545,3 +1545,666 @@
 .detective-story-board-menu.dsr-ui .board-menu-item.danger i {
   color: var(--dsr-danger);
 }
+
+/* ---------- Общий список улик (partial clue-collection) ---------- */
+
+.dsr-ui .clue-collection .dsr-rows {
+  --dsr-row-columns: 20px 30px minmax(0, 1fr) 22px 44px 38px 16px 80px;
+}
+
+.dsr-ui .dsr-row .dsr-thumb {
+  position: relative;
+}
+
+.dsr-ui .dsr-row .dsr-thumb > .dsr-new-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+}
+
+.dsr-ui .dsr-card .card-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.dsr-ui .dsr-card .card-open > img.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.dsr-ui .dsr-card .card-open > .dsr-type-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.dsr-ui .dsr-card .card-image > .notes {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  color: var(--dsr-warn);
+}
+
+.dsr-ui .dsr-card .card-image > input[type="checkbox"] {
+  z-index: 1;
+}
+
+/* Таблица (зоны, права) */
+.dsr-ui .dsr-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  background: none;
+  font-size: 13px;
+}
+
+.dsr-ui .dsr-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 32px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--dsr-border);
+  background: var(--dsr-group-bg);
+  color: var(--dsr-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.dsr-ui .dsr-table td {
+  height: 38px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--dsr-row-line);
+}
+
+.dsr-ui .dsr-table tr:hover td {
+  background: var(--dsr-hover);
+}
+
+.dsr-ui .dsr-table .strong {
+  font-weight: 600;
+}
+
+.dsr-ui .dsr-table .ok {
+  color: var(--dsr-ok);
+}
+
+.dsr-ui .dsr-table .bad {
+  color: var(--dsr-danger);
+}
+
+.dsr-ui .dsr-table .buttons-column {
+  width: 70px;
+}
+
+.dsr-ui .dsr-table .acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.dsr-ui .dsr-table.compact td,
+.dsr-ui .dsr-table.compact th {
+  height: 28px;
+  padding: 0 8px;
+}
+
+.dsr-ui .nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- Окно ГМ ---------- */
+
+/* Подписи кнопок шапки прячутся, когда окно узкое. */
+.dsr-ui.gm-window > .window-header {
+  container-type: inline-size;
+}
+
+@container (max-width: 860px) {
+  .dsr-ui .dsr-hbtn .label {
+    display: none;
+  }
+}
+
+.dsr-ui .gm-rail {
+  flex: none;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--dsr-border);
+  background: var(--dsr-rail);
+  scrollbar-width: none;
+}
+
+.dsr-ui .gm-rail .rail-btn {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 62px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--dsr-subtle);
+  box-shadow: none;
+}
+
+.dsr-ui .gm-rail .rail-btn:hover {
+  background: var(--dsr-hover);
+}
+
+.dsr-ui .gm-rail .rail-btn.on {
+  border-color: var(--dsr-accent);
+  background: var(--dsr-accent-soft);
+  color: var(--dsr-text);
+}
+
+.dsr-ui .gm-rail .rail-btn.dsr-drop-target {
+  outline-offset: 0;
+}
+
+.dsr-ui .gm-rail .rail-name {
+  max-width: 48px;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dsr-ui .gm-rail .rail-btn.on .rail-name {
+  font-weight: 700;
+}
+
+.dsr-ui .gm-rail .rail-count {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+}
+
+.dsr-ui .gm-rail .rail-profiler {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--dsr-rail);
+  color: var(--dsr-accent);
+  font-size: 11px;
+}
+
+.dsr-ui .gm-rail .rail-status {
+  position: absolute;
+  bottom: 18px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--dsr-rail);
+  border-radius: 50%;
+  background: var(--dsr-faint);
+}
+
+.dsr-ui .gm-rail .rail-status.online {
+  background: var(--dsr-ok);
+}
+
+.dsr-ui .gm-player-head {
+  flex: none;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 16px;
+}
+
+.dsr-ui .gm-player-head .who {
+  flex: none;
+  max-width: 210px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.dsr-ui .gm-player-head .who-name {
+  overflow: hidden;
+  font-family: var(--dsr-title-font);
+  font-size: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dsr-ui .gm-player-head .who-sub {
+  color: var(--dsr-subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dsr-ui .gm-player-head .case-chips {
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.dsr-ui .case-chip {
+  flex: 0 1 auto;
+  max-width: 170px;
+  height: 26px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--dsr-border);
+  border-radius: 13px;
+  background: var(--dsr-panel);
+  color: var(--dsr-text);
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.dsr-ui .case-chip > i {
+  color: var(--dsr-accent);
+}
+
+.dsr-ui .case-chip > strong {
+  flex: none;
+  letter-spacing: 0.03em;
+}
+
+.dsr-ui .case-chip > span {
+  min-width: 0;
+  color: var(--dsr-subtle);
+}
+
+.dsr-ui .dsr-icon-btn.tall {
+  width: 34px;
+  height: 34px;
+}
+
+.dsr-ui .gm-player.dsr-drop-target {
+  outline-offset: -6px;
+}
+
+.dsr-ui .gm-clues .dsr-folder-tree,
+.dsr-ui .gm-library-split .dsr-folder-tree {
+  border-right: 1px solid var(--dsr-border);
+}
+
+/* Передачи */
+.dsr-ui .gm-transfers .transfer-row {
+  --dsr-row-columns: 28px minmax(0, 1fr) auto auto;
+  min-height: 52px;
+}
+
+.dsr-ui .transfer-row .dir-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--dsr-badge);
+  color: var(--dsr-subtle);
+}
+
+.dsr-ui .transfer-row .dir-icon.in {
+  color: var(--dsr-ok);
+}
+
+.dsr-ui .transfer-row .dir-icon.out {
+  color: var(--dsr-accent);
+}
+
+.dsr-ui .transfer-row .transfer-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+/* Версии */
+.dsr-ui .gm-theories {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.dsr-ui .dsr-toolbar .accent-icon {
+  color: var(--dsr-accent);
+}
+
+.dsr-ui .theory-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsr-border);
+  border-radius: 8px;
+  background: var(--dsr-panel);
+}
+
+.dsr-ui .theory-card.pending {
+  border-left: 3px solid var(--dsr-warn);
+}
+
+.dsr-ui .theory-card .theory-top,
+.dsr-ui .theory-card .theory-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.dsr-ui .theory-card .theory-foot {
+  margin-top: 4px;
+}
+
+.dsr-ui .theory-card .theory-title {
+  font-family: var(--dsr-title-font);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dsr-ui .theory-card .theory-line {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.dsr-ui .match-bar {
+  flex: none;
+  width: 90px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--dsr-badge);
+}
+
+.dsr-ui .match-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--dsr-accent);
+}
+
+/* Зоны */
+.dsr-ui .gm-zones {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Уровни улики у игроков */
+.dsr-ui .gm-levels {
+  top: 140px;
+  right: 16px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 156px);
+}
+
+.dsr-ui .gm-levels .levels-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 12px;
+}
+
+.dsr-ui .gm-levels .levels-line {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--dsr-row-line);
+}
+
+.dsr-ui .gm-levels .levels-line.head {
+  min-height: 28px;
+  color: var(--dsr-subtle);
+  font-size: 12px;
+}
+
+.dsr-ui .gm-levels .levels-line .who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.dsr-ui .gm-levels .levels-line .who .name {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dsr-ui .gm-levels .levels-line .who .sub {
+  color: var(--dsr-subtle);
+  font-size: 11px;
+}
+
+.dsr-ui .gm-levels .level-head,
+.dsr-ui .gm-levels .level-cell {
+  flex: none;
+  width: 26px;
+  text-align: center;
+}
+
+.dsr-ui .gm-levels .level-cell {
+  height: 26px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--dsr-border);
+  border-radius: 5px;
+  background: var(--dsr-input);
+  box-shadow: none;
+}
+
+.dsr-ui .gm-levels .level-cell.open {
+  border-color: var(--dsr-accent);
+  background: var(--dsr-accent);
+}
+
+.dsr-ui .gm-levels .level-cell:hover:not(:disabled) {
+  border-color: var(--dsr-accent);
+}
+
+.dsr-ui .gm-levels .levels-line .status {
+  flex: none;
+  width: 70px;
+  color: var(--dsr-subtle);
+  font-size: 11px;
+  text-align: right;
+}
+
+.dsr-ui .gm-levels .levels-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 4px;
+}
+
+.dsr-ui .gm-levels .levels-foot .dsr-pop-hint {
+  padding: 0 0 6px;
+}
+
+/* Выдача улик */
+.dsr-ui .gm-drawer {
+  top: 52px;
+}
+
+.dsr-ui .gm-drawer .drawer-filters {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--dsr-border);
+}
+
+.dsr-ui .gm-drawer .drawer-selects {
+  display: flex;
+  gap: 6px;
+}
+
+.dsr-ui .gm-drawer .drawer-selects > select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Библиотека */
+.dsr-ui .gm-library .template-row {
+  --dsr-row-columns: 30px minmax(0, 1fr) 22px 44px 26px 86px;
+}
+
+.dsr-ui .gm-library .template-row .dsr-thumb {
+  cursor: grab;
+}
+
+.dsr-ui .gm-library .levels-total {
+  font-size: 12px;
+}
+
+/* Журнал событий */
+.dsr-ui .gm-journal {
+  width: 360px;
+}
+
+.dsr-ui .gm-journal .journal-scope {
+  flex: none;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--dsr-border);
+  background: var(--dsr-group-bg);
+  font-size: 13px;
+}
+
+.dsr-ui .gm-journal .journal-scope > i {
+  color: var(--dsr-accent);
+}
+
+.dsr-ui .gm-journal .event-row {
+  display: flex;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--dsr-row-line);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.dsr-ui .gm-journal .event-icon {
+  flex: none;
+  width: 18px;
+  color: var(--dsr-subtle);
+  text-align: center;
+}
+
+.dsr-ui .gm-journal .event-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dsr-ui .gm-journal .event-text .when {
+  color: var(--dsr-subtle);
+  font-size: 11px;
+}
+
+/* Всплывающие панели шапки */
+.dsr-ui .gm-warn {
+  top: 8px;
+  right: 110px;
+  width: 440px;
+  max-width: calc(100% - 24px);
+}
+
+.dsr-ui .gm-warn .warn-icon {
+  color: var(--dsr-warn);
+}
+
+.dsr-ui .gm-zone-pop {
+  top: 8px;
+  right: 150px;
+  width: 340px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+}
+
+.dsr-ui .gm-zone-pop .zone-pop-top {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 10px 8px;
+  border-bottom: 1px solid var(--dsr-border);
+}
+
+.dsr-ui .gm-zone-pop .zone-pop-top > .dsr-pop-hint {
+  padding: 6px 2px 2px;
+}
+
+.dsr-ui .gm-zone-pop .zone-pop-list {
+  flex: 1;
+  min-height: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.dsr-ui .gm-zone-pop .zone-item {
+  cursor: grab;
+}
+
+.dsr-ui .gm-zone-pop .zone-pop-foot {
+  flex: none;
+  border-top: 1px solid var(--dsr-border);
+}
+
+/* Окно типов улик */
+.dsr-ui.clue-types-window .window-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.dsr-ui.clue-types-window .type-row {
+  --dsr-row-columns: 30px minmax(0, 1fr) 60px;
+}

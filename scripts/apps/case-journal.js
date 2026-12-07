@@ -629,6 +629,15 @@ function toSuspectPickerItem(suspect) {
   return { id: suspect.id, name: suspect.name, img: suspect.portrait, tags: suspect.tags, extra: suspect.shelved, badge };
 }
 
-export function openCaseJournal() {
-  return openSingleton("detective-story-case-journal", () => new CaseJournalApplication());
+/**
+ * @param {{caseId?: string}} [options] - сразу показать это дело
+ */
+export function openCaseJournal({ caseId = null } = {}) {
+  const existingApplication = foundry.applications.instances.get("detective-story-case-journal");
+  if (existingApplication && caseId) existingApplication.selectedCaseId = caseId;
+  return openSingleton("detective-story-case-journal", () => {
+    const application = new CaseJournalApplication();
+    if (caseId) application.selectedCaseId = caseId;
+    return application;
+  });
 }

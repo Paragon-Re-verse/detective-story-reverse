@@ -1,0 +1,83 @@
+{{!-- Улики игрока строками или плиткой, по группам. Контекст — buildClueCollection (scripts/apps/clue-collection.js). --}}
+<div class="dsr-list clue-collection scroll" data-clue-collection>
+    {{#if isEmpty}}
+    <div class="dsr-empty">
+        <i class="fa-solid fa-magnifying-glass" inert></i>
+        <strong>{{emptyTitle}}</strong>
+        <span>{{emptyText}}</span>
+        {{#if emptyAction}}<button type="button" class="dsr-btn accent" data-action="{{emptyAction}}">{{emptyActionLabel}}</button>{{/if}}
+    </div>
+    {{/if}}
+    {{#if isNoMatch}}<div class="dsr-note">{{localize "DETECTIVE_STORY.ClueCollection.NoMatch"}}</div>{{/if}}
+    {{#each groups}}
+    {{#if showHeader}}
+    <button type="button" class="dsr-group-head{{#if noCase}} no-case{{/if}}" data-action="toggleGroup" data-group-key="{{key}}" aria-expanded="{{#if open}}true{{else}}false{{/if}}">
+        <i class="fa-solid {{#if open}}fa-chevron-down{{else}}fa-chevron-right{{/if}}" inert></i>
+        {{#if iconIsImage}}<img class="dsr-type-icon" src="{{icon}}" alt="">{{else}}<i class="group-icon {{icon}}" {{#if color}}style="color: {{color}}"{{/if}} inert></i>{{/if}}
+        <span class="ellipsis{{#if closed}} muted{{/if}}">{{title}}</span>
+        <span class="group-count">{{count}}</span>
+    </button>
+    {{/if}}
+    {{#if open}}
+    {{#if ../isGrid}}
+    <div class="dsr-cards">
+        {{#each rows}}
+        <div class="dsr-card clue-row{{#if checked}} checked{{/if}}" data-origin-id="{{originId}}" draggable="true">
+            <div class="card-image">
+                <button type="button" class="card-open" data-action="openClue" aria-label="{{localize 'DETECTIVE_STORY.ClueList.Open'}}: {{name}}">
+                    {{#if img}}<img class="cover" src="{{img}}" alt="" loading="lazy" draggable="false">{{else}}<img class="dsr-type-icon" src="{{typeIcon}}" alt="" draggable="false">{{/if}}
+                </button>
+                <input type="checkbox" data-select {{checked checked}} aria-label="{{localize 'DETECTIVE_STORY.Common.Select'}}: {{name}}">
+                {{#if isNew}}<span class="dsr-new-tag" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.NewHint'}}">{{localize "DETECTIVE_STORY.ClueList.New"}}</span>{{/if}}
+                {{#if locked}}<span class="lock" data-tooltip="{{localize 'DETECTIVE_STORY.Case.ClueLocked'}}"><i class="fa-solid fa-lock" inert></i></span>{{/if}}
+                {{#if hasNotes}}<span class="notes" data-tooltip="{{notesPreview}}"><i class="fa-solid fa-note-sticky" inert></i></span>{{/if}}
+            </div>
+            <div class="card-body">
+                <span class="card-name clamp2" data-tooltip="{{path}}">{{name}}</span>
+                <span class="card-meta">
+                    {{#if caseCode}}<span class="dsr-code{{#if caseClosed}} closed{{/if}}" data-tooltip="{{caseTitle}}">{{caseCode}}</span>{{/if}}
+                    {{#if levels}}{{#if @root.collection.asGameMaster}}<button type="button" class="dsr-levels" data-action="openLevels" data-tooltip="{{levelsTitle}}">{{levels}}</button>{{else}}<span class="dsr-levels" data-tooltip="{{levelsTitle}}">{{levels}}</span>{{/if}}{{/if}}
+                    <span class="spacer"></span>
+                    <span class="acts">
+                        {{#if @root.collection.isOwnList}}
+                        <button type="button" class="dsr-act small" data-action="placeOnBoard" {{disabled (not @root.collection.boardAvailable)}} data-tooltip="{{@root.collection.boardTitle}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.PlaceOnBoard'}}"><i class="fa-solid fa-thumbtack" inert></i></button>
+                        <button type="button" class="dsr-act small" data-action="transferClue" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.Transfer'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.Transfer'}}"><i class="fa-solid fa-share" inert></i></button>
+                        {{else}}
+                        {{#if @root.collection.asGameMaster}}<button type="button" class="dsr-act small" data-action="editClue" data-tooltip="{{localize 'DETECTIVE_STORY.Common.Edit'}}" aria-label="{{localize 'DETECTIVE_STORY.Common.Edit'}}"><i class="fa-solid fa-pen" inert></i></button>{{/if}}
+                        {{/if}}
+                        <button type="button" class="dsr-act small" data-action="clueMenu" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.More'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.More'}}"><i class="fa-solid fa-ellipsis" inert></i></button>
+                    </span>
+                </span>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <div class="dsr-rows">
+        {{#each rows}}
+        <div class="dsr-row clue-row{{#if checked}} checked{{/if}}{{#if isNew}} is-new{{/if}}" data-origin-id="{{originId}}" draggable="true">
+            <input type="checkbox" data-select {{checked checked}} aria-label="{{localize 'DETECTIVE_STORY.Common.Select'}}: {{name}}">
+            <span class="dsr-thumb">
+                {{#if img}}<img src="{{img}}" alt="" loading="lazy" draggable="false">{{else}}<img class="dsr-type-icon" src="{{typeIcon}}" alt="" draggable="false">{{/if}}
+                {{#if isNew}}<span class="dsr-new-dot" data-tooltip="{{localize 'DETECTIVE_STORY.ClueCollection.NewHint'}}"></span>{{/if}}
+            </span>
+            <span class="name-cell" data-action="openClue">
+                <span class="name">{{name}}</span>
+                <span class="line2" data-tooltip="{{path}}">{{line2}}</span>
+            </span>
+            <span class="cell-center">{{#if hasNotes}}<i class="fa-solid fa-note-sticky" data-tooltip="{{notesPreview}}"></i>{{else}}<img class="dsr-type-icon" src="{{typeIcon}}" alt="" data-tooltip="{{typeName}}" draggable="false">{{/if}}</span>
+            <span class="cell-center">{{#if caseCode}}<span class="dsr-code{{#if caseClosed}} closed{{/if}}" data-tooltip="{{caseTitle}}">{{caseCode}}</span>{{/if}}</span>
+            <span class="cell-center">{{#if levels}}{{#if @root.collection.asGameMaster}}<button type="button" class="dsr-levels" data-action="openLevels" data-tooltip="{{levelsTitle}}">{{levels}}</button>{{else}}<span class="dsr-levels" data-tooltip="{{levelsTitle}}">{{levels}}</span>{{/if}}{{/if}}</span>
+            <span class="cell-center">{{#if locked}}<i class="fa-solid fa-lock" data-tooltip="{{localize 'DETECTIVE_STORY.Case.ClueLocked'}}"></i>{{/if}}</span>
+            <span class="acts">
+                {{#if @root.collection.asGameMaster}}<button type="button" class="dsr-act" data-action="editClue" data-tooltip="{{localize 'DETECTIVE_STORY.Common.Edit'}}" aria-label="{{localize 'DETECTIVE_STORY.Common.Edit'}}"><i class="fa-solid fa-pen" inert></i></button>{{/if}}
+                {{#if @root.collection.isOwnList}}<button type="button" class="dsr-act" data-action="placeOnBoard" {{disabled (not @root.collection.boardAvailable)}} data-tooltip="{{@root.collection.boardTitle}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.PlaceOnBoard'}}"><i class="fa-solid fa-thumbtack" inert></i></button>{{/if}}
+                <button type="button" class="dsr-act" data-action="clueMenu" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.More'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.More'}}"><i class="fa-solid fa-ellipsis" inert></i></button>
+            </span>
+        </div>
+        {{/each}}
+    </div>
+    {{/if}}
+    {{/if}}
+    {{/each}}
+</div>

@@ -1,0 +1,22 @@
+<div class="dsr-main clue-types-body">
+    <div class="dsr-toolbar">
+        <span class="hint-text">{{localize "DETECTIVE_STORY.ClueTypes.Hint"}}</span>
+    </div>
+    <div class="dsr-list scroll">
+        {{#each clueTypes}}
+        <div class="dsr-row type-row" data-type-id="{{id}}">
+            <span class="dsr-thumb"><img class="dsr-type-icon" src="{{icon}}" alt="" draggable="false"></span>
+            <span class="name-cell"><span class="name">{{name}}</span>{{#if builtIn}}<span class="line2">{{localize "DETECTIVE_STORY.ClueTypes.BuiltIn"}}</span>{{/if}}</span>
+            <span class="acts">
+                {{#unless builtIn}}
+                <button type="button" class="dsr-act" data-action="editType" data-tooltip="{{localize 'DETECTIVE_STORY.Common.Edit'}}" aria-label="{{localize 'DETECTIVE_STORY.Common.Edit'}}"><i class="fa-solid fa-pen" inert></i></button>
+                <button type="button" class="dsr-act danger" data-action="deleteType" data-tooltip="{{localize 'DETECTIVE_STORY.Common.Delete'}}" aria-label="{{localize 'DETECTIVE_STORY.Common.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>
+                {{/unless}}
+            </span>
+        </div>
+        {{/each}}
+    </div>
+    <div class="dsr-drawer-foot">
+        <button type="button" class="dsr-btn accent tall block" data-action="newType"><i class="fa-solid fa-plus" inert></i>{{localize "DETECTIVE_STORY.ClueTypes.NewTitle"}}</button>
+    </div>
+</div>
