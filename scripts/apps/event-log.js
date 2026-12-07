@@ -79,7 +79,10 @@ export class EventLogApplication extends DetectiveApplication {
     const details = entry.details ?? {};
     const clueList = (details.clues ?? []).map((clueName) => format("Common.Quoted", { text: clueName })).join(", ");
     let caseLabel = details.case ?? "";
-    if (details.caseNumber !== undefined) {
+    if (details.caseCode) {
+      caseLabel = `${format("Case.CodeLabel", { code: details.caseCode })} ${format("Common.Quoted", { text: details.caseTitle ?? "" })}`;
+    } else if (details.caseNumber !== undefined) {
+      // Записи журнала до 1.3.0: у дел были номера.
       caseLabel = `${format("Case.NumberLabel", { number: details.caseNumber })} ${format("Common.Quoted", { text: details.caseTitle ?? "" })}`;
     }
     let textKey = `EventLog.Text.${entry.type}`;

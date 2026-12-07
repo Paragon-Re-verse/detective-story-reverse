@@ -464,7 +464,8 @@
             "Subtabs": {
                 "overview": "Overview",
                 "clues": "Clues"
-            }
+            },
+            "CodeLabel": "Case {code}"
         },
         "CaseJournal": {
             "Title": "Case journal",
@@ -719,11 +720,11 @@
             "Empty": "No theories yet.",
             "Pending": "awaiting decision",
             "Verdict": {
-                "correct": "correct",
-                "wrong": "wrong"
+                "correct": "accepted",
+                "wrong": "rejected"
             },
-            "MarkCorrect": "Correct",
-            "MarkWrong": "Wrong",
+            "MarkCorrect": "Accept",
+            "MarkWrong": "Reject",
             "ClearVerdict": "Clear decision",
             "Suspects": "Suspects",
             "NoSuspects": "No suspects.",

@@ -460,7 +460,8 @@
             "Subtabs": {
                 "overview": "Обзор",
                 "clues": "Улики"
-            }
+            },
+            "CodeLabel": "Дело {code}"
         },
         "CaseJournal": {
             "Title": "Журнал дела",
@@ -719,11 +720,11 @@
             "Empty": "Версий пока нет.",
             "Pending": "ждёт решения",
             "Verdict": {
-                "correct": "верно",
-                "wrong": "неверно"
+                "correct": "принята",
+                "wrong": "отклонена"
             },
-            "MarkCorrect": "Верно",
-            "MarkWrong": "Неверно",
+            "MarkCorrect": "Принять",
+            "MarkWrong": "Отклонить",
             "ClearVerdict": "Снять решение",
             "Suspects": "Подозреваемые",
             "NoSuspects": "Подозреваемых нет.",

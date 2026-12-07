@@ -21,6 +21,7 @@ import { onCaseSolutionRevealed } from "./apps/case-theories.js";
 import { openGameMasterWindow, registerTemplateDropOnPlayersList } from "./apps/gm-window.js";
 import { registerBoardInit, registerBoardHooks, preloadBoardFonts } from "./board/board-main.js";
 import { syncStampFiles } from "./board/stamps.js";
+import { migrateCaseCodes } from "./data/cases.js";
 
 /**
  * Detective Story Reverse — точка входа: регистрация настроек, хуков и окон.
@@ -68,6 +69,7 @@ Hooks.once("ready", async () => {
 
   if (isResponsibleGameMaster()) {
     await ensureAllModuleFolders();
+    await migrateCaseCodes();
     if (getSetting(SETTING_KEYS.schemaVersion) !== SCHEMA_VERSION) await setSetting(SETTING_KEYS.schemaVersion, SCHEMA_VERSION);
     ui.journal?.render();
     // Список штампов перечитывается при каждом входе ГМ: в папку могли добавить свои картинки.
