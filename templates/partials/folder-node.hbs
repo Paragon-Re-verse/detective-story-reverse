@@ -4,6 +4,7 @@
         {{#if iconIsImage}}<img class="folder-icon" src="{{icon}}" alt="" draggable="false">{{else}}<i class="{{icon}} folder-icon" inert></i>{{/if}}
         <span class="folder-name" data-tooltip="{{name}}">{{name}}</span>
         <span class="folder-count">{{itemCount}}</span>
+        {{#if canEdit}}<button type="button" class="folder-menu-button" data-folder-action="menu" aria-label="{{localize 'DETECTIVE_STORY.ClueFolders.Actions'}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueFolders.Actions'}}"><i class="fa-solid fa-ellipsis" inert></i></button>{{else if canTransfer}}<button type="button" class="folder-menu-button" data-folder-action="menu" aria-label="{{localize 'DETECTIVE_STORY.ClueFolders.Actions'}}" data-tooltip="{{localize 'DETECTIVE_STORY.ClueFolders.Actions'}}"><i class="fa-solid fa-ellipsis" inert></i></button>{{/if}}
     </div>
     {{#if children.length}}
     <ul class="folder-children" {{#if collapsed}}hidden{{/if}}>

@@ -20,6 +20,8 @@ export function attachContextMenu(container, selector, buildItems) {
     if (!menuItems.length) return;
     event.preventDefault();
     event.stopPropagation();
-    showBoardContextMenu(event.clientX, event.clientY, menuItems);
+    let extraClass = "";
+    if (container.closest(".dsr-ui")) extraClass = "dsr-ui";
+    showBoardContextMenu(event.clientX, event.clientY, menuItems, undefined, extraClass);
   });
 }

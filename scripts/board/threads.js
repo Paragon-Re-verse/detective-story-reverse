@@ -652,10 +652,12 @@ export function resetConnectionState() {
  * @param {{icon: string, label: string, callback: Function, disabled?: boolean, reason?: string, danger?: boolean, separator?: boolean}[]} menuItems
  * @param {Function} [onDismiss]
  */
-export function showBoardContextMenu(screenX, screenY, menuItems, onDismiss) {
+export function showBoardContextMenu(screenX, screenY, menuItems, onDismiss, extraClass = "") {
   document.querySelectorAll(".detective-story-board-menu").forEach((menuElement) => menuElement.remove());
   const menuElement = document.createElement("nav");
   menuElement.className = "detective-story-board-menu";
+  // Меню из окон 1.3 — в их палитре (dsr-ui).
+  if (extraClass) menuElement.classList.add(extraClass);
   menuElement.style.left = `${screenX}px`;
   menuElement.style.top = `${screenY}px`;
   const listElement = document.createElement("ol");

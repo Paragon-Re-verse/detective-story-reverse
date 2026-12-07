@@ -31,7 +31,8 @@
   "styles": [
     "styles/fonts.css",
     "styles/detective-story.css",
-    "styles/board.css"
+    "styles/board.css",
+    "styles/windows.css"
   ],
   "languages": [
     { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },

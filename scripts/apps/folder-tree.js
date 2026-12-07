@@ -17,6 +17,7 @@ import {
 } from "../data/clue-folders.js";
 import { MAX_FOLDER_DEPTH, buildFolderNodes, flattenFolderNodes, resolveFolderId } from "../data/folder-tree.js";
 import { attachContextMenu } from "./context-menu.js";
+import { showBoardContextMenu } from "../board/threads.js";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -170,6 +171,12 @@ export function attachFolderTree(container, { getScope, onSelect, onDrop, onTran
       onSelect(folderId);
       return;
     }
+    if (actionElement.dataset.folderAction === "menu") {
+      const bounds = actionElement.getBoundingClientRect();
+      const menuItems = buildFolderMenu(actionElement.closest(".folder-node"));
+      if (menuItems.length) showBoardContextMenu(bounds.left, bounds.bottom + 2, menuItems, undefined, "dsr-ui");
+      return;
+    }
     if (actionElement.dataset.folderAction === "collapseTree") {
       const treeElement = actionElement.closest(".dsr-folder-tree");
       const hidden = !treeElement.classList.contains("collapsed");
@@ -192,8 +199,8 @@ export function attachFolderTree(container, { getScope, onSelect, onDrop, onTran
     await runFolderAction(scope, actionElement.dataset.folderAction, folderId, onTransfer);
   });
 
-  // Действия с папкой — по правому клику (п. Б6): подпапка, правка, передача, удаление.
-  attachContextMenu(container, ".dsr-folder-tree .folder-node[data-can-edit], .dsr-folder-tree .folder-node[data-can-transfer]", (nodeElement) => {
+  // Действия с папкой — по правому клику и кнопкой «…» (п. Б6): подпапка, правка, передача, удаление.
+  const buildFolderMenu = (nodeElement) => {
     const scope = getScope();
     const folderId = nodeElement.dataset.folderId;
     if (!scope) return [];
@@ -207,7 +214,8 @@ export function attachFolderTree(container, { getScope, onSelect, onDrop, onTran
       menuItems.push({ icon: "fa-solid fa-trash", label: localize("Common.Delete"), callback: run("delete"), danger: true });
     }
     return menuItems;
-  });
+  };
+  attachContextMenu(container, ".dsr-folder-tree .folder-node[data-can-edit], .dsr-folder-tree .folder-node[data-can-transfer]", buildFolderMenu);
 
   // Ширина дерева меняется перетаскиванием края (CSS resize) и запоминается.
   const treeElement = container.querySelector(".dsr-folder-tree");

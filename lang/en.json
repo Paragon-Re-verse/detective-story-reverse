@@ -703,7 +703,8 @@
             "CaseOnlyFromList": "Only folders from the clue list can be moved into a case.",
             "HideTree": "Hide folders",
             "ShowTree": "Show folders",
-            "RightClickHint": "Right-click a folder for subfolder, edit, delete. Drag the panel edge to resize."
+            "RightClickHint": "Right-click a folder for subfolder, edit, delete. Drag the panel edge to resize.",
+            "Actions": "Folder actions"
         },
         "Theories": {
             "Title": "Theories",
