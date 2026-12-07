@@ -198,3 +198,44 @@ export function makeInitials(name) {
   const words = String(name ?? "").trim().split(/\s+/).filter(Boolean);
   return words.slice(0, 2).map((word) => word[0]).join("").toLocaleUpperCase(game.i18n.lang) || "?";
 }
+
+/** Приглушённые цвета для кружков подозреваемых без портрета: цвет стабилен для имени. */
+const NAME_COLORS = ["#6b5232", "#5a3a4a", "#4a5a3a", "#3a3a48", "#3e5562", "#6a4a3a", "#4d4566", "#5c5a32"];
+
+/** @param {string} name */
+export function colorFromName(name) {
+  let hash = 0;
+  for (const character of String(name ?? "")) hash = (hash * 31 + character.codePointAt(0)) >>> 0;
+  return NAME_COLORS[hash % NAME_COLORS.length];
+}
+
+/** Портрет подозреваемого, если он задан, иначе "" — тогда рисуются инициалы. @param {string} portrait */
+export function realPortrait(portrait) {
+  if (!portrait || portrait === CONST.DEFAULT_TOKEN || portrait.startsWith("icons/svg/mystery-man")) return "";
+  return portrait;
+}
+
+/** Кружок пользователя: персонаж (или имя пользователя), инициалы, цвет пользователя, портрет. @param {User} user */
+export function buildUserAvatar(user) {
+  const name = user.character?.name || user.name;
+  let portrait = user.character?.img ?? "";
+  if (!portrait && user.avatar !== CONST.DEFAULT_TOKEN) portrait = user.avatar ?? "";
+  return {
+    id: user.id,
+    name,
+    userName: user.name,
+    initials: makeInitials(name),
+    color: user.color?.css ?? String(user.color ?? "#666666"),
+    portrait: realPortrait(portrait)
+  };
+}
+
+/** «5 дней назад», «сегодня» — на языке клиента. @param {number} timestamp */
+export function formatRelativeTime(timestamp) {
+  if (!timestamp) return "";
+  const days = Math.round((Date.now() - timestamp) / 86400000);
+  const formatter = new Intl.RelativeTimeFormat(game.i18n.lang, { numeric: "auto" });
+  if (days < 30) return formatter.format(-days, "day");
+  if (days < 365) return formatter.format(-Math.round(days / 30), "month");
+  return formatter.format(-Math.round(days / 365), "year");
+}

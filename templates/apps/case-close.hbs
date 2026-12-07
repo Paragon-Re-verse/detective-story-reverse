@@ -1,0 +1,16 @@
+{{!-- Закрытие дела: что будет, подозреваемые в архив, показать ли разгадку. --}}
+<div class="cj-close">
+    <p>{{{closeText}}}</p>
+    {{#if shelvingCount}}
+    <label class="cj-close-option">
+        <input type="checkbox" name="shelveSuspects" checked>
+        <span>
+            {{localize "DETECTIVE_STORY.CaseJournal.ShelveSuspects" count=shelvingCount names=shelvingNames}}
+            <span class="cj-hint">{{localize "DETECTIVE_STORY.Suspect.ShelvedNote"}}</span>
+        </span>
+    </label>
+    {{/if}}
+    {{#if canReveal}}
+    <div class="cj-close-solution"><i class="fa-solid fa-key" inert></i><span>{{localize "DETECTIVE_STORY.CaseJournal.RevealQuestion"}}</span></div>
+    {{/if}}
+</div>

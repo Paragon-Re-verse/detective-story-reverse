@@ -1,0 +1,6 @@
+{{!-- Шапка журнала дел: режимы «Дела», «Подозреваемые», «Архив». --}}
+<div class="dsr-seg" role="group">
+    {{#each modes}}
+    <button type="button" class="{{#if on}}on{{/if}}" data-action="setMode" data-mode="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"><i class="{{icon}}" inert></i>{{label}}{{#if count}}<span class="dsr-count">{{count}}</span>{{/if}}</button>
+    {{/each}}
+</div>

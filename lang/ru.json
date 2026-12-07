@@ -572,15 +572,54 @@
                 "overview": "Обзор",
                 "clues": "Улики"
             },
-            "CodeLabel": "Дело {code}"
+            "CodeLabel": "Дело {code}",
+            "CloseTitleFor": "Закрыть дело {code}?"
         },
         "CaseJournal": {
-            "Title": "Журнал дела",
+            "Title": "Журнал дел",
             "Tabs": {
                 "cases": "Дела",
                 "suspects": "Подозреваемые",
                 "archive": "Архив"
-            }
+            },
+            "OpenCases": "Активные дела",
+            "ClosedCases": "Закрытые дела",
+            "OpenedSub": "открыто {when} · участников: {count}",
+            "ClosedSub": "закрыто {when} · участников: {count}",
+            "ReadOnly": "только просмотр",
+            "MyTheories": "Мои версии",
+            "CluesInCase": "Улик в деле",
+            "MyCluesInCase": "Ваших улик в деле",
+            "TimelineEvents": "События таймлайна",
+            "FoundByGroup": "Найдено группой",
+            "FoundOf": "{found} из {total}",
+            "EditDetails": "Изменить название и описание",
+            "ChangeCode": "Сменить код",
+            "Code": "Код дела",
+            "OtherCode": "Другой код",
+            "CodeHint": "Создаётся автоматически. Можно ввести свой: 4 латинские буквы или цифры, без повторов.",
+            "CodeStatus": {
+                "ok": "Код свободен",
+                "format": "Нужно 4 латинские буквы или цифры",
+                "taken": "Код уже занят"
+            },
+            "CreateButton": "Создать дело",
+            "DescriptionPlaceholder": "Что случилось — это увидят участники дела",
+            "MembersAll": "Участники не выбраны — дело увидят все игроки.",
+            "MembersSome": "Дело увидят {count} из {total} игроков и ГМ.",
+            "CloseText": "{title} уйдёт в архив. Улики дела останутся у игроков, но править и удалять их будет нельзя, пока дело не переоткроют.",
+            "ShelveSuspects": "Отправить подозреваемых дела в архив ({count}): {names}",
+            "RevealQuestion": "Разгадка записана. Показать её игрокам сейчас? Это можно сделать и позже, из архива.",
+            "SuspectSearch": "Имя или тег",
+            "SuspectFilter": "Какие досье показать",
+            "PendingTheories": "Версии ждут решения",
+            "NoDescription": "Описания пока нет.",
+            "NotRevealed": "не показана",
+            "Guilty": "Виновен:",
+            "ThisIsYou": "это вы",
+            "Summary": "Сводка",
+            "ClueSearch": "Поиск по уликам дела",
+            "PinnedCount": "Прикреплено к делу: {count}"
         },
         "Suspect": {
             "Unnamed": "Неизвестный",
@@ -602,7 +641,7 @@
             "Filter": {
                 "active": "Активные",
                 "all": "Все",
-                "inCase": "В деле: {label} «{title}»",
+                "inCase": "В деле: {code} «{title}»",
                 "shelved": "В архиве"
             },
             "SearchShelved": "Искать в архиве",

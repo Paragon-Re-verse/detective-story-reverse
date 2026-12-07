@@ -1,0 +1,35 @@
+{{!-- Новое дело: код создаётся сам, можно ввести свой. Участников выбирает ГМ. --}}
+<div class="cj-new">
+    <label class="stack">
+        <span class="cj-label">{{localize "DETECTIVE_STORY.Case.Title"}}</span>
+        <input type="text" name="title" class="dsr-field" autofocus>
+    </label>
+    <div class="stack">
+        <span class="cj-label">{{localize "DETECTIVE_STORY.CaseJournal.Code"}}</span>
+        <div class="cj-code-row">
+            <input type="text" name="code" class="dsr-field code" value="{{code}}" maxlength="4" autocomplete="off" spellcheck="false" aria-label="{{localize 'DETECTIVE_STORY.CaseJournal.Code'}}">
+            <button type="button" class="dsr-btn" data-generate-code><i class="fa-solid fa-rotate" inert></i>{{localize "DETECTIVE_STORY.CaseJournal.OtherCode"}}</button>
+            <span class="cj-code-status"></span>
+        </div>
+        <p class="cj-hint">{{localize "DETECTIVE_STORY.CaseJournal.CodeHint"}}</p>
+    </div>
+    <label class="stack">
+        <span class="cj-label">{{localize "DETECTIVE_STORY.Case.Description"}}</span>
+        <textarea name="description" class="dsr-field" rows="3" placeholder="{{localize 'DETECTIVE_STORY.CaseJournal.DescriptionPlaceholder'}}"></textarea>
+    </label>
+    {{#if showMembers}}
+    <div class="stack">
+        <span class="cj-label">{{localize "DETECTIVE_STORY.Case.Members"}}</span>
+        <div class="cj-member-grid">
+            {{#each players}}
+            <label class="cj-member-pick">
+                <input type="checkbox" name="member" value="{{id}}">
+                <span class="dsr-avatar small" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>
+                <span class="ellipsis">{{name}}</span>
+            </label>
+            {{/each}}
+        </div>
+        <p class="cj-hint cj-member-note"></p>
+    </div>
+    {{/if}}
+</div>

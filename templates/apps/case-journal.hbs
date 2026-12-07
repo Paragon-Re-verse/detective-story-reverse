@@ -1,0 +1,245 @@
+{{!-- Журнал дел. Контекст — CaseJournalApplication: режим «Подозреваемые» или список дел (активных / закрытых) и карточка дела. --}}
+<div class="dsr-body case-journal-body">
+{{#if isSuspects}}
+    <main class="dsr-main cj-suspects">
+        <div class="dsr-toolbar">
+            <label class="dsr-search"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="suspectSearch" value="{{suspectSearch}}" placeholder="{{localize 'DETECTIVE_STORY.CaseJournal.SuspectSearch'}}" aria-label="{{localize 'DETECTIVE_STORY.CaseJournal.SuspectSearch'}}"></label>
+            <select class="dsr-select" data-field="suspectFilter" aria-label="{{localize 'DETECTIVE_STORY.CaseJournal.SuspectFilter'}}">{{#each suspectFilterOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <span class="spacer"></span>
+            {{#if canEditSuspects}}<button type="button" class="dsr-btn accent" data-action="createSuspect"><i class="fa-solid fa-user-plus" inert></i>{{localize "DETECTIVE_STORY.Suspect.Create"}}</button>{{/if}}
+        </div>
+        <div class="cj-suspect-grid scroll">
+            {{#each suspectCards}}
+            <button type="button" class="cj-suspect-card{{#if shelved}} shelved{{/if}}" data-suspect-id="{{id}}" data-search="{{searchIndex}}" data-action="openSuspect">
+                <span class="cj-suspect-face" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" loading="lazy" draggable="false">{{else}}{{initials}}{{/if}}</span>
+                <span class="cj-suspect-name">{{name}}</span>
+                {{#if tags.length}}<span class="cj-tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</span>{{/if}}
+                <span class="cj-suspect-cases">
+                    {{#if shelved}}<span class="dsr-chip"><i class="fa-solid fa-box-archive" inert></i>{{localize "DETECTIVE_STORY.Suspect.ShelvedBadge"}}</span>{{/if}}
+                    {{#each caseCodes}}<span class="dsr-code{{#if closed}} closed{{/if}}" data-tooltip="{{title}}">{{code}}</span>{{/each}}
+                </span>
+            </button>
+            {{else}}
+            <div class="dsr-empty"><i class="fa-solid fa-user-secret" inert></i><span>{{localize "DETECTIVE_STORY.Suspect.None"}}</span></div>
+            {{/each}}
+        </div>
+    </main>
+{{else}}
+    <aside class="cj-sidebar">
+        <h3 class="cj-heading">{{sidebar.heading}}</h3>
+        <div class="cj-cases scroll">
+            {{#each sidebar.cases}}
+            <button type="button" class="cj-case-card{{#if selected}} on{{/if}}" data-action="selectCase" data-case-id="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">
+                <span class="cj-card-top">
+                    <span class="dsr-code">{{code}}</span>
+                    <span class="spacer"></span>
+                    {{#if pendingTheories}}<span class="dsr-count urgent" data-tooltip="{{localize 'DETECTIVE_STORY.CaseJournal.PendingTheories'}}">{{pendingTheories}}</span>{{/if}}
+                    {{#if closed}}<i class="fa-solid fa-lock muted" inert></i>{{/if}}
+                </span>
+                <span class="cj-card-title clamp2">{{title}}</span>
+                <span class="cj-card-meta">
+                    <span{{#if memberNames}} data-tooltip="{{memberNames}}"{{/if}}><i class="fa-solid fa-users" inert></i>{{memberCount}}</span>
+                    <span><i class="fa-solid fa-magnifying-glass" inert></i>{{clueCount}}</span>
+                    <span class="spacer"></span>
+                    <span>{{when}}</span>
+                </span>
+            </button>
+            {{else}}
+            <p class="cj-sidebar-empty">{{sidebar.emptyText}}</p>
+            {{/each}}
+            {{#if sidebar.showDossiers}}
+            <button type="button" class="cj-dossiers{{#if sidebar.dossiersSelected}} on{{/if}}" data-action="selectDossiers"><i class="fa-solid fa-user-secret" inert></i><span class="ellipsis">{{localize "DETECTIVE_STORY.Case.ArchivedSuspects"}}</span><span class="spacer"></span><span class="dsr-count">{{sidebar.dossierCount}}</span></button>
+            {{/if}}
+        </div>
+        {{#if sidebar.canCreate}}
+        <div class="cj-sidebar-foot"><button type="button" class="dsr-btn outline-accent block" data-action="createCase"><i class="fa-solid fa-plus" inert></i>{{localize "DETECTIVE_STORY.Case.Create"}}</button></div>
+        {{/if}}
+    </aside>
+
+    <main class="dsr-main cj-main">
+    {{#if dossierGroups}}
+        <div class="cj-scroll scroll cj-dossier-view">
+            <h3 class="cj-heading">{{localize "DETECTIVE_STORY.Case.ArchivedSuspects"}}</h3>
+            {{#each dossierGroups}}
+            <section class="cj-dossier-group">
+                <button type="button" class="cj-dossier-case" data-action="selectCase" data-case-id="{{id}}"><span class="dsr-code{{#if closed}} closed{{/if}}">{{code}}</span><span class="ellipsis">{{title}}</span></button>
+                <div class="cj-suspect-chips">
+                    {{#each suspects}}
+                    <span class="cj-suspect-chip archived" data-suspect-id="{{id}}" data-tooltip="{{localize 'DETECTIVE_STORY.Suspect.ArchivedNote'}}">
+                        <span class="dsr-avatar small" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>
+                        <span class="chip-text"><strong class="ellipsis">{{name}}</strong><span class="ellipsis">{{sub}}</span></span>
+                    </span>
+                    {{/each}}
+                </div>
+            </section>
+            {{/each}}
+        </div>
+    {{else}}
+    {{#with selectedCase}}
+        <header class="cj-head">
+            <button type="button" class="cj-code-chip" data-action="changeCode" {{disabled (not managesCase)}} data-tooltip="{{localize 'DETECTIVE_STORY.CaseJournal.ChangeCode'}}" aria-label="{{localize 'DETECTIVE_STORY.CaseJournal.Code'}}: {{code}}"><i class="fa-solid fa-briefcase" inert></i>{{code}}</button>
+            <div class="cj-title-block">
+                {{#if editingDetails}}
+                <input type="text" name="caseTitle" class="dsr-field cj-title-input" value="{{title}}" aria-label="{{localize 'DETECTIVE_STORY.Case.Title'}}">
+                {{else}}
+                <h2 class="cj-title ellipsis">{{title}}</h2>
+                {{/if}}
+                <span class="cj-subline ellipsis">{{subline}}</span>
+            </div>
+            <span class="spacer"></span>
+            {{#if isClosed}}<span class="cj-stamp">{{localize "DETECTIVE_STORY.Case.ClosedStamp"}}</span>{{/if}}
+            <span class="dsr-avatar-stack" data-tooltip="{{memberNames}}">
+                {{#each avatars}}<span class="dsr-avatar" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>{{/each}}
+                {{#if moreAvatars}}<span class="dsr-avatar more">+{{moreAvatars}}</span>{{/if}}
+            </span>
+            {{#if managesCase}}
+            {{#if isClosed}}
+            <button type="button" class="dsr-btn accent" data-action="reopenCase"><i class="fa-solid fa-lock-open" inert></i>{{localize "DETECTIVE_STORY.Case.Reopen"}}</button>
+            {{else}}
+            <button type="button" class="dsr-btn" data-action="closeCase"><i class="fa-solid fa-lock" inert></i>{{localize "DETECTIVE_STORY.Case.Close"}}</button>
+            {{/if}}
+            <button type="button" class="dsr-icon-btn" data-action="caseMenu" data-tooltip="{{localize 'DETECTIVE_STORY.ClueList.More'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueList.More'}}"><i class="fa-solid fa-ellipsis" inert></i></button>
+            {{/if}}
+        </header>
+
+        <div class="dsr-tabs cj-subtabs" role="tablist">
+            {{#each subtabs}}
+            <button type="button" role="tab" class="{{#if active}}on{{/if}}" aria-selected="{{#if active}}true{{else}}false{{/if}}" data-action="selectSubtab" data-subtab="{{id}}">{{label}}{{#if count}}<span class="dsr-count{{#if urgent}} urgent{{/if}}">{{count}}</span>{{/if}}</button>
+            {{/each}}
+            {{#if canPopout}}
+            <span class="spacer"></span>
+            <button type="button" class="dsr-icon-btn ghost" data-action="popoutTimeline" data-tooltip="{{localize 'DETECTIVE_STORY.Case.Popout'}}" aria-label="{{localize 'DETECTIVE_STORY.Case.Popout'}}"><i class="fa-solid fa-up-right-from-square" inert></i></button>
+            {{/if}}
+        </div>
+
+        {{#if isOverview}}
+        <div class="cj-scroll scroll cj-overview">
+            <section class="cj-col">
+                <h3 class="cj-heading">
+                    {{localize "DETECTIVE_STORY.Case.Description"}}
+                    {{#if canEdit}}{{#unless editingDetails}}<button type="button" class="dsr-act small" data-action="editDetails" data-tooltip="{{localize 'DETECTIVE_STORY.Common.Edit'}}" aria-label="{{localize 'DETECTIVE_STORY.Common.Edit'}}"><i class="fa-solid fa-pen" inert></i></button>{{/unless}}{{/if}}
+                </h3>
+                {{#if editingDetails}}
+                <prose-mirror name="caseDescription" value="{{description}}"></prose-mirror>
+                <div class="cj-edit-buttons">
+                    <button type="button" class="dsr-btn" data-action="cancelDetails">{{localize "DETECTIVE_STORY.Common.Cancel"}}</button>
+                    <button type="button" class="dsr-btn accent" data-action="saveDetails"><i class="fa-solid fa-check" inert></i>{{localize "DETECTIVE_STORY.Common.Save"}}</button>
+                </div>
+                {{else}}
+                <div class="cj-description">{{#if description}}{{{enrichedDescription}}}{{else}}<p class="muted">{{localize "DETECTIVE_STORY.CaseJournal.NoDescription"}}</p>{{/if}}</div>
+                {{/if}}
+                {{#if solution}}
+                <section class="cj-solution">
+                    <h4><i class="fa-solid fa-key" inert></i>{{localize "DETECTIVE_STORY.Theories.Solution"}}{{#unless solution.revealed}}<span class="dsr-chip warn">{{localize "DETECTIVE_STORY.CaseJournal.NotRevealed"}}</span>{{/unless}}</h4>
+                    {{#if solution.text}}<p>{{solution.text}}</p>{{/if}}
+                    {{#if solution.suspects.length}}
+                    <div class="cj-solution-line"><span class="muted">{{localize "DETECTIVE_STORY.CaseJournal.Guilty"}}</span>
+                        {{#each solution.suspects}}<span class="cj-mini-chip"><span class="dsr-avatar small" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>{{name}}</span>{{/each}}
+                    </div>
+                    {{/if}}
+                    {{#if solution.motive}}<div class="cj-solution-line"><span class="muted">{{localize "DETECTIVE_STORY.Theories.Motive"}}:</span> {{solution.motive}}</div>{{/if}}
+                    {{#if solution.method}}<div class="cj-solution-line"><span class="muted">{{localize "DETECTIVE_STORY.Theories.Method"}}:</span> {{solution.method}}</div>{{/if}}
+                </section>
+                {{/if}}
+            </section>
+
+            <section class="cj-col cj-side">
+                <h3 class="cj-heading">{{localize "DETECTIVE_STORY.Case.Members"}}<span class="muted">· {{members.length}}</span><span class="spacer"></span>
+                    {{#if canEditMembers}}<button type="button" class="dsr-btn small" data-action="editMembers"><i class="fa-solid fa-pen" inert></i>{{localize "DETECTIVE_STORY.Common.Edit"}}</button>{{/if}}
+                </h3>
+                <ul class="cj-members">
+                    {{#each members}}
+                    <li>
+                        <span class="dsr-avatar small" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>
+                        <strong class="ellipsis">{{name}}</strong><span class="muted ellipsis">{{userName}}</span>
+                        <span class="spacer"></span>
+                        {{#if isMe}}<span class="muted small">{{localize "DETECTIVE_STORY.CaseJournal.ThisIsYou"}}</span>{{/if}}
+                        {{#if isProfiler}}<i class="fa-solid fa-user-secret accent-icon" data-tooltip="{{localize 'DETECTIVE_STORY.Roles.Profiler'}}" aria-label="{{localize 'DETECTIVE_STORY.Roles.Profiler'}}"></i>{{/if}}
+                    </li>
+                    {{else}}
+                    <li class="muted">{{localize "DETECTIVE_STORY.Case.NoMembers"}}</li>
+                    {{/each}}
+                </ul>
+
+                <h3 class="cj-heading">{{localize "DETECTIVE_STORY.Case.Suspects"}}<span class="spacer"></span>
+                    {{#if canEdit}}<button type="button" class="dsr-btn small" data-action="linkSuspects"><i class="fa-solid fa-link" inert></i>{{localize "DETECTIVE_STORY.Case.Link"}}</button>{{/if}}
+                </h3>
+                <div class="cj-suspect-chips">
+                    {{#each suspects}}
+                    <span class="cj-suspect-chip{{#if archived}} archived{{/if}}" data-suspect-id="{{id}}">
+                        <button type="button" class="chip-open" data-action="openSuspect" {{disabled archived}}>
+                            <span class="dsr-avatar small" style="background: {{color}}">{{#if portrait}}<img src="{{portrait}}" alt="" draggable="false">{{else}}{{initials}}{{/if}}</span>
+                            <span class="chip-text"><strong class="ellipsis">{{name}}</strong>{{#if sub}}<span class="ellipsis">{{sub}}</span>{{/if}}</span>
+                        </button>
+                        {{#if shelved}}<i class="fa-solid fa-box-archive muted" data-tooltip="{{localize 'DETECTIVE_STORY.Suspect.ShelvedNote'}}"></i>{{/if}}
+                        {{#if ../canEdit}}<button type="button" class="dsr-act small" data-action="unlinkSuspect" data-tooltip="{{localize 'DETECTIVE_STORY.Case.Unlink'}}" aria-label="{{localize 'DETECTIVE_STORY.Case.Unlink'}}: {{name}}"><i class="fa-solid fa-xmark" inert></i></button>{{/if}}
+                    </span>
+                    {{else}}
+                    <p class="muted">{{localize "DETECTIVE_STORY.Case.NoSuspects"}}</p>
+                    {{/each}}
+                </div>
+
+                <h3 class="cj-heading">{{localize "DETECTIVE_STORY.CaseJournal.Summary"}}</h3>
+                <div class="cj-summary">
+                    {{#if progress}}
+                    <button type="button" class="cj-summary-row" data-action="selectSubtab" data-subtab="progress">
+                        <i class="fa-solid fa-chart-simple" inert></i><span>{{localize "DETECTIVE_STORY.CaseJournal.FoundByGroup"}}</span><span class="spacer"></span><strong>{{progress.value}}</strong><i class="fa-solid fa-chevron-right muted" inert></i>
+                        {{#if progress.hasBar}}<span class="cj-progress"><span style="width: {{progress.percent}}%"></span></span>{{/if}}
+                    </button>
+                    {{/if}}
+                    {{#each summary}}
+                    <button type="button" class="cj-summary-row" data-action="selectSubtab" data-subtab="{{subtab}}"><i class="{{icon}}" inert></i><span>{{label}}</span><span class="spacer"></span><strong>{{count}}</strong><i class="fa-solid fa-chevron-right muted" inert></i></button>
+                    {{/each}}
+                </div>
+            </section>
+        </div>
+        {{/if}}
+
+        {{#if isClues}}
+        <div class="dsr-split cj-clues">
+            {{> dsr-folder-tree folderTree}}
+            <div class="cj-clue-area">
+                <div class="dsr-toolbar">
+                    <label class="dsr-search"><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-field="clueSearch" value="{{clueSearch}}" placeholder="{{localize 'DETECTIVE_STORY.CaseJournal.ClueSearch'}}" aria-label="{{localize 'DETECTIVE_STORY.CaseJournal.ClueSearch'}}"></label>
+                    <span class="spacer"></span>
+                    <span class="hint-text">{{localize "DETECTIVE_STORY.CaseJournal.PinnedCount" count=pinnedCount}}</span>
+                </div>
+                <div class="cj-clue-grid scroll">
+                    {{#each cards}}
+                    <div class="dsr-card cj-clue{{#unless ownedByMe}} not-owned{{/unless}}" data-origin-id="{{originId}}" data-folder-id="{{folderId}}" data-search="{{searchIndex}}" {{#if ../canDrop}}draggable="true"{{/if}}>
+                        <div class="card-image">
+                            <button type="button" class="card-open" data-action="openPinnedClue" {{disabled (not ownedByMe)}} aria-label="{{localize 'DETECTIVE_STORY.ClueList.Open'}}: {{name}}">
+                                {{#if img}}<img class="cover" src="{{img}}" alt="" loading="lazy" draggable="false">{{else}}<img class="dsr-type-icon" src="{{typeIcon}}" alt="" draggable="false">{{/if}}
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-name clamp2">{{name}}</span>
+                            <span class="card-meta ellipsis" data-tooltip="{{pinnedTitle}}">{{meta}}</span>
+                            {{#if folderPath}}<span class="card-meta cj-folder ellipsis"><i class="fa-regular fa-folder" inert></i>{{folderPath}}</span>{{/if}}
+                        </div>
+                        {{#if ../canDrop}}
+                        <span class="acts">
+                            <button type="button" class="dsr-act small" data-action="movePinnedClue" data-tooltip="{{localize 'DETECTIVE_STORY.ClueFolders.MoveTo'}}" aria-label="{{localize 'DETECTIVE_STORY.ClueFolders.MoveTo'}}"><i class="fa-solid fa-folder-tree" inert></i></button>
+                            <button type="button" class="dsr-act small danger" data-action="unpinClue" data-tooltip="{{localize 'DETECTIVE_STORY.Case.Unpin'}}" aria-label="{{localize 'DETECTIVE_STORY.Case.Unpin'}}"><i class="fa-solid fa-xmark" inert></i></button>
+                        </span>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+                    {{#if canDrop}}
+                    <div class="cj-drop-card"><i class="fa-solid fa-plus" inert></i><span>{{localize "DETECTIVE_STORY.Case.DropHint"}}</span></div>
+                    {{else}}
+                    {{#unless cards.length}}<div class="dsr-empty"><i class="fa-solid fa-magnifying-glass" inert></i><span>{{emptyText}}</span></div>{{/unless}}
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+        {{/if}}
+
+        {{#if embeddedSubtab}}<div class="case-panel-host" data-subtab="{{subtab}}"></div>{{/if}}
+    {{else}}
+        <div class="dsr-empty"><i class="fa-solid fa-briefcase" inert></i><span>{{localize "DETECTIVE_STORY.Case.SelectCase"}}</span></div>
+    {{/with}}
+    {{/if}}
+    </main>
+{{/if}}
+</div>

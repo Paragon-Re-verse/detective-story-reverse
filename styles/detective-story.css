@@ -126,8 +126,7 @@
   text-decoration: line-through;
 }
 
-.detective-story .dossier-text,
-.detective-story .case-text {
+.detective-story .dossier-text {
   padding: 0.25rem 0;
 }
 
@@ -213,17 +212,13 @@
 .detective-story .recipient-list,
 .detective-story .profiler-list,
 .detective-story .transfer-clues,
-.detective-story .pinned-clues,
-.detective-story .linked-suspects,
-.detective-story .case-list,
 .detective-story .import-summary {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.detective-story .picker-list li label,
-.detective-story .linked-suspects li {
+.detective-story .picker-list li label {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -231,8 +226,7 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.detective-story .picker-list img,
-.detective-story .linked-suspects img {
+.detective-story .picker-list img {
   width: 32px;
   height: 32px;
   object-fit: cover;
@@ -247,7 +241,6 @@
   text-align: left;
 }
 
-.detective-story .suspects-toolbar,
 .detective-story .timeline-toolbar {
   display: flex;
   align-items: center;
@@ -255,7 +248,6 @@
   margin-bottom: 6px;
 }
 
-.detective-story .suspects-toolbar button,
 .detective-story .timeline-toolbar button {
   flex: 0 0 auto;
   width: auto;
@@ -265,179 +257,9 @@
   color: var(--color-level-error);
 }
 
-/* ---------- Журнал дела ---------- */
-
-.detective-story .case-tab {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 10px;
-  height: 100%;
-  min-height: 0;
-}
-
-.detective-story .case-tab:not(.active) {
-  display: none;
-}
-
-.detective-story .case-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-right: 1px solid var(--color-border);
-  padding-right: 6px;
-  min-height: 0;
-}
-
-.detective-story .case-list {
-  overflow-y: auto;
-}
-
-.detective-story .case-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 6px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.detective-story .archive-tab .case-row {
-  flex-direction: row;
-  gap: 8px;
-  align-items: center;
-}
-
-.detective-story .case-row:hover {
-  background: var(--color-control-hover, rgba(255, 255, 255, 0.05));
-}
-
-.detective-story .case-row.selected {
-  outline: 1px solid var(--color-text-accent);
-}
-
-.detective-story .case-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  min-width: 32px;
-  padding: 1px 7px;
-  border-radius: 4px 4px 4px 0;
-  background: #d8c49a;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.35);
-  color: #2b2215;
-  font-family: "PT Mono", monospace;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.detective-story .case-badge.large {
-  padding: 2px 9px;
-  font-size: 0.7em;
-  vertical-align: middle;
-}
-
-.detective-story .case-details {
-  position: relative;
-}
-
-.detective-story .case-stamp {
-  position: absolute;
-  top: 96px;
-  right: 28px;
-  z-index: 2;
-  pointer-events: none;
-  padding: 3px 14px;
-  border: 4px double #b3261e;
-  border-radius: 6px;
-  background: rgba(179, 38, 30, 0.06);
-  color: #b3261e;
-  font-family: "PT Mono", monospace;
-  font-size: 1.35em;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transform: rotate(-11deg);
-  opacity: 0.85;
-}
-
 .detective-story .case-number {
   font-weight: bold;
   color: var(--color-text-accent, var(--color-text-primary));
-}
-
-.detective-story .case-title {
-  color: var(--color-text-secondary);
-}
-
-.detective-story .case-details {
-  overflow-y: auto;
-  min-height: 0;
-  padding-right: 4px;
-}
-
-.detective-story .case-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .case-header h2 {
-  flex: 1;
-  margin: 0;
-  border: none;
-}
-
-.detective-story .case-header input {
-  flex: 1;
-}
-
-.detective-story .case-buttons {
-  display: flex;
-  gap: 4px;
-}
-
-.detective-story .case-buttons button {
-  flex: 0 0 auto;
-  width: auto;
-}
-
-.detective-story .case-section h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.detective-story .inline-edit {
-  font-size: var(--font-size-12, 12px);
-}
-
-.detective-story .pinned-clues {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 14px 10px;
-  min-height: 60px;
-  padding: 10px 6px;
-  border-radius: 8px;
-}
-
-.detective-story .pinned-dropzone {
-  border: 2px dashed var(--color-border);
-}
-
-.detective-story .pinned-dropzone.drag-over {
-  border-color: var(--color-text-accent);
-  background: rgba(238, 155, 58, 0.06);
-}
-
-.detective-story .pinned-clue {
-  position: relative;
-  display: flex;
-  justify-content: center;
 }
 
 .detective-story .dsr-polaroid.small {
@@ -446,14 +268,6 @@
   padding: 5px 5px 0;
   cursor: pointer;
   transition: transform 0.12s ease;
-}
-
-.detective-story .pinned-clue:nth-child(even) .dsr-polaroid.small {
-  transform: rotate(1.8deg);
-}
-
-.detective-story .pinned-clue .dsr-polaroid.small:hover {
-  transform: rotate(0deg) scale(1.04);
 }
 
 .detective-story .dsr-polaroid.small figcaption {
@@ -465,31 +279,6 @@
   filter: grayscale(0.5);
 }
 
-.detective-story .unpin-button {
-  position: absolute;
-  top: 0;
-  right: 2px;
-  z-index: 1;
-  width: 22px;
-  min-width: 22px;
-  height: 22px;
-  min-height: 22px;
-  border-radius: 50%;
-  font-size: 11px;
-}
-
-.detective-story .pinned-clues .drop-hint,
-.detective-story .pinned-clues .empty-message {
-  grid-column: 1 / -1;
-}
-
-.detective-story .drop-hint {
-  color: var(--color-text-subtle);
-  font-style: italic;
-  text-align: center;
-  padding: 6px;
-}
-
 .detective-story .link-suspect {
   display: flex;
   gap: 4px;
@@ -499,40 +288,6 @@
 .detective-story .link-suspect button {
   flex: 0 0 auto;
   width: auto;
-}
-
-.detective-story .suspect-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
-}
-
-.detective-story .suspect-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 6px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.detective-story .suspect-card img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top;
-  border: none;
-  border-radius: 4px;
-}
-
-.detective-story .suspect-name {
-  font-weight: bold;
-  text-align: center;
 }
 
 /* ---------- Досье ---------- */
@@ -1182,26 +937,6 @@
   }
 }
 
-.detective-story.case-journal section.tab.active {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.detective-story.case-journal .case-tab.active {
-  overflow: hidden;
-}
-
-/* Архивные подозреваемые: досье удалено, в деле хранится снимок */
-.detective-story .linked-suspects li.archived img {
-  filter: grayscale(1) sepia(0.35);
-  opacity: 0.75;
-}
-
-.detective-story .linked-suspects li.archived a {
-  color: var(--color-text-subtle);
-}
-
 .detective-story .archived-label {
   margin-left: auto;
   padding: 0 6px;
@@ -1216,29 +951,6 @@
   margin: 4px 0;
   color: var(--color-text-subtle);
   font-style: italic;
-}
-
-.detective-story .archive-heading {
-  margin: 14px 0 6px;
-  font-size: var(--font-size-16, 16px);
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .archived-suspect-group {
-  margin-bottom: 10px;
-}
-
-.detective-story .archived-suspect-group h4.case-row {
-  flex-direction: row;
-  gap: 8px;
-  align-items: center;
-  margin: 0;
-  font-size: var(--font-size-14, 14px);
-}
-
-.detective-story .archived-suspect-group .linked-suspects {
-  padding-left: 40px;
 }
 
 /* Подсказка у курсора над зоной в режиме сосредоточения */
@@ -1279,25 +991,6 @@
   color: var(--color-text-accent);
 }
 
-/* ---------- Папки улик: дерево слева, содержимое справа ---------- */
-
-.detective-story .folder-layout {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.detective-story .folder-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .case-clues .folder-layout {
-  align-items: flex-start;
-  gap: 6px;
-}
-
 .detective-story .dsr-folder-tree {
   flex: 0 0 auto;
   width: 190px;
@@ -1311,11 +1004,6 @@
   overflow-y: auto;
   padding: 0.5rem 4px;
   border-right: 1px solid var(--color-border);
-}
-
-.detective-story .case-clues .dsr-folder-tree {
-  width: 170px;
-  padding-top: 0;
 }
 
 .detective-story .dsr-folder-tree ul {
@@ -1405,39 +1093,6 @@
 
 .detective-story .folder-node:hover .folder-count {
   display: none;
-}
-
-/* Путь папки на карточке — только в «Все» и при поиске */
-
-.detective-story .pinned-clues:not(.show-folder) .folder-path {
-  display: none;
-}
-
-.detective-story .pinned-clue {
-  flex-direction: column;
-  align-items: center;
-}
-
-.detective-story .pinned-clue .folder-path {
-  max-width: 104px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-11, 11px);
-}
-
-.detective-story .move-pinned-button {
-  position: absolute;
-  top: 0;
-  left: 2px;
-  z-index: 1;
-  width: 22px;
-  min-width: 22px;
-  height: 22px;
-  min-height: 22px;
-  border-radius: 50%;
-  font-size: 10px;
 }
 
 .detective-story .transfer-folder {
@@ -1870,164 +1525,6 @@
   font-size: var(--font-size-10, 10px);
 }
 
-/* ---------- Журнал дела: вкладки дела, плашки ---------- */
-
-.detective-story .case-details {
-  display: flex;
-  flex-direction: column;
-}
-
-.detective-story .case-subtabs {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.detective-story .case-subtab {
-  padding: 4px 10px;
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-}
-
-.detective-story .case-subtab.active {
-  border-bottom-color: var(--color-text-accent);
-  font-weight: bold;
-}
-
-.detective-story .case-popout {
-  margin-left: auto;
-  padding: 4px 8px;
-}
-
-.detective-story .case-members-count {
-  margin-left: auto;
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-11, 11px);
-}
-
-.detective-story .chip-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.detective-story .chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 8px 2px 2px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-}
-
-.detective-story .chip img {
-  width: 26px;
-  height: 26px;
-  object-fit: cover;
-  object-position: top;
-  border: none;
-  border-radius: 50%;
-}
-
-.detective-story .chip a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.detective-story .chip.archived,
-.detective-story .chip.shelved {
-  opacity: 0.7;
-}
-
-.detective-story .chip-remove {
-  display: none;
-  width: 18px;
-  min-width: 18px;
-  height: 18px;
-  min-height: 18px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 10px;
-}
-
-.detective-story .chip:hover .chip-remove {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.detective-story .chip-add {
-  width: 30px;
-  min-width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  padding: 0;
-}
-
-/* Встроенные окна: таймлайн, версии, прогресс */
-.detective-story .case-panel-host {
-  flex: 1;
-  display: flex;
-  min-height: 380px;
-}
-
-.detective-story .case-panel-host > .embedded-panel {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  inset: auto;
-  flex: 1;
-  width: auto;
-  height: auto;
-  min-width: 0;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  border: none;
-  box-shadow: none;
-  background: none;
-  z-index: auto;
-}
-
-/* Полароиды дела: кнопки и путь папки — при наведении (пп. Б2, Б3) */
-.detective-story .pinned-clue .move-pinned-button,
-.detective-story .pinned-clue .unpin-button,
-.detective-story .pinned-clues.show-folder .pinned-clue .folder-path {
-  visibility: hidden;
-}
-
-.detective-story .pinned-clue:hover .move-pinned-button,
-.detective-story .pinned-clue:hover .unpin-button,
-.detective-story .pinned-clues.show-folder .pinned-clue:hover .folder-path {
-  visibility: visible;
-}
-
-/* ---------- Подозреваемые: архив и фильтр ---------- */
-
-.detective-story .suspects-toolbar input[type="search"] {
-  flex: 1;
-  min-width: 0;
-}
-
-.detective-story .suspects-toolbar select {
-  flex: 0 0 auto;
-  width: auto;
-  max-width: 220px;
-}
-
-.detective-story .suspect-card.shelved img {
-  filter: grayscale(0.8);
-}
-
-.detective-story .shelved-badge,
 .detective-story .shelved-note {
   color: var(--color-text-subtle);
   font-size: var(--font-size-11, 11px);

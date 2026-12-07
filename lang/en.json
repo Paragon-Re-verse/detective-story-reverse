@@ -576,7 +576,8 @@
                 "overview": "Overview",
                 "clues": "Clues"
             },
-            "CodeLabel": "Case {code}"
+            "CodeLabel": "Case {code}",
+            "CloseTitleFor": "Close case {code}?"
         },
         "CaseJournal": {
             "Title": "Case journal",
@@ -584,7 +585,45 @@
                 "cases": "Cases",
                 "suspects": "Suspects",
                 "archive": "Archive"
-            }
+            },
+            "OpenCases": "Active cases",
+            "ClosedCases": "Closed cases",
+            "OpenedSub": "opened {when} · members: {count}",
+            "ClosedSub": "closed {when} · members: {count}",
+            "ReadOnly": "read only",
+            "MyTheories": "My theories",
+            "CluesInCase": "Clues in the case",
+            "MyCluesInCase": "Your clues in the case",
+            "TimelineEvents": "Timeline events",
+            "FoundByGroup": "Found by the group",
+            "FoundOf": "{found} of {total}",
+            "EditDetails": "Edit title and description",
+            "ChangeCode": "Change code",
+            "Code": "Case code",
+            "OtherCode": "Another code",
+            "CodeHint": "Generated automatically. You can enter your own: 4 Latin letters or digits, no duplicates.",
+            "CodeStatus": {
+                "ok": "Code is free",
+                "format": "Use 4 Latin letters or digits",
+                "taken": "Code is already taken"
+            },
+            "CreateButton": "Create case",
+            "DescriptionPlaceholder": "What happened — case members will see this",
+            "MembersAll": "No members chosen — every player will see the case.",
+            "MembersSome": "{count} of {total} players and the GM will see the case.",
+            "CloseText": "{title} will move to the archive. Players keep the case clues, but they cannot be edited or deleted until the case is reopened.",
+            "ShelveSuspects": "Move the case suspects to the archive ({count}): {names}",
+            "RevealQuestion": "A solution is written. Reveal it to players now? You can also do it later from the archive.",
+            "SuspectSearch": "Name or tag",
+            "SuspectFilter": "Which dossiers to show",
+            "PendingTheories": "Theories awaiting a verdict",
+            "NoDescription": "No description yet.",
+            "NotRevealed": "not revealed",
+            "Guilty": "Guilty:",
+            "ThisIsYou": "you",
+            "Summary": "Summary",
+            "ClueSearch": "Search case clues",
+            "PinnedCount": "Pinned to the case: {count}"
         },
         "Suspect": {
             "Unnamed": "Unknown",
@@ -606,7 +645,7 @@
             "Filter": {
                 "active": "Active",
                 "all": "All",
-                "inCase": "In case: {label} “{title}”",
+                "inCase": "In case: {code} “{title}”",
                 "shelved": "Archived"
             },
             "SearchShelved": "Search the archive",
