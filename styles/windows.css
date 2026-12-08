@@ -249,7 +249,8 @@
 
 /* ---------- Общие элементы ---------- */
 
-.dsr-ui button,
+/* Кнопки шапки Foundry (крестик, меню) — сами иконки Font Awesome: их шрифт не трогаем. */
+.dsr-ui button:not(.header-control),
 .dsr-ui input,
 .dsr-ui select,
 .dsr-ui textarea {

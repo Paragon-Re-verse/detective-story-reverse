@@ -2,6 +2,13 @@
 
 Русская версия: `CHANGELOG.ru.md`.
 
+## 1.3.1 — 2026-12-08
+
+- Fixed: the close button (cross) was missing in the header of every 1.3 window and dialog — the module's button font replaced the icon font.
+- Fixed: the windows could only be dragged by the title. The free space of the header drags the window again; only the header buttons and fields don't.
+- Moving a search zone tile no longer redraws the GM window: it redraws only when the “Zones” tab is open and the zone itself (not its position) changes, or a zone is added or deleted.
+- The clue list no longer redraws on every module write of other players (for example each event log entry); it reacts only to its owner's data and to handovers.
+
 ## 1.3.0 — 2026-12-07
 
 Three main windows are rebuilt after the 1.3 prototypes. They share one palette, with light and dark styles that follow the Foundry theme.

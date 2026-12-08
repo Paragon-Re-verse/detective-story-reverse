@@ -323,9 +323,21 @@ export class ClueListApplication extends DetectiveApplication {
     await super._onFirstRender(context, options);
     this.createHeaderSlot();
     this.#attachDelegatedListeners();
-    // Передачи читают флаги всех пользователей: любая запись модуля в User может что-то поменять.
+    // Свои флаги меняют список целиком; у других игроков важны только передачи (outbox) и ответы на них (receipts).
+    // Остальные записи чужих флагов (журнал событий, заметки, попытки) этот список не показывает.
     this.subscribe("updateUser", (user, changes) => {
-      if (changes.flags?.[MODULE_ID] || "character" in changes || "name" in changes) this.queuePartRender("main");
+      if ("character" in changes || "name" in changes) {
+        this.queuePartRender("main");
+        return;
+      }
+      const moduleFlags = changes.flags?.[MODULE_ID];
+      if (!moduleFlags) return;
+      if (user.id === this.ownerUser.id) {
+        this.queuePartRender("main");
+        return;
+      }
+      const transferKeys = ["outbox", "-=outbox", "receipts", "-=receipts"];
+      if (Object.keys(moduleFlags).some((key) => transferKeys.includes(key))) this.queuePartRender("main");
     });
     this.subscribe("canvasReady", () => this.queuePartRender("main"));
     const onJournalChanged = (journalEntry) => {

@@ -7,7 +7,7 @@ import { deleteUserEntries } from "../data/user-flags.js";
 import { listPlayerClues, getPlayerClue, grantCluesFromTemplates, addCluesToUser, CLUE_SOURCES } from "../data/player-clues.js";
 import { listClueTemplates, deleteClueTemplate, getClueTemplate } from "../data/clue-templates.js";
 import { getClueType } from "../data/clue-types.js";
-import { listAllZones, getZoneState, resetZoneForUsers, resetAllZonesForUser } from "../data/zones.js";
+import { listAllZones, getZoneState, isZone, resetZoneForUsers, resetAllZonesForUser } from "../data/zones.js";
 import { listCases, listActiveCasesFor, canSeeCase, isClueLockedByClosedCase, decideTheory, CASE_STATUS, THEORY_VERDICTS } from "../data/cases.js";
 import { buildCaseClueSets } from "../data/case-progress.js";
 import { getClueLevels, getNextClosedLevel, setClueLevelOpen, listClueHolders, getLevelLabel } from "../data/clue-levels.js";
@@ -771,12 +771,16 @@ export class GameMasterWindow extends DetectiveApplication {
     this.subscribe("createJournalEntry", onJournalChanged);
     this.subscribe("updateJournalEntry", onJournalChanged);
     this.subscribe("deleteJournalEntry", onJournalChanged);
-    const onTileChanged = (tileDocument, changes) => {
-      if (tileDocument.flags?.[MODULE_ID] || changes?.flags?.[MODULE_ID]) this.queuePartRender("main");
+    // Зоны видны только на вкладке «Зоны»; перемещение тайла (x, y, размер) список зон не меняет.
+    const showsZones = () => this.mode === "players" && this.tab === "zones";
+    const onZoneAddedOrRemoved = (tileDocument) => {
+      if (showsZones() && isZone(tileDocument)) this.queuePartRender("main");
     };
-    this.subscribe("createTile", onTileChanged);
-    this.subscribe("updateTile", onTileChanged);
-    this.subscribe("deleteTile", onTileChanged);
+    this.subscribe("createTile", onZoneAddedOrRemoved);
+    this.subscribe("deleteTile", onZoneAddedOrRemoved);
+    this.subscribe("updateTile", (tileDocument, changes) => {
+      if (showsZones() && changes.flags?.[MODULE_ID]) this.queuePartRender("main");
+    });
     this.subscribe("updateSetting", (setting) => {
       const watchedKeys = [SETTING_KEYS.clueTypes, SETTING_KEYS.profilers, SETTING_KEYS.libraryFolders, SETTING_KEYS.showSetupWarning];
       if (watchedKeys.some((key) => setting.key === `${MODULE_ID}.${key}`)) this.queuePartRender("main");

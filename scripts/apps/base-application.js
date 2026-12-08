@@ -81,12 +81,18 @@ export class DetectiveApplication extends HandlebarsApplicationMixin(Application
     if (typeof start === "number" && typeof fieldElement.setSelectionRange === "function") fieldElement.setSelectionRange(start, end ?? start);
   }
 
-  /** Своё место в шапке окна, сразу после заголовка. Перетаскивание окна за эти кнопки не начинается. */
+  /**
+   * Своё место в шапке окна, сразу после заголовка. Перетаскивание и сворачивание окна не начинаются
+   * только с кнопок и полей; за свободное место шапку можно тянуть, как обычно.
+   */
   createHeaderSlot() {
     const slotElement = document.createElement("div");
     slotElement.className = "dsr-header-slot";
-    slotElement.addEventListener("pointerdown", (event) => event.stopPropagation());
-    slotElement.addEventListener("dblclick", (event) => event.stopPropagation());
+    const stopOnControls = (event) => {
+      if (event.target.closest("button, a, input, select, textarea, label, [data-action]")) event.stopPropagation();
+    };
+    slotElement.addEventListener("pointerdown", stopOnControls);
+    slotElement.addEventListener("dblclick", stopOnControls);
     this.window.title.after(slotElement);
     this.headerSlot = slotElement;
   }
