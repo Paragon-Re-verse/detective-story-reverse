@@ -4,6 +4,7 @@
 
 ## 1.3.1 — 2026-12-08
 
+- **Place a clue on the scene** from the right-click menu of a clue (GM window library, a player's clues in the GM window and in their clue list) or by clicking it in the “Zone to scene” list. The GM window minimizes and a translucent green outline with a dashed border follows the cursor, snapping to grid cells (Shift for no snapping); the mouse wheel resizes it from 1×1 to 6×6 cells. A panel at the top shows the clue and its type, the size, the check and the difficulty (a custom formula in full) and the keys: left click places the zone, Esc or right click cancels. Unavailable without an open scene and on board scenes. Dragging a clue onto the scene still works.
 - Fixed: the close button (cross) was missing in the header of every 1.3 window and dialog — the module's button font replaced the icon font.
 - Fixed: the windows could only be dragged by the title. The free space of the header drags the window again; only the header buttons and fields don't.
 - Moving a search zone tile no longer redraws the GM window: it redraws only when the “Zones” tab is open and the zone itself (not its position) changes, or a zone is added or deleted.

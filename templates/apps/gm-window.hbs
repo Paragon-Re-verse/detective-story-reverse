@@ -328,7 +328,7 @@
         </div>
         <div class="scroll zone-pop-list">
             {{#each zoneItems}}
-            <div class="dsr-pick-row zone-item" draggable="true" data-template-id="{{id}}" data-drag-template data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.DragToScene'}}">
+            <div class="dsr-pick-row zone-item" draggable="true" data-action="placeZone" data-template-id="{{id}}" data-drag-template data-tooltip="{{localize 'DETECTIVE_STORY.GameMasterWindow.DragToScene'}}">
                 <i class="fa-solid fa-grip-vertical muted" inert></i>
                 <span class="dsr-thumb small"><img src="{{img}}" alt="" loading="lazy" draggable="false"></span>
                 <span class="name">{{name}}</span>

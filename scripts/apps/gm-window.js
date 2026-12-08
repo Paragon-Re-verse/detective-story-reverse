@@ -41,7 +41,7 @@ import { buildClueCollection, buildCaseFilterOptions, buildGroupOptions, CURRENT
 import { describeLogEntry } from "./event-log.js";
 import { attachContextMenu } from "./context-menu.js";
 import { showBoardContextMenu } from "../board/threads.js";
-import { TEMPLATE_CANVAS_DROP_TYPE } from "../canvas/zone-drop.js";
+import { TEMPLATE_CANVAS_DROP_TYPE, startZonePlacement, getZonePlacementBlocker } from "../canvas/zone-drop.js";
 import { openClueList } from "./clue-list.js";
 import { openClueView } from "./clue-view.js";
 import { openTemplateEditor, openPlayerClueEditor } from "./clue-editor.js";
@@ -196,6 +196,7 @@ export class GameMasterWindow extends DetectiveApplication {
     actions: {
       setMode: GameMasterWindow.#onSetMode,
       togglePopover: GameMasterWindow.#onTogglePopover,
+      placeZone: GameMasterWindow.#onPlaceZone,
       openCases: () => openCaseJournal(),
       toggleZoneLabels: GameMasterWindow.#onToggleZoneLabels,
       openGuide: GameMasterWindow.#onOpenGuide,
@@ -965,6 +966,7 @@ export class GameMasterWindow extends DetectiveApplication {
       { icon: "fa-solid fa-file-magnifying-glass", label: localize("ClueList.Open"), callback: () => openClueView(playerUser, originId) },
       { icon: "fa-solid fa-pen", label: localize("Common.Edit"), callback: call(GameMasterWindow.#onEditClue), disabled: locked, reason: localize("Case.ClueLocked") }
     ];
+    if (getClueTemplate(originId)) menuItems.push(this.#placeZoneMenuItem(originId));
     if (getClueLevels(playerClue).length > 1) {
       menuItems.push({ icon: "fa-solid fa-layer-group", label: localize("Levels.Manage"), callback: () => this.#showLevels(originId) });
     }
@@ -984,6 +986,7 @@ export class GameMasterWindow extends DetectiveApplication {
     return [
       { icon: "fa-solid fa-gift", label: localize("Grant.ToPlayers"), callback: call(GameMasterWindow.#onGrantTemplate) },
       { icon: "fa-solid fa-pen", label: localize("Common.Edit"), callback: () => openTemplateEditor(templateId) },
+      this.#placeZoneMenuItem(templateId),
       { separator: true },
       {
         icon: "fa-solid fa-layer-group",
@@ -1044,6 +1047,27 @@ export class GameMasterWindow extends DetectiveApplication {
       this.popover = popover;
     }
     this.render();
+  }
+
+  /** Улика из списка «Зона на сцену»: список закрывается, начинается выставление на сцену. */
+  static #onPlaceZone(event, target) {
+    this.popover = null;
+    this.render();
+    startZonePlacement(target.dataset.templateId, { application: this });
+  }
+
+  /** Пункт меню «Выставить на сцену»; недоступен без открытой сцены и на сцене-доске. */
+  #placeZoneMenuItem(templateId) {
+    const blocker = getZonePlacementBlocker();
+    let reason = "";
+    if (blocker) reason = localize(blocker);
+    return {
+      icon: "fa-solid fa-crosshairs",
+      label: localize("Zone.Place.Menu"),
+      callback: () => startZonePlacement(templateId, { application: this }),
+      disabled: Boolean(blocker),
+      reason
+    };
   }
 
   static async #onToggleZoneLabels() {

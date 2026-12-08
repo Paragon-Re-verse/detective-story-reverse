@@ -133,6 +133,18 @@ function updateZoneLabel(tileObject) {
   label.container.position.set(tileDocument.x + tileDocument.width / 2, tileDocument.y - 6);
 }
 
+/**
+ * Название навыка или характеристики dnd5e; своя формула броска возвращается целиком.
+ * @param {string} check
+ */
+export function describeCheck(check) {
+  const skillConfig = CONFIG.DND5E?.skills?.[check];
+  if (skillConfig) return game.i18n.localize(skillConfig.label);
+  const abilityConfig = CONFIG.DND5E?.abilities?.[check];
+  if (abilityConfig) return game.i18n.localize(abilityConfig.label);
+  return check;
+}
+
 /** Текст подписи: название улики, ниже — проверка, сложность, радиус и лимит попыток. */
 function describeZoneForGameMaster(tileDocument) {
   const zone = getZone(tileDocument);
@@ -140,15 +152,7 @@ function describeZoneForGameMaster(tileDocument) {
   let title = localize("Zone.TemplateDeleted");
   if (template) title = template.name;
   const detection = zone.detection;
-  let checkLabel = detection.check;
-  const skillConfig = CONFIG.DND5E?.skills?.[detection.check];
-  const abilityConfig = CONFIG.DND5E?.abilities?.[detection.check];
-  if (skillConfig) {
-    checkLabel = game.i18n.localize(skillConfig.label);
-  } else if (abilityConfig) {
-    checkLabel = game.i18n.localize(abilityConfig.label);
-  }
-  const details = [checkLabel, format("Zone.LabelDifficulty", { dc: detection.dc })];
+  const details = [describeCheck(detection.check), format("Zone.LabelDifficulty", { dc: detection.dc })];
   if (detection.zoneMode === "battlemap") {
     details.push(format("Zone.LabelRadius", { radius: detection.radius, units: canvas.scene?.grid?.units || game.i18n.localize("GridUnits") }));
   }

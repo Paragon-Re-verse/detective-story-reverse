@@ -17,6 +17,8 @@ import { listIncomingTransfers, listPendingTransfers, findDuplicateClues, getUse
 import { listEventLog, LOG_EVENTS } from "../data/event-log.js";
 import { describeLevelProgress } from "../data/clue-levels.js";
 import { attachContextMenu } from "./context-menu.js";
+import { startZonePlacement, getZonePlacementBlocker } from "../canvas/zone-drop.js";
+import { getClueTemplate } from "../data/clue-templates.js";
 import { showBoardContextMenu } from "../board/threads.js";
 import { editPlayerLevelsDialog } from "./level-dialogs.js";
 import { getFolderScope, moveItemsToFolder, getTreeLayout, setTreeLayout, FOLDER_SCOPES } from "../data/clue-folders.js";
@@ -521,6 +523,12 @@ export class ClueListApplication extends DetectiveApplication {
         menuItems.push({ icon: "fa-solid fa-layer-group", label: localize("Levels.Manage"), callback: () => editPlayerLevelsDialog(this.ownerUser, originId) });
       }
       menuItems.push({ icon: "fa-solid fa-pen", label: localize("Common.Edit"), callback: () => this.#editClue(originId), disabled: locked, reason: localize("Case.ClueLocked") });
+      if (getClueTemplate(originId)) {
+        const blocker = getZonePlacementBlocker();
+        let reason = "";
+        if (blocker) reason = localize(blocker);
+        menuItems.push({ icon: "fa-solid fa-crosshairs", label: localize("Zone.Place.Menu"), callback: () => startZonePlacement(originId, { application: this }), disabled: Boolean(blocker), reason });
+      }
       menuItems.push({ separator: true });
       menuItems.push({ icon: "fa-solid fa-trash", label: localize("Common.Delete"), callback: () => this.#deleteClue(originId), danger: true, disabled: locked, reason: localize("Case.ClueLocked") });
     }

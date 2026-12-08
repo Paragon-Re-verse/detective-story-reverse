@@ -237,7 +237,15 @@
             "Requires": "Requires clues",
             "RequiresHint": "The zone exists for a player only once they have all of these clues (a chain). Until then it isn't highlighted and clicking it does nothing.",
             "LabelRequires": "Requires: {clues}",
-            "CreatedFromDrop": "Search zone created: “{clue}”. Resize and configure it like any tile."
+            "CreatedFromDrop": "Search zone created: “{clue}”. Resize and configure it like any tile.",
+            "Place": {
+                "Menu": "Place on the scene",
+                "NoScene": "No scene is open.",
+                "BoardScene": "Search zones are not created on a board scene.",
+                "Size": "{cells}×{cells} grid cells · wheel to resize",
+                "Check": "Check: {check} · DC {dc}",
+                "Keys": "Left click to place · Esc to cancel · Shift for no grid snapping"
+            }
         },
         "Detection": {
             "Legend": "Detection",
@@ -429,9 +437,9 @@
             "OpenCase": "Open the case in the journal",
             "ZoneToScene": "Zone to scene",
             "ZoneToSceneHint": "Drag a clue onto the scene to create a search zone",
-            "ZoneToSceneText": "Drag a clue onto the scene: a search zone with its settings appears where you drop it.",
+            "ZoneToSceneText": "Click a clue to place it on the scene (a zone outline follows the cursor), or drag it onto the scene — a search zone with its settings appears where you drop it.",
             "ZoneSearch": "Find a clue",
-            "DragToScene": "Drag to the scene",
+            "DragToScene": "Click to place on the scene or drag it there",
             "ZoneLabelsOn": "Zone labels on",
             "ZoneLabelsOff": "Zone labels off",
             "ZoneLabelsHint": "Only the GM sees labels above zones.",

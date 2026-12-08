@@ -3383,3 +3383,84 @@
   margin-top: 3px;
   color: var(--dsr-accent);
 }
+
+/* ---------- Выставление улики на сцену: табличка-подсказка ---------- */
+
+/* По центру по горизонтали, у верхнего края: не закрывает место, куда ставится зона. Клики проходят сквозь. */
+.dsr-ui.dsr-placement-hint {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 1000;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(760px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border: 1px solid var(--dsr-border);
+  border-radius: 8px;
+  background: var(--dsr-panel);
+  box-shadow: var(--dsr-shadow);
+  color: var(--dsr-text);
+  font-family: "Signika", var(--font-body, sans-serif);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.dsr-placement-hint .ph-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.dsr-placement-hint .ph-clue,
+.dsr-placement-hint .ph-size,
+.dsr-placement-hint .ph-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dsr-placement-hint .ph-clue {
+  flex: 1;
+  font-size: 14px;
+}
+
+.dsr-placement-hint .ph-clue img {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  object-fit: contain;
+}
+
+.dsr-placement-hint .ph-clue strong {
+  overflow-wrap: anywhere;
+}
+
+.dsr-placement-hint .ph-size,
+.dsr-placement-hint .ph-keys,
+.dsr-placement-hint .ph-muted {
+  flex: none;
+  white-space: nowrap;
+}
+
+.dsr-placement-hint .ph-muted,
+.dsr-placement-hint .ph-keys {
+  color: var(--dsr-subtle);
+}
+
+/* Своя формула показывается целиком: переносится, а не обрезается. */
+.dsr-placement-hint .ph-check {
+  flex: 1;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.dsr-placement-hint i {
+  flex: none;
+  margin-top: 2px;
+  color: var(--dsr-accent);
+}
